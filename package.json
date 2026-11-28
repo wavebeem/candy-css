@@ -1,6 +1,7 @@
 {
   "name": "@wavebeem/candy-css",
-  "version": "0.3.0",
+  "type": "module",
+  "version": "0.4.0",
   "description": "A shiny CSS library for making Web 2.0 inspired websites.",
   "author": "Sage Fehttps://colorjs.io/dist/color.jsnnel <sage@wavebeem.com>",
   "license": "MIT",
@@ -15,11 +16,11 @@
   ],
   "scripts": {
     "upgrade": "npm-check -u",
-    "start": "serve src",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node bin/build.js",
+    "start": "node bin/dev.js",
+    "dev": "npm run -s start",
     "prepack": "npm run build",
-    "favicon": "node bin/favicon.js",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {
@@ -37,10 +38,9 @@
     "ui library"
   ],
   "devDependencies": {
+    "@11ty/eleventy-dev-server": "^2.1.2",
     "npm-check": "^6.0.1",
-    "prettier": "^3.2.5",
-    "serve": "^14.2.1",
-    "shelljs": "^0.8.5"
+    "prettier": "^3.2.5"
   },
   "publishConfig": {
     "access": "public",

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://biomejs.dev",
+  "files": {
+    "includes": [
+      "bin/**/*.js",
+      "sass/**/*.scss",
+      "src/**/*.{html,css,js}",
+      "!src/**/candy.css"
+    ],
+    "ignoreUnknown": true
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "html": {
+    "formatter": {
+      "enabled": true
+    }
+  }
+}

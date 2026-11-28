@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documentation | candy.css</title>
+    <title>Docs | candy.css</title>
     <link rel="icon" sizes="16x16" href="/favicon-16.png?v=2" />
     <link rel="icon" sizes="32x32" href="/favicon-32.png?v=2" />
     <link rel="icon" sizes="180x180" href="/favicon-180.png?v=2" />
@@ -47,7 +47,7 @@
 
       <div class="docs-content">
         <div class="content">
-          <h1>Documentation</h1>
+          <h1>Docs</h1>
         </div>
         <section>
           <h2 id="introduction">Introduction</h2>
@@ -177,18 +177,6 @@
         </section>
 
         <section>
-          <h2 id="cards">Wells</h2>
-          <p>
-            Wells are used for grouping contents. Whereas cards appear elevated,
-            wells appear sunken.
-          </p>
-          <inject-example
-            data-properties="--candy-well-*"
-            data-example="well"
-          ></inject-example>
-        </section>
-
-        <section>
           <h2 id="box">Boxes</h2>
           <p>
             Boxes are used to draw borders around items. Tables in particular
@@ -220,36 +208,6 @@
             inline SVGs to automatically match your candy.css theme.
           </p>
           <inject-example data-example="inlineSVG"></inject-example>
-        </section>
-
-        <section>
-          <h2 id="textures">Textures</h2>
-          <p>
-            Textures are meant to be used in your own containers. Textures can
-            be applied to nav bars, sidebars, or content areas. Use the class
-            <code>candy-texture-</code> followed by the texture name in
-            lowercase.
-          </p>
-          <p>
-            The striped texture is best reserved for highly decorative elements,
-            like the main nav bar on a page, or a page hero element. You can
-            also nest a box inside a container using the stripe texture in order
-            to make the content more readable.
-          </p>
-          <inject-example
-            data-properties="--candy-texture-*"
-            data-example="textures"
-          ></inject-example>
-        </section>
-
-        <section>
-          <h2 id="shadows">Shadows</h2>
-          <p>
-            Shadows are still in development. Some elements currently have
-            shadows, but they need some fine tuning. I want to eventually
-            provide a few different shadow classes and properties that can be
-            reused, but the directionality and size of shadows makes this tough.
-          </p>
         </section>
 
         <section>
@@ -384,115 +342,6 @@ Preformatted text goes here.
           </button>
           <button type="button" class="candy-button" disabled>Button</button>
           <button type="button" class="candy-button" disabled>&starf;</button>
-        </div>
-
-        <hr class="candy-divider" />
-
-        <div><b>Buttons with textures</b></div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-glossy">
-            Glossy
-          </button>
-          <button type="button" class="candy-button candy-texture-glossy">
-            Glossy
-          </button>
-          <button type="button" class="candy-button candy-texture-glossy">
-            Glossy
-          </button>
-          <button type="button" class="candy-button candy-texture-glossy">
-            Glossy
-          </button>
-        </div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-convex">
-            Convex
-          </button>
-          <button type="button" class="candy-button candy-texture-convex">
-            Convex
-          </button>
-          <button type="button" class="candy-button candy-texture-convex">
-            Convex
-          </button>
-          <button type="button" class="candy-button candy-texture-convex">
-            Convex
-          </button>
-        </div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-concave">
-            Concave
-          </button>
-          <button type="button" class="candy-button candy-texture-concave">
-            Concave
-          </button>
-          <button type="button" class="candy-button candy-texture-concave">
-            Concave
-          </button>
-          <button type="button" class="candy-button candy-texture-concave">
-            Concave
-          </button>
-        </div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-striped">
-            Striped
-          </button>
-          <button type="button" class="candy-button candy-texture-striped">
-            Striped
-          </button>
-          <button type="button" class="candy-button candy-texture-striped">
-            Striped
-          </button>
-          <button type="button" class="candy-button candy-texture-striped">
-            Striped
-          </button>
-        </div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-smooth">
-            Smooth
-          </button>
-          <button type="button" class="candy-button candy-texture-smooth">
-            Smooth
-          </button>
-          <button type="button" class="candy-button candy-texture-smooth">
-            Smooth
-          </button>
-          <button type="button" class="candy-button candy-texture-smooth">
-            Smooth
-          </button>
-        </div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-paper">
-            Paper
-          </button>
-          <button type="button" class="candy-button candy-texture-paper">
-            Paper
-          </button>
-          <button type="button" class="candy-button candy-texture-paper">
-            Paper
-          </button>
-          <button type="button" class="candy-button candy-texture-paper">
-            Paper
-          </button>
-        </div>
-
-        <div class="site-columns-auto-fit grid-min-0">
-          <button type="button" class="candy-button candy-texture-default">
-            Default
-          </button>
-          <button type="button" class="candy-button candy-texture-default">
-            Default
-          </button>
-          <button type="button" class="candy-button candy-texture-default">
-            Default
-          </button>
-          <button type="button" class="candy-button candy-texture-default">
-            Default
-          </button>
         </div>
       </div>
     </template>
@@ -793,22 +642,10 @@ function sayHello() {
       </div></template
     >
 
-    <template id="template-textures">
-      <div class="site-columns-auto" style="--grid-min: 12rem">
-        <div class="candy-card site-texture candy-texture-striped">Striped</div>
-        <div class="candy-card site-texture candy-texture-convex">Convex</div>
-        <div class="candy-card site-texture candy-texture-concave">Concave</div>
-        <div class="candy-card site-texture candy-texture-glossy">Glossy</div>
-        <div class="candy-card site-texture candy-texture-paper">Paper</div>
-        <div class="candy-card site-texture candy-texture-smooth">Smooth</div>
-        <div class="candy-card site-texture candy-texture-default">Default</div>
-      </div>
-    </template>
-
     <template id="template-scrollbars">
       <div
         tabindex="0"
-        class="candy-scrollbar candy-well candy-focus"
+        class="candy-scrollbar candy-card candy-focus"
         style="overflow-y: scroll; max-height: 300px"
       >
         <p style="margin-top: 0">
@@ -1173,91 +1010,15 @@ function sayHello() {
       <div class="site-flex-column site-gap">
         <div class="site-columns-auto">
           <div class="candy-card">
-            This is a candy card with a smooth texture.
+            This is a candy card.
           </div>
           <div class="candy-card">
-            This is a candy card with a smooth texture.
+            This is a candy card.
           </div>
         </div>
-        <div class="site-columns-auto">
-          <div class="candy-card candy-texture-concave">
-            This is a candy card with a concave texture.
-          </div>
-          <div class="candy-card candy-texture-concave">
-            This is a candy card with a concave texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-card candy-texture-convex">
-            This is a candy card with a convex texture.
-          </div>
-          <div class="candy-card candy-texture-convex">
-            This is a candy card with a convex texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-card candy-texture-paper">
-            This is a candy card with a paper texture.
-          </div>
-          <div class="candy-card candy-texture-paper">
-            This is a candy card with a paper texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-card candy-texture-striped">
-            This is a candy card with a striped texture.
-          </div>
-          <div class="candy-card candy-texture-striped">
-            This is a candy card with a striped texture.
-          </div>
         </div>
       </div>
     </template>
-
-    <template id="template-well">
-      <div class="site-flex-column site-gap">
-        <div class="site-columns-auto">
-          <div class="candy-well">
-            This is a candy well with a smooth texture.
-          </div>
-          <div class="candy-well">
-            This is a candy well with a smooth texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-well candy-texture-concave">
-            This is a candy well with a concave texture.
-          </div>
-          <div class="candy-well candy-texture-concave">
-            This is a candy well with a concave texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-well candy-texture-convex">
-            This is a candy well with a convex texture.
-          </div>
-          <div class="candy-well candy-texture-convex">
-            This is a candy well with a convex texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-well candy-texture-paper">
-            This is a candy well with a paper texture.
-          </div>
-          <div class="candy-well candy-texture-paper">
-            This is a candy well with a paper texture.
-          </div>
-        </div>
-        <div class="site-columns-auto">
-          <div class="candy-well candy-texture-striped">
-            This is a candy well with a striped texture.
-          </div>
-          <div class="candy-well candy-texture-striped">
-            This is a candy well with a striped texture.
-          </div>
-        </div>
-      </div></template
-    >
 
     <template id="template-box">
       <div class="site-flex-column site-gap">
@@ -1281,7 +1042,7 @@ function sayHello() {
     <template id="template-focus">
       <div
         tabindex="0"
-        class="candy-scrollbar candy-well candy-focus"
+        class="candy-scrollbar candy-card candy-focus"
         style="overflow-y: scroll; max-height: 300px"
       >
         <p style="margin-top: 0">

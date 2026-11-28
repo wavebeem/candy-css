@@ -30,8 +30,8 @@ class SiteNav extends HTMLElement {
       <nav>
         <ul class="site-nav-menu">
           <li><a href="/" class="candy-link">Home</a></li>
-          <li><a href="/docs/" class="candy-link">Documentation</a></li>
-          <li><a href="/theme-editor/" class="candy-link">Theme Editor</a></li>
+          <li><a href="/docs/" class="candy-link">Docs</a></li>
+          <li><a href="/theme-editor/" class="candy-link">Theme</a></li>
         </ul>
       </nav>
     `;
@@ -45,7 +45,7 @@ class SiteFooter extends HTMLElement {
     this.innerHTML = html`
       <footer>
         &copy; <span data-slot="year"></span>
-        <a href="https://www.wavebeem.com" class="candy-link">Sage Fennel</a>
+        <a href="https://www.wavebeem.com" class="candy-link">wavebeem</a>
       </footer>
     `;
     $("[data-slot='year']", this).textContent = new Date().getFullYear();
@@ -58,7 +58,7 @@ class SiteCopyright extends HTMLElement {
   connectedCallback() {
     this.innerHTML = html`
       &copy; <span data-slot="year"></span>
-      <a href="https://www.wavebeem.com" class="candy-link">Sage Fennel</a>
+      <a href="https://www.wavebeem.com" class="candy-link">wavebeem</a>
     `;
     $("[data-slot='year']", this).textContent = new Date().getFullYear();
   }

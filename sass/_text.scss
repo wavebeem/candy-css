@@ -1,0 +1,25 @@
+@layer candy.text {
+  /* Text styles */
+  .candy-prose
+    :where(h1, h2, h3, h4, h5, h6, b, i, em, strong, :not(pre) > code),
+  .candy-bright {
+    color: var(--candy-color-text1);
+  }
+
+  /* Link */
+  .candy-prose :where(a),
+  .candy-link {
+    color: var(--candy-color-accent-background1);
+    border-radius: var(--candy-link-radius);
+    text-decoration-thickness: var(--candy-link-underline);
+
+    &:focus-visible {
+      text-decoration-line: none;
+      outline: 2px solid var(--candy-color-accent-background1);
+      outline-offset: 1px;
+      box-shadow:
+        0 0 0 1px var(--candy-color-background1),
+        0 0 0 4px var(--candy-color-background1);
+    }
+  }
+}

@@ -1,0 +1,21 @@
+@layer candy.fieldset {
+  /* Fieldset and legend */
+
+  .candy-fieldset {
+    border: 1px solid var(--candy-color-border2);
+    padding: var(--candy-fieldset-padding-vertical)
+      var(--candy-fieldset-padding-horizontal);
+    margin: 0;
+    border-radius: var(--candy-fieldset-radius);
+  }
+
+  .candy-legend {
+    border: 0;
+    padding-top: var(--candy-legend-padding-vertical);
+    padding-right: var(--candy-legend-padding-horizontal);
+    padding-bottom: var(--candy-legend-padding-vertical);
+    padding-left: 0;
+    margin: 0;
+    margin-left: calc(-1 * var(--candy-fieldset-padding-vertical) - 1px);
+  }
+}

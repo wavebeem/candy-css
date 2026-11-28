@@ -44,22 +44,10 @@ function stringSplit(string) {
 
 const candyRoot = document.querySelector(".candy-root");
 const baseCustomProperties = {};
-const candyRootStyle = getComputedStyle(candyRoot);
-// `getComputedStyle` omits custom properties in Chromium for some reason. So we
-// have to work way harder and parse the actual stylesheet to fill in these
-// variables. To keep things simple, we're scanning all stylesheets for all
-// properties starting with `--candy-`. (2023-12-14)
-//
-// https://bugs.chromium.org/p/chromium/issues/detail?id=949807
-const keys = [...document.styleSheets]
-  .flatMap((sheet) => [...sheet.cssRules])
-  .flatMap((rules) => [...(rules.style || [])])
-  .filter((style) => style.startsWith("--candy-"));
-
-for (const key of keys) {
-  baseCustomProperties[key] = cleanCSSPropertyValue(
-    candyRootStyle.getPropertyValue(key) || "",
-  );
+// Baseline 2026 :X
+// Chrome held us back from using getComputedStyle() here in favor of this API
+for (const [key, val] of candyRoot.computedStyleMap().entries()) {
+  baseCustomProperties[key] = cleanCSSPropertyValue(val.join(", "));
 }
 
 class InjectExample extends HTMLElement {
@@ -138,7 +126,7 @@ class SiteToc extends HTMLElement {
       const a = document.createElement("a");
       a.href = `#${h2.id}`;
       a.textContent = h2.textContent;
-      a.className = "candy-button toc-link";
+      a.className = "toc-link";
       this.append(a);
       h2.innerHTML = html`<a
         href="#${h2.id}"
