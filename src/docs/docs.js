@@ -57,12 +57,15 @@ class InjectExample extends HTMLElement {
     const div = document.createElement("div");
     div.dataset.exampleName = name;
     div.dataset.exampleType = "result";
-    div.appendChild(template.content.cloneNode(true));
+    div.append(template.content.cloneNode(true));
     const divH3 = document.createElement("h3");
     divH3.textContent = "Example";
     const pre = document.createElement("pre");
-    pre.className = "candy-code";
+    pre.className = "candy-code language-html";
     pre.textContent = htmlToCode(template.innerHTML);
+    setTimeout(() => {
+      Prism.highlightElement(pre);
+    });
     pre.dataset.exampleName = name;
     pre.dataset.exampleType = "html";
     const details = document.createElement("details");
@@ -95,10 +98,10 @@ class CustomPropertiesEditor extends HTMLElement {
     const title = document.createElement("h3");
     title.className = "site-property-editor-title";
     title.textContent = "CSS custom properties";
-    this.appendChild(title);
+    this.append(title);
     const grid = document.createElement("div");
     grid.className = "site-property-editor-grid";
-    this.appendChild(grid);
+    this.append(grid);
     for (const prop of properties) {
       const label = document.createElement("label");
       label.textContent = prop;
@@ -112,8 +115,7 @@ class CustomPropertiesEditor extends HTMLElement {
         },
         false,
       );
-      grid.appendChild(label);
-      grid.appendChild(input);
+      grid.append(label, input);
     }
   }
 }
@@ -126,7 +128,7 @@ class SiteToc extends HTMLElement {
       const a = document.createElement("a");
       a.href = `#${h2.id}`;
       a.textContent = h2.textContent;
-      a.className = "toc-link";
+      a.className = "toc-link candy-link";
       this.append(a);
       h2.innerHTML = html`<a
         href="#${h2.id}"

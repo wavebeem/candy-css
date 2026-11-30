@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.4.0",
   "description": "A shiny CSS library for making Web 2.0 inspired websites.",
-  "author": "Sage Fehttps://colorjs.io/dist/color.jsnnel <sage@wavebeem.com>",
+  "author": "Sage Fennel Mock <sage@wavebeem.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/wavebeem/candy-css/issues"
@@ -17,10 +17,12 @@
   "scripts": {
     "upgrade": "npm-check -u",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node bin/build.js",
+    "build": "echo TODO && exit 1",
     "start": "node bin/dev.js",
     "dev": "npm run -s start",
     "prepack": "npm run build",
+    "format": "prettier --write .",
+    "check": "prettier --check .",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {
@@ -39,8 +41,13 @@
   ],
   "devDependencies": {
     "@11ty/eleventy-dev-server": "^2.1.2",
+    "@csstools/postcss-custom-functions": "^1.1.0",
+    "@csstools/postcss-mixins": "^1.2.0",
     "npm-check": "^6.0.1",
-    "prettier": "^3.2.5"
+    "postcss": "^8.5.34",
+    "postcss-cli": "^12.0.0",
+    "postcss-import": "^17.0.1",
+    "prettier": "3.10.1"
   },
   "publishConfig": {
     "access": "public",

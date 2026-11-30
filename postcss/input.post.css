@@ -1,33 +1,23 @@
 @layer candy.input {
-  /* Input / Text Area */
-
   .candy-field {
+    @apply --_candy-ui-label;
     display: flex;
     flex-direction: column;
     gap: var(--candy-padding-small);
   }
 
   .candy-input {
+    @apply --_candy-font-reset;
+    @apply --_candy-input;
     box-sizing: border-box;
-    background: var(--candy-color-background1);
     color: var(--candy-color-text1);
-    font: inherit;
     padding: var(--candy-input-padding-vertical)
       var(--candy-input-padding-horizontal);
-    border: 1px solid transparent;
     border-radius: var(--candy-input-radius);
-    background:
-      linear-gradient(
-          var(--candy-color-background4) 0 2px,
-          var(--candy-color-background1) 0px
-        )
-        padding-box,
-      linear-gradient(var(--candy-color-text2), var(--candy-color-border1))
-        border-box var(--candy-color-background1);
   }
 
   .candy-input:is(:disabled, [aria-disabled="true"]) {
-    background: var(--candy-color-background4);
+    background: transparent;
     box-shadow: none;
     color: var(--candy-color-border1);
     border-color: var(--candy-color-border3);

@@ -1,27 +1,18 @@
 @layer candy.misc {
-  /* Firefox nonsense */
-  .candy-checkbox::-moz-focus-inner,
-  .candy-radio::-moz-focus-inner,
-  .candy-select::-moz-focus-inner,
-  .candy-button::-moz-focus-inner,
-  .candy-input::-moz-focus-inner {
-    border: 0;
-  }
+  .candy-choice:not(:has(:is(:disabled, [aria-disabled="true"]))),
+  :is(.candy-button, .candy-select):not(:disabled, [aria-disabled="true"]) {
+    &:hover {
+      box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b / 4%);
+    }
 
-  /* Add a click effect to interactable elements */
-  :is(.candy-button, .candy-radio, .candy-checkbox, .candy-select):active:where(
-      :not(:disabled, [aria-disabled="true"])
-    ) {
-    filter: brightness(0.9);
+    &:active {
+      box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b / 12%);
+    }
   }
 
   .candy-card {
     box-sizing: border-box;
-    background:
-      radial-gradient(var(--candy-color-background3)) padding-box,
-      linear-gradient(transparent, var(--candy-color-border3)) border-box
-        var(--candy-color-background3);
-    color: var(--candy-color-text2);
+    background: var(--candy-color-background4);
     border: 1px solid transparent;
     padding: var(--candy-padding-large) var(--candy-padding-large);
     border-radius: var(--candy-card-radius);
@@ -29,11 +20,11 @@
 
   .candy-box {
     box-sizing: border-box;
-    border: 1px solid var(--candy-color-border2);
+    border: 1px solid var(--candy-color-border3);
   }
 
   .candy-scrollbar {
-    scrollbar-color: var(--candy-color-text2) var(--candy-color-background3);
+    scrollbar-color: var(--candy-color-accent-background1) transparent;
   }
 
   .candy-svg {
@@ -52,9 +43,10 @@
   .candy-prose :where(pre),
   .candy-code {
     box-sizing: border-box;
-    background: var(--candy-color-background1);
+    background: var(--candy-color-background3);
     color: var(--candy-color-text2);
-    border: 1px solid var(--candy-color-border2);
+    border: 1px solid transparent;
+    /* border: 1px solid var(--candy-color-border2); */
     overflow-x: auto;
     padding: var(--candy-padding-large) var(--candy-padding-large);
     border-radius: var(--candy-code-radius);

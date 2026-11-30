@@ -20,6 +20,9 @@
       data-domain="candy.wavebeem.com"
       src="https://plausible.io/js/plausible.js"
     ></script>
+    <script src="/lib/prism-core.js" defer></script>
+    <script src="/lib/prism-markup.js" defer></script>
+    <script src="/lib/prism-css.js" defer></script>
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@wavebeem" />
     <meta name="twitter:creator" content="@wavebeem" />
@@ -322,8 +325,7 @@
         <hr />
         <pre>
 Preformatted text goes here.
-</pre
-        >
+</pre>
       </div>
     </template>
 
@@ -531,8 +533,7 @@ Preformatted text goes here.
               id="field-description"
               spellcheck="false"
             >
-A &lt;textarea&gt; is used for multi-line text input.</textarea
-            >
+A &lt;textarea&gt; is used for multi-line text input.</textarea>
           </label>
           <label class="candy-field">
             <div>Description</div>
@@ -541,7 +542,7 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea
               class="candy-input"
               id="field-description"
               spellcheck="false"
-              placeholder="Placeholder for a mulit-line text input."
+              placeholder="Placeholder for a multi-line text input."
             ></textarea>
           </label>
           <label class="candy-field">
@@ -564,8 +565,7 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea
               id="field-description"
               spellcheck="false"
             >
-A &lt;textarea&gt; is used for multi-line text input.</textarea
-            >
+A &lt;textarea&gt; is used for multi-line text input.</textarea>
           </label>
           <label class="candy-field">
             <div>Description</div>
@@ -575,7 +575,7 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea
               class="candy-input"
               id="field-description"
               spellcheck="false"
-              placeholder="Placeholder for a mulit-line text input."
+              placeholder="Placeholder for a multi-line text input."
             ></textarea>
           </label>
           <label class="candy-field">
@@ -592,11 +592,10 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea
     ></template>
 
     <template id="template-code">
-      <pre class="candy-code">
+      <pre class="candy-code language-js">
 function sayHello() {
   console.log("Hello!");
-}</pre
-      >
+}</pre>
     </template>
 
     <template id="template-select"
@@ -1009,13 +1008,8 @@ function sayHello() {
     <template id="template-card">
       <div class="site-flex-column site-gap">
         <div class="site-columns-auto">
-          <div class="candy-card">
-            This is a candy card.
-          </div>
-          <div class="candy-card">
-            This is a candy card.
-          </div>
-        </div>
+          <div class="candy-card">This is a candy card.</div>
+          <div class="candy-card">This is a candy card.</div>
         </div>
       </div>
     </template>
@@ -1024,16 +1018,16 @@ function sayHello() {
       <div class="site-flex-column site-gap">
         <div class="site-columns-auto">
           <div class="candy-box">
-            This is a candy-box. It has a border no padding.
+            This is a candy-box. It has a border and no padding.
           </div>
           <div class="candy-box">
-            This is a candy-box. It has a border no padding.
+            This is a candy-box. It has a border and no padding.
           </div>
           <div class="candy-box">
-            This is a candy-box. It has a border no padding.
+            This is a candy-box. It has a border and no padding.
           </div>
           <div class="candy-box">
-            This is a candy-box. It has a border no padding.
+            This is a candy-box. It has a border and no padding.
           </div>
         </div>
       </div>

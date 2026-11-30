@@ -19,6 +19,9 @@
       data-domain="candy.wavebeem.com"
       src="https://plausible.io/js/plausible.js"
     ></script>
+    <script src="/lib/prism-core.js" defer></script>
+    <script src="/lib/prism-markup.js" defer></script>
+    <script src="/lib/prism-css.js" defer></script>
     <meta name="og:title" content="candy.css" />
     <meta
       name="og:description"
@@ -65,9 +68,8 @@
           <a download href="/candy.css" class="candy-link">candy.css</a>
           and use a <code>link</code> tag:
         </p>
-        <pre class="candy-code">
-&lt;link rel="stylesheet" href="candy.css" /&gt;</pre
-        >
+        <pre class="candy-code language-html">
+&lt;link rel="stylesheet" href="candy.css" /&gt;</pre>
       </section>
 
       <section>
@@ -82,7 +84,7 @@
         </p>
         <pre class="candy-code">npm install @wavebeem/candy-css</pre>
         <p>Then load the CSS through your JavaScript:</p>
-        <pre class="candy-code">import "@wavebeem/candy-css";</pre>
+        <pre class="candy-code language-js">import "@wavebeem/candy-css";</pre>
       </section>
 
       <section>

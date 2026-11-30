@@ -1,7 +1,6 @@
 @layer candy.fieldset {
-  /* Fieldset and legend */
-
   .candy-fieldset {
+    @include --_candy-ui-label;
     border: 1px solid var(--candy-color-border2);
     padding: var(--candy-fieldset-padding-vertical)
       var(--candy-fieldset-padding-horizontal);

@@ -1,31 +1,13 @@
-import process from "node:process";
 import { spawn } from "node:child_process";
-import fs from "node:fs";
-import pkg from "../package.json" with { type: "json" };
-
-const date = new Date();
-
-fs.writeFileSync(
-  "sass/_meta.scss",
-  `\
-// Generated file
-$version: "${pkg.version}";
-$year: ${date.getFullYear()};
-$author: "Sage Fennel Mock <sage@wavebeem.com>";
-`,
-);
+import process from "node:process";
 
 const procs = [
   spawn(
-    "sass",
-    ["--watch", "sass/candy.scss:src/candy.css", "--no-source-map"],
-    {
-      stdio: "inherit",
-    },
+    "postcss",
+    ["--watch", "--no-map", "postcss/candy.post.css", "-o", "src/candy.css"],
+    { stdio: "inherit" },
   ),
-  spawn("eleventy-dev-server", ["--dir=src"], {
-    stdio: "inherit",
-  }),
+  spawn("eleventy-dev-server", ["--dir=src"], { stdio: "inherit" }),
 ];
 
 function cleanup() {

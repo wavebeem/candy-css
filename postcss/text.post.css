@@ -12,6 +12,7 @@
     color: var(--candy-color-accent-background1);
     border-radius: var(--candy-link-radius);
     text-decoration-thickness: var(--candy-link-underline);
+    text-underline-offset: var(--candy-link-offset);
 
     &:focus-visible {
       text-decoration-line: none;

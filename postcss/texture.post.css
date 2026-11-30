@@ -1,0 +1,16 @@
+@layer candy.texture {
+  .candy-texture-striped {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--candy-color-background3) 0
+          calc(0.5 * var(--candy-texture-striped-size)),
+        var(--candy-color-background1)
+          calc(0.5 * var(--candy-texture-striped-size) + 0.5px)
+          calc(1.5 * var(--candy-texture-striped-size) - 0.5px),
+        var(--candy-color-background3)
+          calc(1.5 * var(--candy-texture-striped-size))
+          calc(2 * var(--candy-texture-striped-size))
+      )
+      var(--candy-color-background3);
+  }
+}

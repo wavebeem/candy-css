@@ -1,0 +1,118 @@
+/* Checkbox / Radio Button Field Container */
+
+@layer candy.choice {
+  .candy-choice {
+    @apply --_candy-ui-label;
+    border-radius: var(--candy-choice-item-radius);
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--candy-choice-gap);
+    grid-template-columns: min-content 1fr;
+    align-items: center;
+    padding: var(--candy-choice-padding-vertical)
+      var(--candy-choice-padding-horizontal);
+    user-select: none;
+    )
+
+    &:has(
+      :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
+    ) {
+      color: var(--candy-color-border1);
+    }
+
+    > label {
+      display: block;
+    }
+  }
+
+  /* Checkbox / Radio Button */
+
+  .candy-checkbox,
+  .candy-radio {
+    @apply --_candy-ui-label;
+
+    --_fg: transparent;
+
+    appearance: none;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: var(--candy-choice-item-size);
+    height: var(--candy-choice-item-size);
+    margin: 0;
+    color: var(--candy-color-text1);
+
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      background: var(--_fg);
+    }
+
+    &:not(:checked, :disabled, [aria-disabled="true"]) {
+      @apply --_candy-input;
+    }
+
+    &:checked:not(:disabled, [aria-disabled="true"]) {
+      @apply --_candy-button(
+        var(--candy-color-accent-background1),
+        var(--candy-color-accent-border1)
+      );
+      --_fg: var(--candy-color-accent-text1);
+      color: var(--candy-color-accent-text1);
+    }
+
+    &:is(:disabled, [aria-disabled="true"]) {
+      /* box-shadow: none; */
+      background: transparent;
+      border: 1px solid var(--candy-color-border3);
+
+      &:checked {
+        /* box-shadow: none; */
+        background: var(--candy-color-background4);
+        border-color: var(--candy-color-border3);
+        --_fg: var(--candy-color-border2);
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--candy-color-accent-background1);
+      outline-offset: -1px;
+      box-shadow:
+        inset 0 0 0 1px var(--candy-color-background1),
+        0 0 0 3px var(--candy-color-background1);
+    }
+  }
+
+  .candy-checkbox {
+    border-radius: calc(var(--candy-choice-item-radius) / 2);
+    /* Converted from https://lucide.dev/icons/check */
+    &::before {
+      width: 75%;
+      aspect-ratio: 1.235;
+      clip-path: polygon(
+        15% 39.4%,
+        0% 57.9%,
+        34.1% 100%,
+        100% 18.6%,
+        85% 0%,
+        34.1% 62.9%
+      );
+    }
+  }
+
+  .candy-radio {
+    border-radius: 50%;
+
+    &::before {
+      width: 45%;
+      height: 45%;
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}

@@ -1,0 +1,71 @@
+@function --_candy-raised-bg-top(--color) {
+  result: light-dark(
+    oklch(from var(--color) calc(l + 0.02) c h),
+    oklch(from var(--color) calc(l + 0.02) c h)
+  );
+}
+
+@function --_candy-raised-top(--color) {
+  result: light-dark(
+    rgb(from var(--color) r g b / 20%),
+    rgb(from var(--color) r g b / 90%)
+  );
+}
+
+@function --_candy-raised-bottom(--color) {
+  result: light-dark(
+    rgb(from var(--color) r g b / 100%),
+    rgb(from var(--color) r g b / 30%)
+  );
+}
+
+@mixin --_candy-button(
+  --bg,
+  --border,
+  --bg-extra: radial-gradient(transparent)
+) {
+  border: 1px solid transparent;
+  /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
+  background:
+    var(--bg-extra),
+    linear-gradient(--_candy-raised-bg-top(var(--bg)), var(--bg)) padding-box,
+    linear-gradient(
+        --_candy-raised-top(var(--border)),
+        --_candy-raised-bottom(var(--border))
+      )
+      border-box var(--bg);
+}
+
+/* @mixin --_candy-input {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+        var(--candy-color-background4),
+        var(--candy-color-background1) 4px
+      )
+      padding-box,
+    linear-gradient(var(--candy-color-text2), var(--candy-color-border1))
+      border-box var(--candy-color-background1);
+} */
+
+@mixin --_candy-input {
+  border: 1px solid var(--candy-color-border1);
+  background: var(--candy-color-background1);
+  box-shadow:
+    inset 0 1px 0 0 var(--candy-color-border2),
+    inset 0 2px 3px 0 var(--candy-color-background4);
+}
+
+@mixin --_candy-font-reset {
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: normal;
+  line-height: inherit;
+}
+
+@mixin --_candy-ui-label {
+  @apply --_candy-font-reset;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
