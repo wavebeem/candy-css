@@ -23,8 +23,8 @@
     "dev:serve": "eleventy-dev-server --dir=site",
     "dev": "concurrently -k -c cyan,green \"npm:dev:*\"",
     "prepack": "npm run -s build",
-    "format": "prettier --write postcss",
-    "check": "prettier --check postcss",
+    "format": "prettier --write src",
+    "check": "prettier --check src",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {
