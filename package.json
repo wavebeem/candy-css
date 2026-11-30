@@ -20,7 +20,7 @@
     "build:css": "postcss --no-map src/candy.post.css -o site/candy.css",
     "build": "npm run build:css",
     "dev:css": "postcss --watch --no-map src/candy.post.css -o site/candy.css",
-    "dev:serve": "eleventy-dev-server --dir=src",
+    "dev:serve": "eleventy-dev-server --dir=site",
     "dev": "concurrently -k -c cyan,green \"npm:dev:*\"",
     "prepack": "npm run -s build",
     "format": "prettier --write postcss",
