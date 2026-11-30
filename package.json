@@ -17,7 +17,7 @@
   "scripts": {
     "upgrade": "npm-check -u",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "echo TODO && exit 1",
+    "build": "node bin/build.js",
     "start": "node bin/dev.js",
     "dev": "npm run -s start",
     "prepack": "npm run build",
