@@ -21,8 +21,8 @@
     "start": "node bin/dev.js",
     "dev": "npm run -s start",
     "prepack": "npm run build",
-    "format": "prettier --write .",
-    "check": "prettier --check .",
+    "format": "prettier --write postcss",
+    "check": "prettier --check postcss",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {
