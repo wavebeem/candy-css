@@ -4,7 +4,7 @@ import process from "node:process";
 const procs = [
   spawn(
     "postcss",
-    ["--watch", "--no-map", "postcss/candy.post.css", "-o", "src/candy.css"],
+    ["--watch", "--no-map", "src/candy.post.css", "-o", "site/candy.css"],
     { stdio: "inherit" },
   ),
   spawn("eleventy-dev-server", ["--dir=src"], { stdio: "inherit" }),
