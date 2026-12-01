@@ -1,11 +1,7 @@
 @layer candy.fieldset {
   .candy-fieldset {
     border: 1px solid
-      color-mix(
-        in oklab,
-        var(--candy-color-border1),
-        var(--candy-color-border3)
-      );
+      color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider));
     padding: var(--candy-fieldset-padding-vertical)
       var(--candy-fieldset-padding-horizontal);
     margin: 0;

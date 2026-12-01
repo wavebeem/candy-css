@@ -2,8 +2,8 @@
   .candy-select {
     @apply --_candy-ui-label;
     @apply --_candy-button(
-      var(--candy-color-background3),
-      var(--candy-color-border1),
+      var(--candy-color-surface),
+      var(--candy-color-border),
       var(--_candy-select-arrow)
     );
     /* {} */
@@ -12,7 +12,7 @@
     --_candy-select-handle-size: 6px;
     --_candy-select-handle-width: var(--_candy-select-handle-size);
     --_candy-select-handle-height: var(--_candy-select-handle-size);
-    --_candy-select-handle-fg: var(--candy-color-text1);
+    --_candy-select-handle-fg: var(--candy-color-text);
     --_candy-select-arrow:
       linear-gradient(
           calc(-1 * var(--_candy-select-handle-angle)),
@@ -35,20 +35,20 @@
     box-sizing: border-box;
     -webkit-appearance: none;
     appearance: none;
-    color: var(--candy-color-text1);
+    color: var(--candy-color-text);
     /* background:
       var(--_candy-select-arrow),
       linear-gradient(
           to bottom,
-          var(--candy-color-background2),
-          var(--candy-color-background3)
+          var(--candy-color-background),
+          var(--candy-color-surface)
         )
         padding-box,
       linear-gradient(
-          RGB(from var(--candy-color-border1) r g b / 25%),
-          var(--candy-color-border1)
+          RGB(from var(--candy-color-border) r g b / 25%),
+          var(--candy-color-border)
         )
-        border-box var(--candy-color-background3); */
+        border-box var(--candy-color-surface); */
 
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
     padding-right: calc(
@@ -60,19 +60,19 @@
 
   .candy-select:is(:disabled, [aria-disabled="true"]) {
     background: var(--_candy-select-arrow);
-    --_candy-select-handle-fg: var(--candy-color-border1);
-    --_candy-select-handle-bg: var(--candy-color-background3);
-    color: var(--candy-color-text2);
-    border-color: var(--candy-color-border3);
+    --_candy-select-handle-fg: var(--candy-color-border);
+    --_candy-select-handle-bg: var(--candy-color-surface);
+    color: var(--candy-color-text-muted);
+    border-color: var(--candy-color-divider);
     border-style: solid;
     box-shadow: none;
   }
 
   .candy-select:focus-visible {
-    outline: 3px solid var(--candy-color-accent-background1);
+    outline: 3px solid var(--candy-color-accent);
     outline-offset: -1px;
     box-shadow:
-      inset 0 0 0 1px var(--candy-color-background1),
-      0 0 0 3px var(--candy-color-background1);
+      inset 0 0 0 1px var(--candy-color-background),
+      0 0 0 3px var(--candy-color-background);
   }
 }

@@ -1,57 +1,57 @@
 @layer candy.root {
   .candy-root {
     /* Colors */
-    --candy-color-background1: light-dark(
+    --candy-color-background: light-dark(
       oklch(100% 0% 118),
       oklch(23.5% 4.7% 143)
     );
-    --candy-color-background2: light-dark(
+    --candy-color-background: light-dark(
       oklch(100% 0% 118),
       oklch(25.7% 5.5% 143)
     );
-    --candy-color-background3: light-dark(
+    --candy-color-surface: light-dark(
       oklch(96.5% 3.5% 118),
       oklch(27.9% 6.2% 143)
     );
-    --candy-color-background4: light-dark(
-      oklch(94.2% 6% 118),
-      oklch(30.1% 7% 143)
+    --candy-color-card: light-dark(oklch(94.2% 6% 118), oklch(30.1% 7% 143));
+
+    --candy-color-text: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
+    --candy-color-text-muted: light-dark(
+      oklch(58% 5% 120),
+      oklch(62% 4.5% 143)
     );
 
-    --candy-color-text1: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
-    --candy-color-text2: light-dark(oklch(58% 5% 120), oklch(62% 4.5% 143));
-
-    --candy-color-border1: light-dark(
+    --candy-color-border: light-dark(
       oklch(65.5% 27.2% 121),
       oklch(55.1% 15% 143)
     );
-    --candy-color-border2: light-dark(
+    --candy-color-divider: light-dark(
       oklch(82.5% 18.2% 119),
       oklch(41.6% 10.7% 143)
     );
-    --candy-color-border3: light-dark(
+    --candy-color-divider: light-dark(
       oklch(91.3% 9% 119),
       oklch(34.4% 8.5% 143)
     );
 
-    --candy-color-accent-background1: light-dark(
+    --candy-color-accent: light-dark(
       oklch(50.6% 32% 142),
       oklch(81% 41.5% 122)
     );
-    --candy-color-accent-background2: light-dark(
+    --candy-color-accent: light-dark(
       oklch(46.1% 28.7% 142),
       oklch(79% 44.2% 123)
     );
-    --candy-color-accent-border1: light-dark(
+    --candy-color-accent-border: light-dark(
       oklch(24% 12.5% 142),
       oklch(93.6% 26.5% 120)
     );
-    --candy-color-accent-text1: light-dark(
+    --candy-color-accent-text: light-dark(
       oklch(100% 0% 142),
       oklch(17.7% 5.8% 120)
     );
 
-    --candy-color-shadow1: light-dark(
+    --candy-color-shadow: light-dark(
       oklch(15% 4% 120 / 8%),
       oklch(10% 3% 143 / 35%)
     );
@@ -115,8 +115,8 @@
     }
 
     color-scheme: light dark;
-    accent-color: var(--candy-color-accent-background1);
-    background: var(--candy-color-background1);
-    color: var(--candy-color-text1);
+    accent-color: var(--candy-color-accent);
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
   }
 }

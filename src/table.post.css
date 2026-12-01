@@ -1,8 +1,8 @@
 @layer candy.table {
   .candy-table {
     box-sizing: border-box;
-    background: var(--candy-color-background1);
-    color: var(--candy-color-text1);
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
     border-collapse: collapse;
 
     th {
@@ -12,31 +12,31 @@
     }
 
     tbody tr:not(:last-of-type) {
-      border-bottom: 1px solid var(--candy-color-border3);
+      border-bottom: 1px solid var(--candy-color-divider);
     }
 
     td {
-      background: var(--candy-color-background1);
-      color: var(--candy-color-text1);
+      background: var(--candy-color-background);
+      color: var(--candy-color-text);
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
     }
 
     :is(tfoot, thead) :is(th, td) {
       background: linear-gradient(
-        --_candy-raised-bg-top(var(--candy-color-background3)),
-        var(--candy-color-background3)
+        --_candy-raised-bg-top(var(--candy-color-surface)),
+        var(--candy-color-surface)
       );
-      color: var(--candy-color-text1);
+      color: var(--candy-color-text);
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
     }
 
     thead {
       border-top: 0;
-      border-bottom: 1px solid var(--candy-color-border3);
+      border-bottom: 1px solid var(--candy-color-divider);
     }
 
     tfoot {
-      border-top: 1px solid var(--candy-color-border3);
+      border-top: 1px solid var(--candy-color-divider);
       border-bottom: 0;
     }
   }

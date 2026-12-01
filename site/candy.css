@@ -8,57 +8,57 @@
 @layer candy.root {
   .candy-root {
     /* Colors */
-    --candy-color-background1: light-dark(
+    --candy-color-background: light-dark(
       oklch(100% 0% 118),
       oklch(23.5% 4.7% 143)
     );
-    --candy-color-background2: light-dark(
+    --candy-color-background: light-dark(
       oklch(100% 0% 118),
       oklch(25.7% 5.5% 143)
     );
-    --candy-color-background3: light-dark(
+    --candy-color-surface: light-dark(
       oklch(96.5% 3.5% 118),
       oklch(27.9% 6.2% 143)
     );
-    --candy-color-background4: light-dark(
-      oklch(94.2% 6% 118),
-      oklch(30.1% 7% 143)
+    --candy-color-card: light-dark(oklch(94.2% 6% 118), oklch(30.1% 7% 143));
+
+    --candy-color-text: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
+    --candy-color-text-muted: light-dark(
+      oklch(58% 5% 120),
+      oklch(62% 4.5% 143)
     );
 
-    --candy-color-text1: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
-    --candy-color-text2: light-dark(oklch(58% 5% 120), oklch(62% 4.5% 143));
-
-    --candy-color-border1: light-dark(
+    --candy-color-border: light-dark(
       oklch(65.5% 27.2% 121),
       oklch(55.1% 15% 143)
     );
-    --candy-color-border2: light-dark(
+    --candy-color-divider: light-dark(
       oklch(82.5% 18.2% 119),
       oklch(41.6% 10.7% 143)
     );
-    --candy-color-border3: light-dark(
+    --candy-color-divider: light-dark(
       oklch(91.3% 9% 119),
       oklch(34.4% 8.5% 143)
     );
 
-    --candy-color-accent-background1: light-dark(
+    --candy-color-accent: light-dark(
       oklch(50.6% 32% 142),
       oklch(81% 41.5% 122)
     );
-    --candy-color-accent-background2: light-dark(
+    --candy-color-accent: light-dark(
       oklch(46.1% 28.7% 142),
       oklch(79% 44.2% 123)
     );
-    --candy-color-accent-border1: light-dark(
+    --candy-color-accent-border: light-dark(
       oklch(24% 12.5% 142),
       oklch(93.6% 26.5% 120)
     );
-    --candy-color-accent-text1: light-dark(
+    --candy-color-accent-text: light-dark(
       oklch(100% 0% 142),
       oklch(17.7% 5.8% 120)
     );
 
-    --candy-color-shadow1: light-dark(
+    --candy-color-shadow: light-dark(
       oklch(15% 4% 120 / 8%),
       oklch(10% 3% 143 / 35%)
     );
@@ -122,9 +122,9 @@
     }
 
     color-scheme: light dark;
-    accent-color: var(--candy-color-accent-background1);
-    background: var(--candy-color-background1);
-    color: var(--candy-color-text1);
+    accent-color: var(--candy-color-accent);
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
   }
 }
 
@@ -132,14 +132,14 @@
 
 @layer candy.choice {
   .candy-choice {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
     border-radius: var(--candy-choice-item-radius);
     box-sizing: border-box;
     display: grid;
@@ -154,7 +154,7 @@
     &:has(
       :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
     ) {
-      color: var(--candy-color-text2);
+      color: var(--candy-color-text-muted);
     }
 
     & > label {
@@ -166,14 +166,14 @@
 
   .candy-checkbox,
   .candy-radio {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
 
     --_fg: transparent;
 
@@ -185,7 +185,7 @@
     width: var(--candy-choice-item-size);
     height: var(--candy-choice-item-size);
     margin: 0;
-    color: var(--candy-color-text1);
+    color: var(--candy-color-text);
 
     &::before,
     &::after {
@@ -195,70 +195,78 @@
     }
 
     &:not(:checked, :disabled, [aria-disabled="true"]) {
-  border: 1px solid var(--candy-color-border1);
-  background: var(--candy-color-background1);
-  box-shadow:
-    inset 0 1px 0 0
-      color-mix(
-        in oklab,
-        var(--candy-color-border1),
-        var(--candy-color-border3)
-      ),
-    inset 0 2px 3px 0 var(--candy-color-shadow1);
+      border: 1px solid var(--candy-color-border);
+      background: var(--candy-color-background);
+      box-shadow:
+        inset 0 1px 0 0
+          color-mix(
+            in oklab,
+            var(--candy-color-border),
+            var(--candy-color-divider)
+          ),
+        inset 0 2px 3px 0 var(--candy-color-shadow);
     }
 
     &:checked:not(:disabled, [aria-disabled="true"]) {
-      --_csstools-mix-xx4bry-arg-0: var(--candy-color-accent-background1);
-      --_csstools-mix-xx4bry-arg-1: var(--candy-color-accent-border1);
+      --_csstools-mix-xx4bry-arg-0: var(--candy-color-accent);
+      --_csstools-mix-xx4bry-arg-1: var(--candy-color-accent-border);
       --_csstools-m-xx4bry-0--bg: var(--_csstools-mix-xx4bry-arg-0);
       --_csstools-m-xx4bry-0--border: var(--_csstools-mix-xx4bry-arg-1);
       --_csstools-m-xx4bry-0--bg-extra: radial-gradient(transparent);
-  border: 1px solid transparent;
-  /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
-  --_csstools-cf-2wslab-1-arg-0: var(--_csstools-m-xx4bry-0--bg);
-  --_csstools-cf-2wslab-0-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-1-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-1-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-3-arg-0: var(--_csstools-m-xx4bry-0--border);
-  --_csstools-cf-2wslab-2-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-3-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-3-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-5-arg-0: var(--_csstools-m-xx4bry-0--border);
-  --_csstools-cf-2wslab-4-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-5-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-5-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-xx4bry-0--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-0-result), var(--_csstools-m-xx4bry-0--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-2-result),
-        var(--_csstools-cf-2wslab-4-result)
-      )
-      border-box var(--_csstools-m-xx4bry-0--bg);
-      --_fg: var(--candy-color-accent-text1);
-      color: var(--candy-color-accent-text1);
+      border: 1px solid transparent;
+      /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
+      --_csstools-cf-2wslab-1-arg-0: var(--_csstools-m-xx4bry-0--bg);
+      --_csstools-cf-2wslab-0-result: light-dark(
+        oklch(from var(--_csstools-cf-2wslab-1-arg-0) calc(l + 0.02) c h),
+        oklch(from var(--_csstools-cf-2wslab-1-arg-0) calc(l + 0.02) c h)
+      );
+      --_csstools-cf-2wslab-3-arg-0: var(--_csstools-m-xx4bry-0--border);
+      --_csstools-cf-2wslab-2-result: light-dark(
+        rgb(from var(--_csstools-cf-2wslab-3-arg-0) r g b / 20%),
+        rgb(from var(--_csstools-cf-2wslab-3-arg-0) r g b / 90%)
+      );
+      --_csstools-cf-2wslab-5-arg-0: var(--_csstools-m-xx4bry-0--border);
+      --_csstools-cf-2wslab-4-result: light-dark(
+        rgb(from var(--_csstools-cf-2wslab-5-arg-0) r g b / 100%),
+        rgb(from var(--_csstools-cf-2wslab-5-arg-0) r g b / 30%)
+      );
+      background:
+        var(--_csstools-m-xx4bry-0--bg-extra),
+        linear-gradient(
+            var(--_csstools-cf-2wslab-0-result),
+            var(--_csstools-m-xx4bry-0--bg)
+          )
+          padding-box,
+        linear-gradient(
+            var(--_csstools-cf-2wslab-2-result),
+            var(--_csstools-cf-2wslab-4-result)
+          )
+          border-box var(--_csstools-m-xx4bry-0--bg);
+      --_fg: var(--candy-color-accent-text);
+      color: var(--candy-color-accent-text);
     }
 
     &:is(:disabled, [aria-disabled="true"]) {
       background: transparent;
-      border: 1px solid var(--candy-color-border3);
+      border: 1px solid var(--candy-color-divider);
 
       &:checked {
-        background: var(--candy-color-background4);
-        border-color: var(--candy-color-border3);
-        --_fg: var(--candy-color-border2);
+        background: var(--candy-color-card);
+        border-color: var(--candy-color-divider);
+        --_fg: color-mix(
+          in oklab,
+          var(--candy-color-border),
+          var(--candy-color-divider)
+        );
       }
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent-background1);
+      outline: 3px solid var(--candy-color-accent);
       outline-offset: -1px;
       box-shadow:
-        inset 0 0 0 1px var(--candy-color-background1),
-        0 0 0 3px var(--candy-color-background1);
+        inset 0 0 0 1px var(--candy-color-background),
+        0 0 0 3px var(--candy-color-background);
     }
   }
 
@@ -297,54 +305,54 @@
 @layer candy.table {
   .candy-table {
     box-sizing: border-box;
-    background: var(--candy-color-background1);
-    color: var(--candy-color-text1);
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
     border-collapse: collapse;
 
     th {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-style: inherit;
+      font-weight: normal;
+      line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
       text-align: left;
     }
 
     tbody tr:not(:last-of-type) {
-      border-bottom: 1px solid var(--candy-color-border3);
+      border-bottom: 1px solid var(--candy-color-divider);
     }
 
     td {
-      background: var(--candy-color-background1);
-      color: var(--candy-color-text1);
+      background: var(--candy-color-background);
+      color: var(--candy-color-text);
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
     }
 
     :is(tfoot, thead) :is(th, td) {
-      --_csstools-cf-13zgd4j-7-arg-0: var(--candy-color-background3);
-  --_csstools-cf-13zgd4j-6-result: light-dark(
-    oklch(from var(--_csstools-cf-13zgd4j-7-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-13zgd4j-7-arg-0) calc(l + 0.02) c h)
-  );
+      --_csstools-cf-13zgd4j-7-arg-0: var(--candy-color-surface);
+      --_csstools-cf-13zgd4j-6-result: light-dark(
+        oklch(from var(--_csstools-cf-13zgd4j-7-arg-0) calc(l + 0.02) c h),
+        oklch(from var(--_csstools-cf-13zgd4j-7-arg-0) calc(l + 0.02) c h)
+      );
       background: linear-gradient(
         var(--_csstools-cf-13zgd4j-6-result),
-        var(--candy-color-background3)
+        var(--candy-color-surface)
       );
-      color: var(--candy-color-text1);
+      color: var(--candy-color-text);
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
     }
 
     thead {
       border-top: 0;
-      border-bottom: 1px solid var(--candy-color-border3);
+      border-bottom: 1px solid var(--candy-color-divider);
     }
 
     tfoot {
-      border-top: 1px solid var(--candy-color-border3);
+      border-top: 1px solid var(--candy-color-divider);
       border-bottom: 0;
     }
   }
@@ -352,46 +360,50 @@
 
 @layer candy.button {
   .candy-button {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
-    --_csstools-mix-1iq3k3z-arg-2: var(--candy-color-background3);
-    --_csstools-mix-1iq3k3z-arg-3: var(--candy-color-border1);
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    --_csstools-mix-1iq3k3z-arg-2: var(--candy-color-surface);
+    --_csstools-mix-1iq3k3z-arg-3: var(--candy-color-border);
     --_csstools-m-1iq3k3z-1--bg: var(--_csstools-mix-1iq3k3z-arg-2);
     --_csstools-m-1iq3k3z-1--border: var(--_csstools-mix-1iq3k3z-arg-3);
     --_csstools-m-1iq3k3z-1--bg-extra: radial-gradient(transparent);
-  border: 1px solid transparent;
-  /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
-  --_csstools-cf-2wslab-9-arg-0: var(--_csstools-m-1iq3k3z-1--bg);
-  --_csstools-cf-2wslab-8-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-9-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-9-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-b-arg-0: var(--_csstools-m-1iq3k3z-1--border);
-  --_csstools-cf-2wslab-a-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-b-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-b-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-d-arg-0: var(--_csstools-m-1iq3k3z-1--border);
-  --_csstools-cf-2wslab-c-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-d-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-d-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-1iq3k3z-1--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-8-result), var(--_csstools-m-1iq3k3z-1--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-a-result),
-        var(--_csstools-cf-2wslab-c-result)
-      )
-      border-box var(--_csstools-m-1iq3k3z-1--bg); /* {} */
+    border: 1px solid transparent;
+    /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
+    --_csstools-cf-2wslab-9-arg-0: var(--_csstools-m-1iq3k3z-1--bg);
+    --_csstools-cf-2wslab-8-result: light-dark(
+      oklch(from var(--_csstools-cf-2wslab-9-arg-0) calc(l + 0.02) c h),
+      oklch(from var(--_csstools-cf-2wslab-9-arg-0) calc(l + 0.02) c h)
+    );
+    --_csstools-cf-2wslab-b-arg-0: var(--_csstools-m-1iq3k3z-1--border);
+    --_csstools-cf-2wslab-a-result: light-dark(
+      rgb(from var(--_csstools-cf-2wslab-b-arg-0) r g b / 20%),
+      rgb(from var(--_csstools-cf-2wslab-b-arg-0) r g b / 90%)
+    );
+    --_csstools-cf-2wslab-d-arg-0: var(--_csstools-m-1iq3k3z-1--border);
+    --_csstools-cf-2wslab-c-result: light-dark(
+      rgb(from var(--_csstools-cf-2wslab-d-arg-0) r g b / 100%),
+      rgb(from var(--_csstools-cf-2wslab-d-arg-0) r g b / 30%)
+    );
+    background:
+      var(--_csstools-m-1iq3k3z-1--bg-extra),
+      linear-gradient(
+          var(--_csstools-cf-2wslab-8-result),
+          var(--_csstools-m-1iq3k3z-1--bg)
+        )
+        padding-box,
+      linear-gradient(
+          var(--_csstools-cf-2wslab-a-result),
+          var(--_csstools-cf-2wslab-c-result)
+        )
+        border-box var(--_csstools-m-1iq3k3z-1--bg); /* {} */
     box-sizing: border-box;
-    color: var(--candy-color-text1);
+    color: var(--candy-color-text);
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
     border-radius: var(--candy-button-radius);
 
@@ -399,111 +411,119 @@
       background: transparent;
       transform: none;
       box-shadow: none;
-      color: var(--candy-color-text2);
-      border-color: var(--candy-color-border3);
+      color: var(--candy-color-text-muted);
+      border-color: var(--candy-color-divider);
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent-background1);
+      outline: 3px solid var(--candy-color-accent);
       outline-offset: -1px;
       box-shadow:
-        inset 0 0 0 1px var(--candy-color-background1),
-        0 0 0 3px var(--candy-color-background1);
+        inset 0 0 0 1px var(--candy-color-background),
+        0 0 0 3px var(--candy-color-background);
     }
 
     &.candy-primary:not(:disabled, [aria-disabled="true"]) {
-      --_csstools-mix-1iq3k3z-arg-4: var(--candy-color-accent-background1);
-      --_csstools-mix-1iq3k3z-arg-5: var(--candy-color-accent-border1);
+      --_csstools-mix-1iq3k3z-arg-4: var(--candy-color-accent);
+      --_csstools-mix-1iq3k3z-arg-5: var(--candy-color-accent-border);
       --_csstools-m-1iq3k3z-2--bg: var(--_csstools-mix-1iq3k3z-arg-4);
       --_csstools-m-1iq3k3z-2--border: var(--_csstools-mix-1iq3k3z-arg-5);
       --_csstools-m-1iq3k3z-2--bg-extra: radial-gradient(transparent);
-  border: 1px solid transparent;
-  /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
-  --_csstools-cf-2wslab-f-arg-0: var(--_csstools-m-1iq3k3z-2--bg);
-  --_csstools-cf-2wslab-e-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-f-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-f-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-h-arg-0: var(--_csstools-m-1iq3k3z-2--border);
-  --_csstools-cf-2wslab-g-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-h-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-h-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-j-arg-0: var(--_csstools-m-1iq3k3z-2--border);
-  --_csstools-cf-2wslab-i-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-j-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-j-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-1iq3k3z-2--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-e-result), var(--_csstools-m-1iq3k3z-2--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-g-result),
-        var(--_csstools-cf-2wslab-i-result)
-      )
-      border-box var(--_csstools-m-1iq3k3z-2--bg); /* {} */
-      color: var(--candy-color-accent-text1);
+      border: 1px solid transparent;
+      /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
+      --_csstools-cf-2wslab-f-arg-0: var(--_csstools-m-1iq3k3z-2--bg);
+      --_csstools-cf-2wslab-e-result: light-dark(
+        oklch(from var(--_csstools-cf-2wslab-f-arg-0) calc(l + 0.02) c h),
+        oklch(from var(--_csstools-cf-2wslab-f-arg-0) calc(l + 0.02) c h)
+      );
+      --_csstools-cf-2wslab-h-arg-0: var(--_csstools-m-1iq3k3z-2--border);
+      --_csstools-cf-2wslab-g-result: light-dark(
+        rgb(from var(--_csstools-cf-2wslab-h-arg-0) r g b / 20%),
+        rgb(from var(--_csstools-cf-2wslab-h-arg-0) r g b / 90%)
+      );
+      --_csstools-cf-2wslab-j-arg-0: var(--_csstools-m-1iq3k3z-2--border);
+      --_csstools-cf-2wslab-i-result: light-dark(
+        rgb(from var(--_csstools-cf-2wslab-j-arg-0) r g b / 100%),
+        rgb(from var(--_csstools-cf-2wslab-j-arg-0) r g b / 30%)
+      );
+      background:
+        var(--_csstools-m-1iq3k3z-2--bg-extra),
+        linear-gradient(
+            var(--_csstools-cf-2wslab-e-result),
+            var(--_csstools-m-1iq3k3z-2--bg)
+          )
+          padding-box,
+        linear-gradient(
+            var(--_csstools-cf-2wslab-g-result),
+            var(--_csstools-cf-2wslab-i-result)
+          )
+          border-box var(--_csstools-m-1iq3k3z-2--bg); /* {} */
+      color: var(--candy-color-accent-text);
     }
 
     &.candy-primary:focus-visible {
-      outline: 3px solid var(--candy-color-accent-background1);
+      outline: 3px solid var(--candy-color-accent);
       outline-offset: -1px;
-      box-shadow: inset 0 0 0 2px var(--candy-color-accent-text1);
+      box-shadow: inset 0 0 0 2px var(--candy-color-accent-text);
       box-shadow:
-        inset 0 0 0 2px var(--candy-color-background1),
-        0 0 0 3px var(--candy-color-background1);
+        inset 0 0 0 2px var(--candy-color-background),
+        0 0 0 3px var(--candy-color-background);
     }
   }
 }
 
 @layer candy.select {
   .candy-select {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
-    --_csstools-mix-1p4wcbj-arg-6: var(--candy-color-background3);
-    --_csstools-mix-1p4wcbj-arg-7: var(--candy-color-border1);
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    --_csstools-mix-1p4wcbj-arg-6: var(--candy-color-surface);
+    --_csstools-mix-1p4wcbj-arg-7: var(--candy-color-border);
     --_csstools-mix-1p4wcbj-arg-8: var(--_candy-select-arrow);
     --_csstools-m-1p4wcbj-3--bg: var(--_csstools-mix-1p4wcbj-arg-6);
     --_csstools-m-1p4wcbj-3--border: var(--_csstools-mix-1p4wcbj-arg-7);
     --_csstools-m-1p4wcbj-3--bg-extra: var(--_csstools-mix-1p4wcbj-arg-8);
-  border: 1px solid transparent;
-  /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
-  --_csstools-cf-2wslab-l-arg-0: var(--_csstools-m-1p4wcbj-3--bg);
-  --_csstools-cf-2wslab-k-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-l-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-l-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-n-arg-0: var(--_csstools-m-1p4wcbj-3--border);
-  --_csstools-cf-2wslab-m-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-n-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-n-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-p-arg-0: var(--_csstools-m-1p4wcbj-3--border);
-  --_csstools-cf-2wslab-o-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-p-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-p-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-1p4wcbj-3--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-k-result), var(--_csstools-m-1p4wcbj-3--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-m-result),
-        var(--_csstools-cf-2wslab-o-result)
-      )
-      border-box var(--_csstools-m-1p4wcbj-3--bg);
+    border: 1px solid transparent;
+    /* box-shadow: inset 0 1px 0 0 --_candy-raised-bg(var(--bg)); */
+    --_csstools-cf-2wslab-l-arg-0: var(--_csstools-m-1p4wcbj-3--bg);
+    --_csstools-cf-2wslab-k-result: light-dark(
+      oklch(from var(--_csstools-cf-2wslab-l-arg-0) calc(l + 0.02) c h),
+      oklch(from var(--_csstools-cf-2wslab-l-arg-0) calc(l + 0.02) c h)
+    );
+    --_csstools-cf-2wslab-n-arg-0: var(--_csstools-m-1p4wcbj-3--border);
+    --_csstools-cf-2wslab-m-result: light-dark(
+      rgb(from var(--_csstools-cf-2wslab-n-arg-0) r g b / 20%),
+      rgb(from var(--_csstools-cf-2wslab-n-arg-0) r g b / 90%)
+    );
+    --_csstools-cf-2wslab-p-arg-0: var(--_csstools-m-1p4wcbj-3--border);
+    --_csstools-cf-2wslab-o-result: light-dark(
+      rgb(from var(--_csstools-cf-2wslab-p-arg-0) r g b / 100%),
+      rgb(from var(--_csstools-cf-2wslab-p-arg-0) r g b / 30%)
+    );
+    background:
+      var(--_csstools-m-1p4wcbj-3--bg-extra),
+      linear-gradient(
+          var(--_csstools-cf-2wslab-k-result),
+          var(--_csstools-m-1p4wcbj-3--bg)
+        )
+        padding-box,
+      linear-gradient(
+          var(--_csstools-cf-2wslab-m-result),
+          var(--_csstools-cf-2wslab-o-result)
+        )
+        border-box var(--_csstools-m-1p4wcbj-3--bg);
     /* {} */
     --_candy-select-blur: 0.5px;
     --_candy-select-handle-angle: 45deg;
     --_candy-select-handle-size: 6px;
     --_candy-select-handle-width: var(--_candy-select-handle-size);
     --_candy-select-handle-height: var(--_candy-select-handle-size);
-    --_candy-select-handle-fg: var(--candy-color-text1);
+    --_candy-select-handle-fg: var(--candy-color-text);
     --_candy-select-arrow:
       linear-gradient(
           calc(-1 * var(--_candy-select-handle-angle)),
@@ -526,20 +546,20 @@
     box-sizing: border-box;
     -webkit-appearance: none;
     appearance: none;
-    color: var(--candy-color-text1);
+    color: var(--candy-color-text);
     /* background:
       var(--_candy-select-arrow),
       linear-gradient(
           to bottom,
-          var(--candy-color-background2),
-          var(--candy-color-background3)
+          var(--candy-color-background),
+          var(--candy-color-surface)
         )
         padding-box,
       linear-gradient(
-          RGB(from var(--candy-color-border1) r g b / 25%),
-          var(--candy-color-border1)
+          RGB(from var(--candy-color-border) r g b / 25%),
+          var(--candy-color-border)
         )
-        border-box var(--candy-color-background3); */
+        border-box var(--candy-color-surface); */
 
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
     padding-right: calc(
@@ -551,20 +571,20 @@
 
   .candy-select:is(:disabled, [aria-disabled="true"]) {
     background: var(--_candy-select-arrow);
-    --_candy-select-handle-fg: var(--candy-color-border1);
-    --_candy-select-handle-bg: var(--candy-color-background3);
-    color: var(--candy-color-text2);
-    border-color: var(--candy-color-border3);
+    --_candy-select-handle-fg: var(--candy-color-border);
+    --_candy-select-handle-bg: var(--candy-color-surface);
+    color: var(--candy-color-text-muted);
+    border-color: var(--candy-color-divider);
     border-style: solid;
     box-shadow: none;
   }
 
   .candy-select:focus-visible {
-    outline: 3px solid var(--candy-color-accent-background1);
+    outline: 3px solid var(--candy-color-accent);
     outline-offset: -1px;
     box-shadow:
-      inset 0 0 0 1px var(--candy-color-background1),
-      0 0 0 3px var(--candy-color-background1);
+      inset 0 0 0 1px var(--candy-color-background),
+      0 0 0 3px var(--candy-color-background);
   }
 }
 
@@ -573,62 +593,62 @@
   .candy-prose
     :where(h1, h2, h3, h4, h5, h6, b, i, em, strong, :not(pre) > code),
   .candy-bright {
-    color: var(--candy-color-text1);
+    color: var(--candy-color-text);
   }
 
   /* Link */
   .candy-prose :where(a),
   .candy-link {
-    color: var(--candy-color-accent-background1);
+    color: var(--candy-color-accent);
     border-radius: var(--candy-link-radius);
     text-decoration-thickness: var(--candy-link-underline);
     text-underline-offset: var(--candy-link-offset);
 
     &:focus-visible {
       text-decoration-line: none;
-      outline: 2px solid var(--candy-color-accent-background1);
+      outline: 2px solid var(--candy-color-accent);
       outline-offset: 1px;
       box-shadow:
-        0 0 0 1px var(--candy-color-background1),
-        0 0 0 4px var(--candy-color-background1);
+        0 0 0 1px var(--candy-color-background),
+        0 0 0 4px var(--candy-color-background);
     }
   }
 }
 
 @layer candy.input {
   .candy-field {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
     display: flex;
     flex-direction: column;
     gap: var(--candy-padding-small);
   }
 
   .candy-input {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-  border: 1px solid var(--candy-color-border1);
-  background: var(--candy-color-background1);
-  box-shadow:
-    inset 0 1px 0 0
-      color-mix(
-        in oklab,
-        var(--candy-color-border1),
-        var(--candy-color-border3)
-      ),
-    inset 0 2px 3px 0 var(--candy-color-shadow1);
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    border: 1px solid var(--candy-color-border);
+    background: var(--candy-color-background);
+    box-shadow:
+      inset 0 1px 0 0
+        color-mix(
+          in oklab,
+          var(--candy-color-border),
+          var(--candy-color-divider)
+        ),
+      inset 0 2px 3px 0 var(--candy-color-shadow);
 
     box-sizing: border-box;
-    color: var(--candy-color-text1);
+    color: var(--candy-color-text);
     padding: var(--candy-input-padding-vertical)
       var(--candy-input-padding-horizontal);
     border-radius: var(--candy-input-radius);
@@ -636,26 +656,26 @@
     &:is(:disabled, [aria-disabled="true"]) {
       background: transparent;
       box-shadow: none;
-      color: var(--candy-color-text2);
-      border-color: var(--candy-color-border3);
+      color: var(--candy-color-text-muted);
+      border-color: var(--candy-color-divider);
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent-background1);
+      outline: 3px solid var(--candy-color-accent);
       outline-offset: -1px;
       box-shadow:
-        inset 0 0 0 1px var(--candy-color-background1),
-        0 0 0 3px var(--candy-color-background1);
+        inset 0 0 0 1px var(--candy-color-background),
+        0 0 0 3px var(--candy-color-background);
     }
 
     &::placeholder {
       opacity: unset;
-      color: var(--candy-color-text2);
+      color: var(--candy-color-text-muted);
     }
 
     &::selection {
-      background: var(--candy-color-text1);
-      color: var(--candy-color-background1);
+      background: var(--candy-color-text);
+      color: var(--candy-color-background);
     }
   }
 }
@@ -663,11 +683,7 @@
 @layer candy.fieldset {
   .candy-fieldset {
     border: 1px solid
-      color-mix(
-        in oklab,
-        var(--candy-color-border1),
-        var(--candy-color-border3)
-      );
+      color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider));
     padding: var(--candy-fieldset-padding-vertical)
       var(--candy-fieldset-padding-horizontal);
     margin: 0;
@@ -675,14 +691,14 @@
   }
 
   .candy-legend {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
 
-  font-weight: 500;
-  letter-spacing: 0.1px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
 
     border: 0;
     padding-top: var(--candy-legend-padding-vertical);
@@ -708,7 +724,7 @@
 
   .candy-card {
     box-sizing: border-box;
-    background: var(--candy-color-background4);
+    background: var(--candy-color-card);
     border: 1px solid transparent;
     padding: var(--candy-padding-large) var(--candy-padding-large);
     border-radius: var(--candy-card-radius);
@@ -716,11 +732,11 @@
 
   .candy-box {
     box-sizing: border-box;
-    border: 1px solid var(--candy-color-border3);
+    border: 1px solid var(--candy-color-divider);
   }
 
   .candy-scrollbar {
-    scrollbar-color: var(--candy-color-accent-background1) transparent;
+    scrollbar-color: var(--candy-color-accent) transparent;
   }
 
   .candy-svg {
@@ -731,7 +747,7 @@
   .candy-divider {
     box-sizing: border-box;
     border: 0;
-    border-top: 1px solid var(--candy-color-border3);
+    border-top: 1px solid var(--candy-color-divider);
     margin: var(--candy-divider-margin-vertical)
       var(--candy-divider-margin-horizontal);
   }
@@ -739,21 +755,21 @@
   .candy-prose :where(pre),
   .candy-code {
     box-sizing: border-box;
-    background: var(--candy-color-background3);
-    color: var(--candy-color-text1);
+    background: var(--candy-color-surface);
+    color: var(--candy-color-text);
     border: 1px solid transparent;
-    /* border: 1px solid var(--candy-color-border2); */
+    /* border: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
     overflow-x: auto;
     padding: var(--candy-padding-large) var(--candy-padding-large);
     border-radius: var(--candy-code-radius);
   }
 
   .candy-focus:focus-visible {
-    outline: 3px solid var(--candy-color-accent-background1);
+    outline: 3px solid var(--candy-color-accent);
     outline-offset: -1px;
     box-shadow:
-      inset 0 0 0 1px var(--candy-color-background1),
-      0 0 0 3px var(--candy-color-background1);
+      inset 0 0 0 1px var(--candy-color-background),
+      0 0 0 3px var(--candy-color-background);
   }
 }
 
@@ -761,19 +777,18 @@
   .candy-texture-striped {
     background: repeating-linear-gradient(
         -45deg,
-        var(--candy-color-background3) 0
+        var(--candy-color-surface) 0
           calc(0.5 * var(--candy-texture-striped-size)),
         color-mix(
             in oklab,
-            var(--candy-color-background1) 30%,
-            var(--candy-color-background3)
+            var(--candy-color-background) 30%,
+            var(--candy-color-surface)
           )
           calc(0.5 * var(--candy-texture-striped-size) + 0.5px)
           calc(1.5 * var(--candy-texture-striped-size) - 0.5px),
-        var(--candy-color-background3)
-          calc(1.5 * var(--candy-texture-striped-size))
+        var(--candy-color-surface) calc(1.5 * var(--candy-texture-striped-size))
           calc(2 * var(--candy-texture-striped-size))
       )
-      var(--candy-color-background3);
+      var(--candy-color-surface);
   }
 }
