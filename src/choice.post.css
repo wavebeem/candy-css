@@ -12,7 +12,6 @@
     padding: var(--candy-choice-padding-vertical)
       var(--candy-choice-padding-horizontal);
     user-select: none;
-    )
 
     &:has(
       :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
@@ -42,6 +41,7 @@
     height: var(--candy-choice-item-size);
     margin: 0;
     color: var(--candy-color-text);
+    border: 1px solid transparent;
 
     &::before,
     &::after {
@@ -64,17 +64,10 @@
     }
 
     &:is(:disabled, [aria-disabled="true"]) {
-      background: transparent;
-      border: 1px solid var(--candy-color-divider);
+      @apply --_candy-disabled;
 
       &:checked {
-        background: var(--candy-color-card);
-        border-color: var(--candy-color-divider);
-        --_fg: color-mix(
-          in oklab,
-          var(--candy-color-border),
-          var(--candy-color-divider)
-        );
+        --_fg: var(--candy-color-text-muted);
       }
     }
 

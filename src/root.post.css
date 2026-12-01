@@ -17,7 +17,7 @@
 
     --candy-color-text: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
     --candy-color-text-muted: light-dark(
-      oklch(58% 5% 120),
+      oklch(52% 5% 120),
       oklch(62% 4.5% 143)
     );
 
@@ -69,12 +69,12 @@
     /* Selects */
     --candy-select-padding-horizontal: 1rem;
     --candy-select-padding-vertical: 0.5rem;
-    --candy-select-radius: 8px;
+    --candy-select-radius: 4px;
 
     /* Inputs */
     --candy-input-padding-vertical: 0.5rem;
     --candy-input-padding-horizontal: 0.5rem;
-    --candy-input-radius: 8px;
+    --candy-input-radius: 4px;
 
     /* Tables */
     --candy-table-padding-vertical: 0.5rem;

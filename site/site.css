@@ -133,7 +133,8 @@ summary.candy-button {
   z-index: 1;
   position: sticky;
   top: 0;
-  border-bottom: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider));
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider));
   box-shadow: 0 2px 4px 0 var(--candy-color-shadow);
 }
 
@@ -368,8 +369,13 @@ textarea {
   gap: 0.5rem;
 }
 
+.site-gap-m,
 .site-gap {
   gap: 1rem;
+}
+
+.site-gap-l {
+  gap: 2rem;
 }
 
 .site-padding {
@@ -411,6 +417,20 @@ site-nav nav ul {
 
 site-copyright {
   margin-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.site-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-columns-2 {
+  display: grid;
+
+  @media (width >= 50rem) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .site-toc > * {

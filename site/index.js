@@ -31,6 +31,7 @@ class SiteNav extends HTMLElement {
         <ul class="site-nav-menu">
           <li><a href="/" class="candy-link">Home</a></li>
           <li><a href="/docs/" class="candy-link">Docs</a></li>
+          <li><a href="/examples/" class="candy-link">Examples</a></li>
         </ul>
       </nav>
     `;

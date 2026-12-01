@@ -11,11 +11,7 @@
     border-radius: var(--candy-button-radius);
 
     &:is(:disabled, [aria-disabled="true"]) {
-      background: transparent;
-      transform: none;
-      box-shadow: none;
-      color: var(--candy-color-text-muted);
-      border-color: var(--candy-color-divider);
+      @apply --_candy-disabled;
     }
 
     &:focus-visible {

@@ -32,23 +32,11 @@
         )
         50% / var(--_candy-select-handle-width)
         var(--_candy-select-handle-height) no-repeat;
+    width: 100%;
     box-sizing: border-box;
     -webkit-appearance: none;
     appearance: none;
     color: var(--candy-color-text);
-    /* background:
-      var(--_candy-select-arrow),
-      linear-gradient(
-          to bottom,
-          var(--candy-color-background),
-          var(--candy-color-surface)
-        )
-        padding-box,
-      linear-gradient(
-          RGB(from var(--candy-color-border) r g b / 25%),
-          var(--candy-color-border)
-        )
-        border-box var(--candy-color-surface); */
 
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
     padding-right: calc(
@@ -56,23 +44,21 @@
     );
     border: 1px solid transparent;
     border-radius: var(--candy-select-radius);
-  }
 
-  .candy-select:is(:disabled, [aria-disabled="true"]) {
-    background: var(--_candy-select-arrow);
-    --_candy-select-handle-fg: var(--candy-color-border);
-    --_candy-select-handle-bg: var(--candy-color-surface);
-    color: var(--candy-color-text-muted);
-    border-color: var(--candy-color-divider);
-    border-style: solid;
-    box-shadow: none;
-  }
+    &:is(:disabled, [aria-disabled="true"]) {
+      @apply --_candy-disabled;
 
-  .candy-select:focus-visible {
-    outline: 3px solid var(--candy-color-accent);
-    outline-offset: -1px;
-    box-shadow:
-      inset 0 0 0 1px var(--candy-color-background),
-      0 0 0 3px var(--candy-color-background);
+      background: var(--_candy-select-arrow);
+      --_candy-select-handle-fg: var(--candy-color-border);
+      --_candy-select-handle-bg: var(--candy-color-surface);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--candy-color-accent);
+      outline-offset: -1px;
+      box-shadow:
+        inset 0 0 0 1px var(--candy-color-background),
+        0 0 0 3px var(--candy-color-background);
+    }
   }
 }

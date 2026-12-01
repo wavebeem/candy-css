@@ -10,17 +10,15 @@
     @apply --_candy-font-reset;
     @apply --_candy-input;
 
+    /* You can always put this back to auto if you really want dynamically sized inputs... */
+    width: 100%;
     box-sizing: border-box;
     color: var(--candy-color-text);
-    padding: var(--candy-input-padding-vertical)
-      var(--candy-input-padding-horizontal);
+    padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-medium);
     border-radius: var(--candy-input-radius);
 
     &:is(:disabled, [aria-disabled="true"]) {
-      background: transparent;
-      box-shadow: none;
-      color: var(--candy-color-text-muted);
-      border-color: var(--candy-color-divider);
+      @apply --_candy-disabled;
     }
 
     &:focus-visible {
