@@ -99,7 +99,7 @@
     /* Fieldsets */
     --candy-fieldset-padding-horizontal: 0.5rem;
     --candy-fieldset-padding-vertical: 0.5rem;
-    --candy-fieldset-radius: 0px;
+    --candy-fieldset-radius: 8px;
 
     /* Legends */
     --candy-legend-padding-horizontal: 0.5rem;
@@ -137,6 +137,7 @@
   font-style: inherit;
   font-weight: normal;
   line-height: inherit;
+
   font-weight: 500;
   letter-spacing: 0.1px;
     border-radius: var(--candy-choice-item-radius);
@@ -170,6 +171,7 @@
   font-style: inherit;
   font-weight: normal;
   line-height: inherit;
+
   font-weight: 500;
   letter-spacing: 0.1px;
 
@@ -196,7 +198,12 @@
   border: 1px solid var(--candy-color-border1);
   background: var(--candy-color-background1);
   box-shadow:
-    inset 0 1px 0 0 var(--candy-color-border2),
+    inset 0 1px 0 0
+      color-mix(
+        in oklab,
+        var(--candy-color-border1),
+        var(--candy-color-border3)
+      ),
     inset 0 2px 3px 0 var(--candy-color-shadow1);
     }
 
@@ -236,12 +243,10 @@
     }
 
     &:is(:disabled, [aria-disabled="true"]) {
-      /* box-shadow: none; */
       background: transparent;
       border: 1px solid var(--candy-color-border3);
 
       &:checked {
-        /* box-shadow: none; */
         background: var(--candy-color-background4);
         border-color: var(--candy-color-border3);
         --_fg: var(--candy-color-border2);
@@ -302,6 +307,7 @@
   font-style: inherit;
   font-weight: normal;
   line-height: inherit;
+
   font-weight: 500;
   letter-spacing: 0.1px;
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
@@ -351,6 +357,7 @@
   font-style: inherit;
   font-weight: normal;
   line-height: inherit;
+
   font-weight: 500;
   letter-spacing: 0.1px;
     --_csstools-mix-1iq3k3z-arg-2: var(--candy-color-background3);
@@ -456,6 +463,7 @@
   font-style: inherit;
   font-weight: normal;
   line-height: inherit;
+
   font-weight: 500;
   letter-spacing: 0.1px;
     --_csstools-mix-1p4wcbj-arg-6: var(--candy-color-background3);
@@ -594,6 +602,7 @@
   font-style: inherit;
   font-weight: normal;
   line-height: inherit;
+
   font-weight: 500;
   letter-spacing: 0.1px;
     display: flex;
@@ -610,7 +619,12 @@
   border: 1px solid var(--candy-color-border1);
   background: var(--candy-color-background1);
   box-shadow:
-    inset 0 1px 0 0 var(--candy-color-border2),
+    inset 0 1px 0 0
+      color-mix(
+        in oklab,
+        var(--candy-color-border1),
+        var(--candy-color-border3)
+      ),
     inset 0 2px 3px 0 var(--candy-color-shadow1);
 
     box-sizing: border-box;
@@ -648,8 +662,12 @@
 
 @layer candy.fieldset {
   .candy-fieldset {
-    @include --_candy-ui-label;
-    border: 1px solid var(--candy-color-border2);
+    border: 1px solid
+      color-mix(
+        in oklab,
+        var(--candy-color-border1),
+        var(--candy-color-border3)
+      );
     padding: var(--candy-fieldset-padding-vertical)
       var(--candy-fieldset-padding-horizontal);
     margin: 0;
@@ -657,6 +675,15 @@
   }
 
   .candy-legend {
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: normal;
+  line-height: inherit;
+
+  font-weight: 500;
+  letter-spacing: 0.1px;
+
     border: 0;
     padding-top: var(--candy-legend-padding-vertical);
     padding-right: var(--candy-legend-padding-horizontal);

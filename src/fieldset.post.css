@@ -1,7 +1,11 @@
 @layer candy.fieldset {
   .candy-fieldset {
-    @include --_candy-ui-label;
-    border: 1px solid var(--candy-color-border2);
+    border: 1px solid
+      color-mix(
+        in oklab,
+        var(--candy-color-border1),
+        var(--candy-color-border3)
+      );
     padding: var(--candy-fieldset-padding-vertical)
       var(--candy-fieldset-padding-horizontal);
     margin: 0;
@@ -9,6 +13,8 @@
   }
 
   .candy-legend {
+    @apply --_candy-ui-label;
+
     border: 0;
     padding-top: var(--candy-legend-padding-vertical);
     padding-right: var(--candy-legend-padding-horizontal);

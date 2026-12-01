@@ -64,12 +64,10 @@
     }
 
     &:is(:disabled, [aria-disabled="true"]) {
-      /* box-shadow: none; */
       background: transparent;
       border: 1px solid var(--candy-color-border3);
 
       &:checked {
-        /* box-shadow: none; */
         background: var(--candy-color-background4);
         border-color: var(--candy-color-border3);
         --_fg: var(--candy-color-border2);

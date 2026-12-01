@@ -92,7 +92,7 @@
     /* Fieldsets */
     --candy-fieldset-padding-horizontal: 0.5rem;
     --candy-fieldset-padding-vertical: 0.5rem;
-    --candy-fieldset-radius: 0px;
+    --candy-fieldset-radius: 8px;
 
     /* Legends */
     --candy-legend-padding-horizontal: 0.5rem;
