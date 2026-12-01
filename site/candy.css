@@ -5,62 +5,62 @@
  * https://github.com/wavebeem/candy-css#readme
  */
 
-/* @mixin --_candy-input {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(
-        var(--candy-color-background4),
-        var(--candy-color-background1) 4px
-      )
-      padding-box,
-    linear-gradient(var(--candy-color-text2), var(--candy-color-border1))
-      border-box var(--candy-color-background1);
-} */
-
 @layer candy.root {
   .candy-root {
     /* Colors */
-    /* --candy-color-background1: hsl(80 35% 99%);
-    --candy-color-background2: hsl(80 35% 98%);
-    --candy-color-background3: hsl(80 35% 92%);
-    --candy-color-background4: hsl(80 35% 90%);
-    --candy-color-text1: hsl(80 35% 5%);
-    --candy-color-text2: hsl(80 35% 20%);
-    --candy-color-border1: hsl(80 35% 35%);
-    --candy-color-border2: hsl(80 35% 50%);
-    --candy-color-border3: hsl(80 35% 75%);
-    --candy-color-accent-background1: hsl(260 60% 50%);
-    --candy-color-accent-background2: hsl(260 60% 40%);
-    --candy-color-accent-border1: hsl(260 60% 20%);
-    --candy-color-accent-text1: hsl(260 60% 95%);
-    --candy-color-shadow1: hsl(80 100% 20% / 20%); */
+    --candy-color-background1: light-dark(
+      oklch(100% 0% 118),
+      oklch(23.5% 4.7% 143)
+    );
+    --candy-color-background2: light-dark(
+      oklch(100% 0% 118),
+      oklch(25.7% 5.5% 143)
+    );
+    --candy-color-background3: light-dark(
+      oklch(96.5% 3.5% 118),
+      oklch(27.9% 6.2% 143)
+    );
+    --candy-color-background4: light-dark(
+      oklch(94.2% 6% 118),
+      oklch(30.1% 7% 143)
+    );
 
-    --candy-color-background1: light-dark(hsl(75 35% 100%), hsl(115 15% 10%));
-    --candy-color-background2: light-dark(hsl(75 35% 100%), hsl(115 15% 19%));
-    --candy-color-background3: light-dark(hsl(75 35% 94%), hsl(115 15% 17%));
-    --candy-color-background4: light-dark(hsl(75 35% 90%), hsl(115 15% 14%));
+    --candy-color-text1: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
+    --candy-color-text2: light-dark(oklch(58% 5% 120), oklch(62% 4.5% 143));
 
-    --candy-color-text1: light-dark(hsl(75 20% 15%), hsl(115 15% 90%));
-    --candy-color-text2: light-dark(hsl(75 20% 25%), hsl(115 15% 70%));
-
-    --candy-color-border1: light-dark(hsl(75 35% 45%), hsl(115 15% 40%));
-    --candy-color-border2: light-dark(hsl(75 35% 70%), hsl(115 15% 30%));
-    --candy-color-border3: light-dark(hsl(75 35% 85%), hsl(115 15% 26%));
+    --candy-color-border1: light-dark(
+      oklch(65.5% 27.2% 121),
+      oklch(55.1% 15% 143)
+    );
+    --candy-color-border2: light-dark(
+      oklch(82.5% 18.2% 119),
+      oklch(41.6% 10.7% 143)
+    );
+    --candy-color-border3: light-dark(
+      oklch(91.3% 9% 119),
+      oklch(34.4% 8.5% 143)
+    );
 
     --candy-color-accent-background1: light-dark(
-      hsl(115 45% 32%),
-      hsl(75 60% 55%)
+      oklch(50.6% 32% 142),
+      oklch(81% 41.5% 122)
     );
     --candy-color-accent-background2: light-dark(
-      hsl(115 45% 28%),
-      hsl(75 60% 50%)
+      oklch(46.1% 28.7% 142),
+      oklch(79% 44.2% 123)
     );
-    --candy-color-accent-border1: light-dark(hsl(115 45% 10%), hsl(75 80% 80%));
-    --candy-color-accent-text1: light-dark(hsl(115 45% 100%), hsl(75 45% 5%));
+    --candy-color-accent-border1: light-dark(
+      oklch(24% 12.5% 142),
+      oklch(93.6% 26.5% 120)
+    );
+    --candy-color-accent-text1: light-dark(
+      oklch(100% 0% 142),
+      oklch(17.7% 5.8% 120)
+    );
 
     --candy-color-shadow1: light-dark(
-      hsl(115 45% 5% / 0%),
-      hsl(115 45% 5% / 0%)
+      oklch(15% 4% 120 / 8%),
+      oklch(10% 3% 143 / 35%)
     );
 
     /* Radio buttons & checkboxes */
@@ -124,7 +124,7 @@
     color-scheme: light dark;
     accent-color: var(--candy-color-accent-background1);
     background: var(--candy-color-background1);
-    color: var(--candy-color-text2);
+    color: var(--candy-color-text1);
   }
 }
 
@@ -153,10 +153,10 @@
     &:has(
       :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
     ) {
-      color: var(--candy-color-border1);
+      color: var(--candy-color-text2);
     }
 
-    > label {
+    & > label {
       display: block;
     }
   }
@@ -197,7 +197,7 @@
   background: var(--candy-color-background1);
   box-shadow:
     inset 0 1px 0 0 var(--candy-color-border2),
-    inset 0 2px 3px 0 var(--candy-color-background4);
+    inset 0 2px 3px 0 var(--candy-color-shadow1);
     }
 
     &:checked:not(:disabled, [aria-disabled="true"]) {
@@ -293,7 +293,7 @@
   .candy-table {
     box-sizing: border-box;
     background: var(--candy-color-background1);
-    color: var(--candy-color-text2);
+    color: var(--candy-color-text1);
     border-collapse: collapse;
 
     th {
@@ -314,7 +314,7 @@
 
     td {
       background: var(--candy-color-background1);
-      color: var(--candy-color-text2);
+      color: var(--candy-color-text1);
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
     }
 
@@ -328,7 +328,7 @@
         var(--_csstools-cf-13zgd4j-6-result),
         var(--candy-color-background3)
       );
-      color: var(--candy-color-text2);
+      color: var(--candy-color-text1);
       padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
     }
 
@@ -392,7 +392,7 @@
       background: transparent;
       transform: none;
       box-shadow: none;
-      color: var(--candy-color-border1);
+      color: var(--candy-color-text2);
       border-color: var(--candy-color-border3);
     }
 
@@ -541,16 +541,11 @@
     border-radius: var(--candy-select-radius);
   }
 
-  .candy-select:-moz-focusring {
-    color: transparent;
-    text-shadow: 0 0 0 var(--candy-color-text2);
-  }
-
   .candy-select:is(:disabled, [aria-disabled="true"]) {
     background: var(--_candy-select-arrow);
     --_candy-select-handle-fg: var(--candy-color-border1);
     --_candy-select-handle-bg: var(--candy-color-background3);
-    color: var(--candy-color-border1);
+    color: var(--candy-color-text2);
     border-color: var(--candy-color-border3);
     border-style: solid;
     box-shadow: none;
@@ -616,37 +611,38 @@
   background: var(--candy-color-background1);
   box-shadow:
     inset 0 1px 0 0 var(--candy-color-border2),
-    inset 0 2px 3px 0 var(--candy-color-background4);
+    inset 0 2px 3px 0 var(--candy-color-shadow1);
+
     box-sizing: border-box;
     color: var(--candy-color-text1);
     padding: var(--candy-input-padding-vertical)
       var(--candy-input-padding-horizontal);
     border-radius: var(--candy-input-radius);
-  }
 
-  .candy-input:is(:disabled, [aria-disabled="true"]) {
-    background: transparent;
-    box-shadow: none;
-    color: var(--candy-color-border1);
-    border-color: var(--candy-color-border3);
-  }
+    &:is(:disabled, [aria-disabled="true"]) {
+      background: transparent;
+      box-shadow: none;
+      color: var(--candy-color-text2);
+      border-color: var(--candy-color-border3);
+    }
 
-  .candy-input:focus-visible {
-    outline: 3px solid var(--candy-color-accent-background1);
-    outline-offset: -1px;
-    box-shadow:
-      inset 0 0 0 1px var(--candy-color-background1),
-      0 0 0 3px var(--candy-color-background1);
-  }
+    &:focus-visible {
+      outline: 3px solid var(--candy-color-accent-background1);
+      outline-offset: -1px;
+      box-shadow:
+        inset 0 0 0 1px var(--candy-color-background1),
+        0 0 0 3px var(--candy-color-background1);
+    }
 
-  .candy-input::placeholder {
-    opacity: unset;
-    color: var(--candy-color-border1);
-  }
+    &::placeholder {
+      opacity: unset;
+      color: var(--candy-color-text2);
+    }
 
-  .candy-input::selection {
-    background: var(--candy-color-text2);
-    color: var(--candy-color-background1);
+    &::selection {
+      background: var(--candy-color-text1);
+      color: var(--candy-color-background1);
+    }
   }
 }
 
@@ -717,7 +713,7 @@
   .candy-code {
     box-sizing: border-box;
     background: var(--candy-color-background3);
-    color: var(--candy-color-text2);
+    color: var(--candy-color-text1);
     border: 1px solid transparent;
     /* border: 1px solid var(--candy-color-border2); */
     overflow-x: auto;
@@ -740,7 +736,11 @@
         -45deg,
         var(--candy-color-background3) 0
           calc(0.5 * var(--candy-texture-striped-size)),
-        var(--candy-color-background1)
+        color-mix(
+            in oklab,
+            var(--candy-color-background1) 30%,
+            var(--candy-color-background3)
+          )
           calc(0.5 * var(--candy-texture-striped-size) + 0.5px)
           calc(1.5 * var(--candy-texture-striped-size) - 0.5px),
         var(--candy-color-background3)

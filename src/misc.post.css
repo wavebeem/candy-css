@@ -44,7 +44,7 @@
   .candy-code {
     box-sizing: border-box;
     background: var(--candy-color-background3);
-    color: var(--candy-color-text2);
+    color: var(--candy-color-text1);
     border: 1px solid transparent;
     /* border: 1px solid var(--candy-color-border2); */
     overflow-x: auto;

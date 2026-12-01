@@ -58,16 +58,11 @@
     border-radius: var(--candy-select-radius);
   }
 
-  .candy-select:-moz-focusring {
-    color: transparent;
-    text-shadow: 0 0 0 var(--candy-color-text2);
-  }
-
   .candy-select:is(:disabled, [aria-disabled="true"]) {
     background: var(--_candy-select-arrow);
     --_candy-select-handle-fg: var(--candy-color-border1);
     --_candy-select-handle-bg: var(--candy-color-background3);
-    color: var(--candy-color-border1);
+    color: var(--candy-color-text2);
     border-color: var(--candy-color-border3);
     border-style: solid;
     box-shadow: none;

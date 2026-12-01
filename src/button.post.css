@@ -14,7 +14,7 @@
       background: transparent;
       transform: none;
       box-shadow: none;
-      color: var(--candy-color-border1);
+      color: var(--candy-color-text2);
       border-color: var(--candy-color-border3);
     }
 

@@ -125,7 +125,7 @@ summary.candy-button {
 .site-header {
   line-height: 1;
   font-size: 1.25rem;
-  padding: 0.5rem 1rem;
+  padding: 0 1rem;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
@@ -133,9 +133,8 @@ summary.candy-button {
   z-index: 1;
   position: sticky;
   top: 0;
-
-  border-bottom: 2px solid var(--candy-color-border3);
-  box-shadow: inset 0 -1px 0 0 var(--candy-color-border1);
+  border-bottom: 1px solid var(--candy-color-border2);
+  box-shadow: 0 2px 4px 0 var(--candy-color-shadow1);
 }
 
 :any-link {
@@ -154,7 +153,7 @@ summary.candy-button {
 }
 
 .token.punctuation {
-  color: var(--candy-color-text2);
+  color: var(--candy-color-text1);
 }
 
 .token.attr-name,

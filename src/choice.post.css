@@ -17,10 +17,10 @@
     &:has(
       :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
     ) {
-      color: var(--candy-color-border1);
+      color: var(--candy-color-text2);
     }
 
-    > label {
+    & > label {
       display: block;
     }
   }
