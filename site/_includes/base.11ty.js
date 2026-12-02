@@ -34,10 +34,10 @@ export default function ({ title, content }) {
         <link rel="stylesheet" href="/candy.css" />
         <link rel="stylesheet" href="/site.css" />
         <script
-          async
           defer
           data-domain="candy.wavebeem.com"
-          src="https://plausible.io/js/plausible.js"
+          data-api="/p/api/event"
+          src="/p/js/script.js"
         ></script>
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:site" content="@wavebeem" />
