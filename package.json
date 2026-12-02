@@ -18,14 +18,16 @@
     "upgrade": "npm-check -u",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:meta": "node scripts/meta.js",
-    "build:css": "sass --no-source-map src/candy.scss site/candy.css",
-    "build": "npm run -s build:meta && npm run -s build:css",
-    "dev:css": "npm run -s build:meta && sass --watch --no-source-map src/candy.scss site/candy.css",
-    "dev:serve": "eleventy-dev-server --dir=site",
+    "build:favicons": "node scripts/favicons.js",
+    "build:css": "sass --no-source-map src/candy.scss _site/candy.css",
+    "build:site": "eleventy --quiet",
+    "build": "npm run -s build:meta && npm run -s build:css && npm run -s build:site",
+    "dev:css": "npm run -s build:meta && sass --watch --no-source-map src/candy.scss _site/candy.css",
+    "dev:serve": "eleventy --serve --quiet",
     "dev": "concurrently -k -c cyan,green \"npm:dev:*\"",
     "prepack": "npm run -s build:meta && sass --no-source-map src/candy.scss dist/candy.css",
     "format": "prettier --write src",
-    "check": "prettier --check src scripts && npm run -s build && node scripts/check-docs.js",
+    "check": "prettier --check src scripts site && npm run -s build && node scripts/check-docs.js",
     "preversion": "npm run -s check",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
@@ -44,11 +46,13 @@
     "ui library"
   ],
   "devDependencies": {
-    "@11ty/eleventy-dev-server": "^2.1.2",
+    "@11ty/eleventy": "^3.1.8",
     "concurrently": "^10.0.7",
     "npm-check": "^6.0.1",
     "prettier": "3.10.1",
-    "sass": "^1.89.2"
+    "prismjs": "^1.30.0",
+    "sass": "^1.89.2",
+    "sharp": "^0.35.5"
   },
   "publishConfig": {
     "access": "public",

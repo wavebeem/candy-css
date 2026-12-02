@@ -15,8 +15,8 @@
 
     box-sizing: border-box;
     color: $color-text;
-    padding: $padding-medium-control $padding-medium;
-    border-radius: 4px;
+    padding: minus-border($padding-medium) $padding-medium;
+    border-radius: $radius-small;
 
     &:is(textarea) {
       resize: none;
@@ -38,11 +38,12 @@
     &.candy-autosize {
       field-sizing: content;
       min-block-size: calc(3lh + 2 * $padding-medium);
+      max-block-size: 100dvh;
     }
 
     &::selection {
-      background: $color-text;
-      color: $color-background;
+      background: $color-accent;
+      color: $color-accent-text;
     }
   }
 }

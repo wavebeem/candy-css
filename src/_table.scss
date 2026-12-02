@@ -10,7 +10,7 @@
 
     th {
       @include label;
-      padding: 0.5rem $padding-large;
+      padding: $padding-medium $padding-large;
       text-align: left;
     }
 
@@ -21,7 +21,7 @@
     td {
       background: $color-background;
       color: $color-text;
-      padding: 0.5rem $padding-large;
+      padding: $padding-medium $padding-large;
     }
 
     :is(tfoot, thead) :is(th, td) {
@@ -30,7 +30,7 @@
         $color-surface
       );
       color: $color-text;
-      padding: 0.5rem $padding-large;
+      padding: $padding-medium $padding-large;
     }
 
     thead {

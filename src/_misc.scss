@@ -2,25 +2,35 @@
 @use "util" as *;
 
 @layer candy.misc {
+  $hover-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 4%);
+  $active-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 12%);
+
   :is(
     .candy-choice:not(:has(#{$disabled})),
     :is(
       .candy-button,
       .candy-select,
       .candy-interactive,
-      .candy-disclosure > summary
+      .candy-accordion > details > summary
     ):not(#{$disabled})
   ) {
     &:hover {
-      box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b / 4%);
+      box-shadow: $hover-tint;
     }
 
     &:active {
-      box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b / 12%);
+      box-shadow: $active-tint;
     }
   }
 
-  :where(.candy-interactive, .candy-disclosure > summary):focus-visible {
+  .candy-choice:not(:has(#{$disabled})):has(:focus-visible):not(:active) {
+    box-shadow: $hover-tint;
+  }
+
+  :where(
+    .candy-interactive,
+    .candy-accordion > details > summary
+  ):focus-visible {
     @include focus-ring;
   }
 
@@ -37,7 +47,15 @@
     background: $color-card;
     border: 1px solid transparent;
     padding: $padding-large $padding-large;
-    border-radius: 16px;
+    border-radius: $radius-large;
+  }
+
+  .candy-background {
+    background: $color-background;
+  }
+
+  .candy-surface {
+    background: $color-surface;
   }
 
   .candy-box {
@@ -58,11 +76,11 @@
     box-sizing: border-box;
     border: 0;
     border-top: 1px solid $color-divider;
-    margin: 0.5rem 0;
+    margin: $padding-medium 0;
   }
 
   .candy-prose :where(pre),
-  .candy-code {
+  .candy-pre {
     box-sizing: border-box;
     background: $color-surface;
     color: $color-text;
@@ -70,7 +88,15 @@
     /* border: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
     overflow-x: auto;
     padding: $padding-large $padding-large;
-    border-radius: 8px;
+    border-radius: $radius-medium;
+  }
+
+  .candy-prose :where(:not(pre) > code),
+  .candy-code {
+    background: $color-surface;
+    color: $color-text;
+    padding: calc(1em / 32) calc(1em / 16);
+    border-radius: calc(1em / 8);
   }
 
   .candy-focus:focus-visible {

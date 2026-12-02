@@ -1,0 +1,48 @@
+/* Use Google Fonts directly, or download and self-host with @font-face */
+
+:root {
+  font-family: "Open Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+:is(h1, h2) {
+  font-family: "Jost", system-ui, sans-serif;
+}
+
+:is(h1, h2, h3) {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: var(--candy-label-font-weight);
+}
+
+:is(pre, code, kbd, samp) {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-ligatures: none;
+  /* Match x-height of body font */
+  font-size-adjust: 0.535;
+}
+
+/* prettier-ignore */
+@media (width >= 900px) {
+  body { font-size: 1.2rem; }
+  h1   { font-size: 3.5rem; }
+  h2   { font-size: 2.0rem; }
+  h3   { font-size: 1.5rem; }
+  pre  { font-size: 1.0rem; }
+}

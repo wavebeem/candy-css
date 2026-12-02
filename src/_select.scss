@@ -15,23 +15,23 @@
         calc(100% - $handle - $padding-large) 50% / #{$handle} $handle no-repeat;
 
     @include label;
-    @include button($color-surface, $color-border, $arrow);
+    @include button($color-surface-raised, $color-border, $arrow);
     --_candy-select-handle-fg: #{$color-text};
     box-sizing: border-box;
     -webkit-appearance: none;
     appearance: none;
     color: $color-text;
 
-    padding: $padding-medium-control $padding-large;
+    padding: minus-border($padding-medium) $padding-large;
     padding-right: calc(2 * $padding-large + 2 * $handle);
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: $radius-small;
 
     &#{$disabled} {
       @include disabled;
 
       background: $arrow;
-      --_candy-select-handle-fg: #{$color-border};
+      --_candy-select-handle-fg: #{$color-text-muted};
     }
 
     &:focus-visible {

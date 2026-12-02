@@ -11,10 +11,22 @@ $color-accent-border: var(--candy-color-accent-border);
 $color-accent-text: var(--candy-color-accent-text);
 $color-shadow: var(--candy-color-shadow);
 
+$color-surface-raised: light-dark(
+  #{$color-surface},
+  oklch(from #{$color-surface} calc(l + 0.07) c h)
+);
+
 $padding-small: var(--candy-padding-small);
 $padding-medium: var(--candy-padding-medium);
 $padding-large: var(--candy-padding-large);
 
-$padding-medium-control: calc($padding-medium - 1px);
+$radius-small: var(--candy-radius-small);
+$radius-medium: var(--candy-radius-medium);
+$radius-large: var(--candy-radius-large);
+
+$label-font-weight: var(--candy-label-font-weight);
+
+$underline-offset: var(--candy-underline-offset);
+$underline-thickness: var(--candy-underline-thickness);
 
 $disabled: ':is(:disabled, [aria-disabled="true"])';

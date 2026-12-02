@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.0
+
+- Basically a complete rewrite... please re-read the docs!
+
 ## v0.3.0
 
 - `--candy-choice-item-radius` now defaults to `0px`

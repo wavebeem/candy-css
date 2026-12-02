@@ -3,3 +3,4 @@ node_modules
 .notes
 src/_meta.scss
 dist
+_site

@@ -2,10 +2,29 @@
 @use "util" as *;
 
 @layer candy.disclosure {
-  .candy-disclosure {
-    border-bottom: 1px solid $color-divider;
+  .candy-disclosure > summary {
+    @include label;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: $padding-medium;
+    max-width: max-content;
+    color: $color-accent;
+    border-radius: 2px;
+    user-select: none;
 
-    &:not(.candy-disclosure + .candy-disclosure) {
+    &:hover {
+      text-decoration-line: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 1px;
+    }
+  }
+
+  .candy-accordion > details {
+    & + details {
       border-top: 1px solid $color-divider;
     }
 
@@ -20,6 +39,13 @@
       user-select: none;
     }
 
+    &[open]::details-content {
+      padding: $padding-medium $padding-large;
+      margin-trim: block;
+    }
+  }
+
+  :is(.candy-disclosure, .candy-accordion > details) {
     & > summary::-webkit-details-marker {
       display: none;
     }

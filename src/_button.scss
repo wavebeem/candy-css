@@ -4,14 +4,14 @@
 @layer candy.button {
   .candy-button {
     @include label;
-    @include button($color-surface, $color-border);
+    @include button($color-surface-raised, $color-border);
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: $padding-small;
     color: $color-text;
-    padding: $padding-medium-control $padding-large;
+    padding: minus-border($padding-medium) $padding-large;
     border-radius: 128px;
 
     &#{$disabled} {

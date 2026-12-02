@@ -2,13 +2,13 @@
 @use "util" as *;
 
 @layer candy.fieldset {
-  $padding: 0.5rem;
+  $padding: $padding-medium;
 
   .candy-fieldset {
     border: 1px solid $color-divider-strong;
     padding: $padding;
     margin: 0;
-    border-radius: 8px;
+    border-radius: $radius-medium;
   }
 
   .candy-legend {
@@ -16,7 +16,7 @@
 
     border: 0;
     padding-top: 0;
-    padding-right: 0.5rem;
+    padding-right: $padding-medium;
     padding-bottom: 0;
     padding-left: 0;
     margin: 0;
