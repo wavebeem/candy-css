@@ -5,7 +5,7 @@ import { loadSections } from "./sections.js";
 function renderTOCLink({ id, title, groupStart }) {
   return html`${groupStart ? html`<hr class="candy-divider toc-divider" />` : null}<a
       href="#${id}"
-      class="toc-link candy-link-subtle candy-focus-inset"
+      class="toc-link candy-link-plain candy-focus-inset"
       >${{ unsafeHTML: title }}</a
     >`;
 }
@@ -45,10 +45,7 @@ function renderSection({ id, title, description, helpers, example }) {
   `;
 }
 
-export const data = {
-  layout: "base.11ty.js",
-  title: "Docs",
-};
+export const data = { layout: "base.11ty.js", title: "Docs" };
 
 export default async function () {
   const sections = await loadSections();
