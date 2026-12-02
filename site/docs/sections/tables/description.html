@@ -1,11 +1,19 @@
 <h2>Tables</h2>
 
-<p>
-  A table with row headers: <code>th</code> elements inside the
-  <code>tbody</code>.
+<p class="candy-prose">
+  A <code>.candy-table</code> inside a <code>.candy-box</code> with a responsive
+  wrapper added. The responsive wrapper is not part of
+  <b class="site-logo">candy.css</b>. The table doesn't have its own external
+  border, so if you want one you should add <code>.candy-box</code> on the table
+  itself. If you want a responsive table, then the scroll code should be on the
+  parent element along with
+  <code>.candy-box</code>
 </p>
 
-<p>
-  A table with a footer: a <code>tfoot</code> element including
-  <code>th</code> and <code>td</code> children.
+<p class="candy-prose">
+  Use <code>.candy-table &gt; thead &gt; th</code> for row headers.
+</p>
+
+<p class="candy-prose">
+  Use <code>.candy-table &gt; tfoot &gt; :is(th, td)</code> for table footers.
 </p>
