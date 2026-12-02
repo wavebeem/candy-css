@@ -67,7 +67,7 @@ main {
 section {
   box-sizing: border-box;
   padding-inline: 1rem;
-  max-width: 100ch;
+  max-width: 72rem;
   margin: 0 auto;
 }
 
