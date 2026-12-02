@@ -1,17 +1,13 @@
-import fs from "node:fs";
+import fs from "node:fs/promises";
 
 function read(path) {
-  return fs.readFileSync(new URL(path, import.meta.url), "utf-8");
+  return fs.readFile(new URL(path, import.meta.url), "utf-8");
 }
 
-const sectionsDir = new URL("../site/docs/sections/", import.meta.url);
-const docs = fs
-  .readdirSync(sectionsDir, { recursive: true })
-  .filter((file) => /description(-\d+)?\.html$/.test(file))
-  .map((file) => fs.readFileSync(new URL(file, sectionsDir), "utf-8"))
-  .join("\n");
+const referencePath = "site/docs/sections/reference/description.html";
+const docs = await read(`../${referencePath}`);
 
-const css = read("../_site/candy.css");
+const css = await read("../_site/candy.css");
 
 const names = new Set(
   [
@@ -30,14 +26,31 @@ const missing = [...names].filter((name) => !documented.has(name)).sort();
 const stale = [...documented].filter((name) => !names.has(name)).sort();
 
 if (missing.length > 0) {
-  console.error(
-    `Not documented in site/docs/sections:\n  ${missing.join("\n  ")}`,
-  );
+  console.error(`Not listed in ${referencePath}:\n  ${missing.join("\n  ")}`);
 }
 if (stale.length > 0) {
-  console.error(`Documented but not in candy.css:\n  ${stale.join("\n  ")}`);
+  console.error(
+    `Listed in ${referencePath} but not in candy.css:\n  ${stale.join("\n  ")}`,
+  );
 }
-if (missing.length > 0 || stale.length > 0) {
+const wrongDefaults = [];
+for (const [, name, documentedValue] of docs.matchAll(
+  /<td><code>(--candy-[\w-]+)<\/code><\/td>(?:(?!<\/tr>)[\s\S])*?<td class="candy-table-numeric"><code>([^<]*)<\/code><\/td>\s*<\/tr>/g,
+)) {
+  const actualValue = css.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1];
+  if (documentedValue !== actualValue) {
+    wrongDefaults.push(
+      `${name}: listed ${documentedValue}, actually ${actualValue}`,
+    );
+  }
+}
+
+if (wrongDefaults.length > 0) {
+  console.error(
+    `Wrong default values in ${referencePath}:\n  ${wrongDefaults.join("\n  ")}`,
+  );
+}
+if (missing.length > 0 || stale.length > 0 || wrongDefaults.length > 0) {
   process.exit(1);
 }
 console.log(`All ${names.size} classes and custom properties are documented.`);

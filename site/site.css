@@ -1,27 +1,27 @@
 @font-face {
   font-family: "Open Sans";
-  src: url("/fonts/OpenSans.ttf") format("truetype");
+  src: url("/fonts/OpenSans.woff2") format("woff2");
   font-weight: 300 800;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Jost";
-  src: url("/fonts/Jost.ttf") format("truetype");
+  src: url("/fonts/Jost.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: "IBM Plex Mono";
-  src: url("/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "IBM Plex Mono";
-  src: url("/fonts/IBMPlexMono-Medium.ttf") format("truetype");
+  src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
@@ -103,6 +103,7 @@ h2,
 .site-logo,
 .site-logo-title {
   font-family: var(--site-font-display);
+  font-feature-settings: "ss01";
 }
 
 h1,
@@ -234,10 +235,6 @@ h3 {
   padding: calc(0.25rem + 1px) 1rem;
   font-weight: var(--candy-label-font-weight);
   color: var(--candy-color-accent);
-
-  :hover {
-    text-decoration-line: underline;
-  }
 }
 
 @media (width >= 900px) {
@@ -272,6 +269,10 @@ samp {
   font-size-adjust: var(--site-font-sans-aspect);
 }
 
+:not(pre) > code {
+  font-size: 0.9em;
+}
+
 .font-mono {
   font-family: var(--site-font-monospace);
   font-variant-ligatures: none;
@@ -279,14 +280,6 @@ samp {
 
 :where(.docs-content, .content) li + li {
   margin-top: 0.5rem;
-}
-
-.site-columns-auto {
-  --gap: 1rem;
-  --grid-min: 10rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr));
-  gap: var(--gap);
 }
 
 .site-columns-auto-fit {
@@ -301,16 +294,17 @@ samp {
   --grid-min: 0;
 }
 
-.site-table-responsive {
-  overflow-x: auto;
-}
-
-.site-table-responsive > table {
-  width: 100%;
-}
-
 .site-table-music > table > thead > tr > th:nth-of-type(2) {
   min-width: 300px;
+}
+
+.site-table-reference :is(th, td) {
+  white-space: nowrap;
+}
+
+.site-table-reference :is(th, td):nth-child(2) {
+  white-space: normal;
+  min-width: 15rem;
 }
 
 .site-nav-menu {
@@ -442,6 +436,10 @@ samp {
 
 .site-toc a {
   display: block;
+}
+
+.toc-divider {
+  margin-inline: 1rem;
 }
 
 .site-list {

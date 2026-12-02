@@ -2,35 +2,23 @@ import { assetUrl } from "../_lib/asset-url.js";
 import { siteNav } from "../_lib/components.js";
 import { html } from "../_lib/html.js";
 
-export default function ({ title, content }) {
+export default async function ({ title, content }) {
+  const [favicon16, favicon32, favicon180, favicon192, favicon512] =
+    await Promise.all(
+      [16, 32, 180, 192, 512].map((size) => assetUrl(`favicon-${size}.png`)),
+    );
   return html`<!doctype html>
     <html lang="en" class="candy-root">
       <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>${title ? `${title} | candy.css` : "candy.css"}</title>
-        <link rel="icon" sizes="16x16" href="${assetUrl("favicon-16.png")}" />
-        <link rel="icon" sizes="32x32" href="${assetUrl("favicon-32.png")}" />
-        <link
-          rel="icon"
-          sizes="180x180"
-          href="${assetUrl("favicon-180.png")}"
-        />
-        <link
-          rel="icon"
-          sizes="192x192"
-          href="${assetUrl("favicon-192.png")}"
-        />
-        <link
-          rel="icon"
-          sizes="512x512"
-          href="${assetUrl("favicon-512.png")}"
-        />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="${assetUrl("favicon-180.png")}"
-        />
+        <link rel="icon" sizes="16x16" href="${favicon16}" />
+        <link rel="icon" sizes="32x32" href="${favicon32}" />
+        <link rel="icon" sizes="180x180" href="${favicon180}" />
+        <link rel="icon" sizes="192x192" href="${favicon192}" />
+        <link rel="icon" sizes="512x512" href="${favicon512}" />
+        <link rel="apple-touch-icon" sizes="180x180" href="${favicon180}" />
         <link rel="stylesheet" href="/candy.css" />
         <link rel="stylesheet" href="/site.css" />
         <script
@@ -49,7 +37,7 @@ export default function ({ title, content }) {
         />
         <meta
           name="og:image"
-          content="https://candy.wavebeem.com${assetUrl("favicon-512.png")}"
+          content="https://candy.wavebeem.com${favicon512}"
         />
       </head>
       <body>

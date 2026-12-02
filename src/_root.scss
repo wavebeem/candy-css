@@ -43,7 +43,7 @@
     --candy-label-font-weight: 500;
 
     --candy-underline-offset: 0.2em;
-    --candy-underline-thickness: 1px;
+    --candy-underline-thickness: 0.5px;
 
     --candy-striped-size: 4px;
 
@@ -52,10 +52,6 @@
     scrollbar-color: var(--candy-color-accent) transparent;
     background: var(--candy-color-background);
     color: var(--candy-color-text);
-
-    @media (resolution >= 2dppx) {
-      --candy-underline-thickness: 0.5px;
-    }
   }
 
   .candy-root ::selection {

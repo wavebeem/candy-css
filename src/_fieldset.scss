@@ -16,10 +16,10 @@
 
     border: 0;
     padding-top: 0;
-    padding-right: $padding-medium;
+    padding-inline-end: $padding-medium;
     padding-bottom: $padding-small;
-    padding-left: 0;
+    padding-inline-start: 0;
     margin: 0;
-    margin-left: calc(-1 * $padding - 1px);
+    margin-inline-start: calc(-1 * $padding - 1px);
   }
 }

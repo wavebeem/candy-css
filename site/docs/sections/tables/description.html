@@ -1,19 +1,31 @@
 <h2>Tables</h2>
 
-<p class="candy-prose">
-  A <code>.candy-table</code> inside a <code>.candy-box</code> with a responsive
-  wrapper added. The responsive wrapper is not part of
-  <b class="site-logo">candy.css</b>. The table doesn't have its own external
-  border, so if you want one you should add <code>.candy-box</code> on the table
-  itself. If you want a responsive table, then the scroll code should be on the
-  parent element along with
-  <code>.candy-box</code>
+<p>
+  <code>.candy-table</code> has no outer border. For one, wrap it in a
+  <code>.candy-box</code>, or put <code>.candy-box</code> on the table itself.
 </p>
 
-<p class="candy-prose">
-  Use <code>.candy-table &gt; thead &gt; th</code> for row headers.
+<p>
+  Wide tables should scroll instead of overflowing the page. Wrap the table in
+  <code>.candy-table-scroll</code>, which also makes the table fill its width.
+  Add <code>tabindex="0"</code> and <code>.candy-focus</code> to the wrapper so
+  keyboard users can scroll it too.
 </p>
 
-<p class="candy-prose">
-  Use <code>.candy-table &gt; tfoot &gt; :is(th, td)</code> for table footers.
+<p>
+  Put <code>.candy-table-numeric</code> on cells with numbers, including their
+  header. It right-aligns them and makes every digit the same width, so the
+  digits line up. It also works on a whole row or table, but that right-aligns
+  text cells too.
+</p>
+
+<p>
+  For values that are always the same length, like dates, times, and IDs, use
+  <code>.candy-tabular-nums</code> instead. It lines up the digits without
+  changing alignment, and it works outside of tables too.
+</p>
+
+<p>
+  Use <code>&lt;th&gt;</code> inside <code>&lt;tbody&gt;</code> for row headers,
+  and <code>&lt;tfoot&gt;</code> for table footers.
 </p>

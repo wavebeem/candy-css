@@ -1,17 +1,50 @@
-import fs from "node:fs";
+import fs from "node:fs/promises";
 
 const dir = new URL("sections/", import.meta.url);
 
-function readOptional(url) {
-  return fs.existsSync(url)
-    ? fs.readFileSync(url, "utf-8").replaceAll("\r\n", "\n").trim()
-    : "";
+const helperLanguages = { css: "css", html: "markup", js: "js", mjs: "js" };
+
+async function readOptional(url) {
+  try {
+    const text = await fs.readFile(url, "utf-8");
+    return text.replaceAll("\r\n", "\n").trim();
+  } catch (error) {
+    if (error.code === "ENOENT") return "";
+    throw error;
+  }
 }
 
-export function loadSections() {
-  const order = JSON.parse(fs.readFileSync(new URL("order.json", dir)));
-  const folders = fs
-    .readdirSync(dir, { withFileTypes: true })
+async function loadHelpers(folder) {
+  const helpersDir = new URL("helpers/", folder);
+  let names;
+  try {
+    names = await fs.readdir(helpersDir);
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+  return Promise.all(
+    names.sort().map(async (name) => {
+      const language = helperLanguages[name.split(".").at(-1)];
+      if (!language) {
+        throw new Error(
+          `Unknown helper file type: ${helpersDir.pathname}${name}`,
+        );
+      }
+      const code = await readOptional(new URL(name, helpersDir));
+      return { name, language, code };
+    }),
+  );
+}
+
+export async function loadSections() {
+  const groups = JSON.parse(
+    await fs.readFile(new URL("order.json", dir), "utf-8"),
+  );
+  const order = groups.flat();
+  const groupStarts = new Set(groups.map((group) => group[0]));
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const folders = entries
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
   const unlisted = folders.filter((name) => !order.includes(name));
@@ -21,18 +54,23 @@ export function loadSections() {
       `site/docs/sections/order.json is out of sync. Not listed: [${unlisted.join(", ")}]. No folder: [${missing.join(", ")}].`,
     );
   }
-  return order.map((name) => {
-    const folder = new URL(`${name}/`, dir);
-    const description = readOptional(new URL("description.html", folder));
-    const example = readOptional(new URL("example.html", folder));
-    const snippet = readOptional(new URL("snippet.css", folder));
-    const [heading, title] = description.match(/<h2>([\s\S]*?)<\/h2>/);
-    return {
-      id: name,
-      title,
-      description: description.replace(heading, ""),
-      example,
-      snippet,
-    };
-  });
+  return Promise.all(
+    order.map(async (name) => {
+      const folder = new URL(`${name}/`, dir);
+      const [description, example, helpers] = await Promise.all([
+        readOptional(new URL("description.html", folder)),
+        readOptional(new URL("example.html", folder)),
+        loadHelpers(folder),
+      ]);
+      const [heading, title] = description.match(/<h2>([\s\S]*?)<\/h2>/);
+      return {
+        id: name,
+        title,
+        groupStart: groupStarts.has(name) && name !== order[0],
+        description: description.replace(heading, ""),
+        helpers,
+        example,
+      };
+    }),
+  );
 }

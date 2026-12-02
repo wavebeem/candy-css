@@ -28,7 +28,7 @@ export default function () {
       </section>
 
       <section>
-        <h2>Classic installation</h2>
+        <h2>Self hosting</h2>
         <p>
           Download
           <a download href="/candy.css" class="candy-link">candy.css</a>

@@ -10,9 +10,17 @@
 
     $arrow:
       linear-gradient(-$angle, transparent 50%, $handle-fg calc(50% + $blur))
-        calc(100% - $padding-large - 0.5px) 50% / #{$handle} $handle no-repeat,
+        var(--_candy-select-arrow-right-x) 50% / #{$handle} $handle no-repeat,
       linear-gradient($angle, transparent 50%, $handle-fg calc(50% + $blur))
-        calc(100% - $handle - $padding-large) 50% / #{$handle} $handle no-repeat;
+        var(--_candy-select-arrow-left-x) 50% / #{$handle} $handle no-repeat;
+
+    --_candy-select-arrow-right-x: calc(100% - #{$padding-large} - 0.5px);
+    --_candy-select-arrow-left-x: calc(100% - #{$handle} - #{$padding-large});
+
+    &:dir(rtl) {
+      --_candy-select-arrow-right-x: calc(#{$padding-large} + #{$handle});
+      --_candy-select-arrow-left-x: calc(#{$padding-large} + 0.5px);
+    }
 
     @include label;
     @include button($color-surface-raised, $color-border, $arrow);
@@ -23,7 +31,7 @@
     color: $color-text;
 
     padding: minus-border($padding-medium) $padding-large;
-    padding-right: calc(2 * $padding-large + 2 * $handle);
+    padding-inline-end: calc(2 * $padding-large + 2 * $handle);
     border: 1px solid transparent;
     border-radius: $radius-small;
 

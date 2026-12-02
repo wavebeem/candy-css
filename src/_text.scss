@@ -6,6 +6,10 @@
     @include label;
   }
 
+  .candy-tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Link */
   :is(
     .candy-prose :where(a),
@@ -35,7 +39,13 @@
   :is(.candy-link-subtle, .candy-link-plain) {
     text-decoration-line: none;
 
-    &:hover {
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+
+    &:active {
       text-decoration-line: underline;
     }
   }

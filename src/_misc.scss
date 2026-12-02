@@ -14,8 +14,10 @@
       .candy-accordion > details > summary
     ):not(#{$disabled})
   ) {
-    &:hover {
-      box-shadow: $hover-tint;
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: $hover-tint;
+      }
     }
 
     &:active {

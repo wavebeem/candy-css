@@ -13,7 +13,16 @@
     border-radius: 2px;
     user-select: none;
 
-    &:hover {
+    text-decoration-thickness: $underline-thickness;
+    text-underline-offset: $underline-offset;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+
+    &:active {
       text-decoration-line: underline;
     }
 

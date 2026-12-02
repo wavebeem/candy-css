@@ -11,7 +11,7 @@
     th {
       @include label;
       padding: $padding-medium $padding-large;
-      text-align: left;
+      text-align: start;
     }
 
     tbody tr:not(:last-of-type) {
@@ -41,6 +41,19 @@
     tfoot {
       border-top: 1px solid $color-divider;
       border-bottom: 0;
+    }
+  }
+
+  :is(.candy-table-numeric, .candy-table-numeric :is(th, td)) {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .candy-table-scroll {
+    overflow-x: auto;
+
+    & > .candy-table {
+      width: 100%;
     }
   }
 }
