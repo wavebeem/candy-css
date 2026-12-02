@@ -1,26 +1,50 @@
+@use "tokens" as *;
+@use "util" as *;
+
 @layer candy.text {
-  /* Text styles */
-  .candy-prose
-    :where(h1, h2, h3, h4, h5, h6, b, i, em, strong, :not(pre) > code),
-  .candy-bright {
-    color: var(--candy-color-text);
+  .candy-label {
+    @include label;
   }
 
   /* Link */
-  .candy-prose :where(a),
-  .candy-link {
-    color: var(--candy-color-accent);
-    border-radius: var(--candy-link-radius);
-    text-decoration-thickness: var(--candy-link-underline);
-    text-underline-offset: var(--candy-link-offset);
+  :is(
+    .candy-prose :where(a),
+    .candy-link,
+    .candy-link-subtle,
+    .candy-link-plain
+  ) {
+    color: $color-accent;
+    border-radius: 2px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+
+    @media (resolution >= 2dppx) {
+      text-decoration-thickness: 0.5px;
+    }
 
     &:focus-visible {
       text-decoration-line: none;
-      outline: 2px solid var(--candy-color-accent);
+      outline: 2px solid $color-accent;
       outline-offset: 1px;
       box-shadow:
-        0 0 0 1px var(--candy-color-background),
-        0 0 0 4px var(--candy-color-background);
+        0 0 0 1px $color-background,
+        0 0 0 4px $color-background;
     }
+  }
+
+  .candy-link {
+    text-decoration-line: underline;
+  }
+
+  :is(.candy-link-subtle, .candy-link-plain) {
+    text-decoration-line: none;
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .candy-link-plain {
+    color: inherit;
   }
 }

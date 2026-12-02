@@ -9,7 +9,7 @@ function* range(start, end) {
 function htmlToCode(code) {
   // - Remove initial newlines
   // - Remove trailing whitespace
-  // - Split on newlines
+  // - Split on newlinesæ
   const lines = code.replace(/^\n*/, "").replace(/\s+$/, "").split("\n");
   const match = lines[0].match(/^[ ]*/);
   if (match) {
@@ -25,29 +25,6 @@ function htmlToCode(code) {
     }
   }
   return lines.join("\n");
-}
-
-function cleanCSSPropertyValue(value) {
-  return value.trim();
-}
-
-function stringMatchesPattern(string, pattern) {
-  if (pattern.endsWith("*")) {
-    return string.startsWith(pattern.slice(0, -1));
-  }
-  return string === pattern;
-}
-
-function stringSplit(string) {
-  return string.trim().split(/\s+/);
-}
-
-const candyRoot = document.querySelector(".candy-root");
-const baseCustomProperties = {};
-// Baseline 2026 :X
-// Chrome held us back from using getComputedStyle() here in favor of this API
-for (const [key, val] of candyRoot.computedStyleMap().entries()) {
-  baseCustomProperties[key] = cleanCSSPropertyValue(val.join(", "));
 }
 
 class InjectExample extends HTMLElement {
@@ -71,13 +48,8 @@ class InjectExample extends HTMLElement {
     const details = document.createElement("details");
     const summary = document.createElement("summary");
     summary.textContent = "Show code";
-    summary.className = "candy-button";
+    summary.className = "candy-label candy-link-subtle site-summary-link";
     details.insertAdjacentElement("beforeend", summary);
-    if ("properties" in this.dataset) {
-      const propertyEditor = document.createElement("custom-properties-editor");
-      propertyEditor.dataset.properties = this.dataset.properties;
-      details.insertAdjacentElement("beforeend", propertyEditor);
-    }
     details.insertAdjacentElement("beforeend", pre);
     this.insertAdjacentElement("beforeend", divH3);
     this.insertAdjacentElement("beforeend", div);
@@ -87,52 +59,15 @@ class InjectExample extends HTMLElement {
 
 customElements.define("inject-example", InjectExample);
 
-class CustomPropertiesEditor extends HTMLElement {
-  connectedCallback() {
-    const patterns = stringSplit(this.dataset.properties || "");
-    const properties = Object.keys(baseCustomProperties).filter((key) =>
-      patterns.some((pattern) => stringMatchesPattern(key, pattern)),
-    );
-    // TODO: Don't alter class list in a custom element
-    this.classList.add("candy-card", "site-property-editor");
-    const title = document.createElement("h3");
-    title.className = "site-property-editor-title";
-    title.textContent = "CSS custom properties";
-    this.append(title);
-    const grid = document.createElement("div");
-    grid.className = "site-property-editor-grid";
-    this.append(grid);
-    for (const prop of properties) {
-      const label = document.createElement("label");
-      label.textContent = prop;
-      const input = document.createElement("input");
-      input.className = "candy-input";
-      input.placeholder = baseCustomProperties[prop] || "";
-      input.addEventListener(
-        "input",
-        (event) => {
-          candyRoot.style.setProperty(prop, event.target.value);
-        },
-        false,
-      );
-      grid.append(label, input);
-    }
-  }
-}
-
-customElements.define("custom-properties-editor", CustomPropertiesEditor);
-
 class SiteToc extends HTMLElement {
   connectedCallback() {
     for (const h2 of document.querySelectorAll("h2")) {
       const a = document.createElement("a");
       a.href = `#${h2.id}`;
       a.textContent = h2.textContent;
-      a.className = "toc-link candy-link";
+      a.className = "toc-link candy-link-subtle";
       this.append(a);
-      h2.innerHTML = html`<a
-        href="#${h2.id}"
-        class="candy-link site-link-header"
+      h2.innerHTML = html`<a href="#${h2.id}" class="candy-link-plain"
         >${h2.innerHTML}</a
       >`;
     }

@@ -8,10 +8,10 @@ You can use npm to load candy.css on a local server.
 
 ```
 $ npm install
-$ npm start
+$ npm run dev
 ```
 
-Edit `src/candy.css`. It's the only file that gets published to npm. Open your browser to the URL printed in your terminal.
+Edit the Sass files in `src/`. Only the compiled `dist/candy.css` gets published to npm. Open your browser to the URL printed in your terminal.
 
 > If you're unfamiliar with npm, you can [download the Node.js installer here](https://nodejs.org/en/download/) to get started with npm. Read more about [how to use npm here](https://docs.npmjs.com/about-npm/).
 

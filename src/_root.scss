@@ -3,10 +3,6 @@
     /* Colors */
     --candy-color-background: light-dark(
       oklch(100% 0% 118),
-      oklch(23.5% 4.7% 143)
-    );
-    --candy-color-background: light-dark(
-      oklch(100% 0% 118),
       oklch(25.7% 5.5% 143)
     );
     --candy-color-surface: light-dark(
@@ -26,18 +22,14 @@
       oklch(55.1% 15% 143)
     );
     --candy-color-divider: light-dark(
-      oklch(82.5% 18.2% 119),
-      oklch(41.6% 10.7% 143)
-    );
-    --candy-color-divider: light-dark(
       oklch(91.3% 9% 119),
       oklch(34.4% 8.5% 143)
     );
-
-    --candy-color-accent: light-dark(
-      oklch(50.6% 32% 142),
-      oklch(81% 41.5% 122)
+    --candy-color-divider-strong: light-dark(
+      oklch(78.4% 18.1% 121),
+      oklch(44.8% 11.8% 143)
     );
+
     --candy-color-accent: light-dark(
       oklch(46.1% 28.7% 142),
       oklch(79% 44.2% 123)
@@ -51,71 +43,18 @@
       oklch(17.7% 5.8% 120)
     );
 
-    --candy-color-shadow: light-dark(
-      oklch(15% 4% 120 / 8%),
-      oklch(10% 3% 143 / 35%)
-    );
-
-    /* Radio buttons & checkboxes */
-    --candy-choice-item-radius: 8px;
-    --candy-choice-item-size: 1.5rem;
-    --candy-choice-gap: 0.5rem;
-    --candy-choice-padding-vertical: 0.5rem;
-    --candy-choice-padding-horizontal: 0.5rem;
-
-    /* Buttons */
-    --candy-button-radius: 128px;
-
-    /* Selects */
-    --candy-select-padding-horizontal: 1rem;
-    --candy-select-padding-vertical: 0.5rem;
-    --candy-select-radius: 4px;
-
-    /* Inputs */
-    --candy-input-padding-vertical: 0.5rem;
-    --candy-input-padding-horizontal: 0.5rem;
-    --candy-input-radius: 4px;
-
-    /* Tables */
-    --candy-table-padding-vertical: 0.5rem;
-
-    /* Code */
-    --candy-code-radius: 8px;
-
-    /* Cards */
-    --candy-card-radius: 16px;
+    --candy-color-shadow: light-dark(oklch(35% 5% 120), oklch(5% 2% 143));
 
     --candy-padding-small: 4px;
     --candy-padding-medium: 8px;
     --candy-padding-large: 16px;
 
-    /* Fieldsets */
-    --candy-fieldset-padding-horizontal: 0.5rem;
-    --candy-fieldset-padding-vertical: 0.5rem;
-    --candy-fieldset-radius: 8px;
-
-    /* Legends */
-    --candy-legend-padding-horizontal: 0.5rem;
-    --candy-legend-padding-vertical: 0rem;
-
-    /* Dividers */
-    --candy-divider-margin-horizontal: 0rem;
-    --candy-divider-margin-vertical: 0.5rem;
-
     /* Textures */
-    --candy-texture-striped-size: 4px;
-
-    /* Links */
-    --candy-link-radius: 2px;
-    --candy-link-underline: 1px;
-    --candy-link-offset: 0.15em;
-
-    @media (resolution >= 2dppx) {
-      --candy-link-underline: 0.5px;
-    }
+    --candy-striped-size: 4px;
 
     color-scheme: light dark;
     accent-color: var(--candy-color-accent);
+    scrollbar-color: var(--candy-color-accent) transparent;
     background: var(--candy-color-background);
     color: var(--candy-color-text);
   }

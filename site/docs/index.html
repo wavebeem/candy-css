@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="candy-root candy-scrollbar">
+<html lang="en" class="candy-root">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +37,7 @@
     />
   </head>
   <body>
-    <header class="site-header candy-texture-striped">
+    <header class="site-header candy-striped candy-shadow">
       <div>
         <img src="/favicon-32.png" alt="" width="32" height="32" />
         <b>candy.css</b>
@@ -67,16 +67,6 @@
             <code>candy-</code>. This way you'll always know when you're using
             candy.css.
           </p>
-          <p>
-            Change the custom properties to try different values. Refresh the
-            page to reset it.
-          </p>
-          <details>
-            <summary class="candy-button">Edit CSS custom properties</summary>
-            <custom-properties-editor
-              data-properties="--candy-color-* --candy-shadow-*"
-            ></custom-properties-editor>
-          </details>
         </section>
 
         <section>
@@ -90,10 +80,7 @@
             Primary buttons use the class <code>candy-primary</code> in addition
             to <code>candy-button</code>.
           </p>
-          <inject-example
-            data-properties="--candy-button-*"
-            data-example="buttons"
-          ></inject-example>
+          <inject-example data-example="buttons"></inject-example>
         </section>
 
         <section>
@@ -103,10 +90,13 @@
             and text area elements. The <code>candy-field</code> class should be
             used for wrapping input with a label.
           </p>
-          <inject-example
-            data-properties="--candy-field-* --candy-input-*"
-            data-example="inputs"
-          ></inject-example>
+          <inject-example data-example="inputs"></inject-example>
+          <p>
+            Add <code>candy-autosize</code> to a text area to make it grow with
+            its content, starting at three lines tall. This ignores the
+            <code>rows</code> attribute.
+          </p>
+          <inject-example data-example="autosize"></inject-example>
         </section>
 
         <section>
@@ -115,10 +105,7 @@
             The class <code>candy-select</code> should be put on
             <code>select</code> elements.
           </p>
-          <inject-example
-            data-properties="--candy-select-*"
-            data-example="select"
-          ></inject-example>
+          <inject-example data-example="select"></inject-example>
         </section>
 
         <section>
@@ -135,18 +122,12 @@
             that instead, but using a <code>label</code> wrapper is easier to
             implement and provides a larger clickable area.
           </p>
-          <inject-example
-            data-properties="--candy-choice-* --candy-checkbox-* --candy-radio-*"
-            data-example="choice"
-          ></inject-example>
+          <inject-example data-example="choice"></inject-example>
         </section>
 
         <section>
           <h2 id="tables">Tables</h2>
-          <inject-example
-            data-properties="--candy-table-*"
-            data-example="tableBasic"
-          ></inject-example>
+          <inject-example data-example="tableBasic"></inject-example>
         </section>
 
         <section>
@@ -169,14 +150,7 @@
             accessible as clickable elements. Use buttons and links for that.
             You're on your own if you want to make a clickable card.
           </p>
-          <inject-example
-            data-properties="
-              --candy-card-padding-horizontal
-              --candy-card-padding-vertical
-              --candy-card-radius
-            "
-            data-example="card"
-          ></inject-example>
+          <inject-example data-example="card"></inject-example>
         </section>
 
         <section>
@@ -185,10 +159,23 @@
             Boxes are used to draw borders around items. Tables in particular
             require the use of <code>candy-box</code> in order to have a border.
           </p>
-          <inject-example
-            data-properties=""
-            data-example="box"
-          ></inject-example>
+          <inject-example data-example="box"></inject-example>
+        </section>
+
+        <section>
+          <h2 id="shadows">Shadows</h2>
+          <p>
+            Use <code>candy-shadow</code> to lift an element above the page,
+            such as a sticky header, or <code>candy-shadow-inset</code> to sink
+            it into the page.
+          </p>
+          <p>
+            Shadows are not for interactive components such as buttons, selects,
+            checkboxes, or anything using
+            <code>candy-interactive</code>. Those use <code>box-shadow</code>
+            for their hover, active, and focus styles, which replace the shadow.
+          </p>
+          <inject-example data-example="shadow"></inject-example>
         </section>
 
         <section>
@@ -197,18 +184,36 @@
             Fieldsets can be used to group any elements within a form, but are
             especially useful when grouping checkboxes or radio buttons.
           </p>
-          <inject-example
-            data-properties="--candy-fieldset-* --candy-legend-*"
-            data-example="fieldsetLegend"
-          ></inject-example>
+          <inject-example data-example="fieldsetLegend"></inject-example>
+        </section>
+
+        <section>
+          <h2 id="disclosures">Disclosures</h2>
+          <p>
+            Use <code>candy-disclosure</code> on a
+            <code>&lt;details&gt;</code> element. Consecutive disclosures stack
+            into a list separated by dividers.
+          </p>
+          <inject-example data-example="disclosure"></inject-example>
+          <p>
+            Give each <code>&lt;details&gt;</code> the same
+            <code>name</code> attribute to make an exclusive accordion, where
+            opening one closes the others. This is a native HTML feature and
+            doesn't need any JavaScript.
+          </p>
+          <inject-example data-example="accordion"></inject-example>
         </section>
 
         <section>
           <h2 id="svg">Inline SVG</h2>
           <p>
-            Using the CSS class <code>candy-svg</code> will set the
-            <code>fill</code> property to <code>currentcolor</code>, causing
-            inline SVGs to automatically match your candy.css theme.
+            Using the CSS class <code>candy-svg-stroke</code> will set the
+            <code>stroke</code> property to <code>currentcolor</code>, causing
+            inline SVGs to automatically match your candy.css theme. Use
+            <code>candy-svg-fill</code> if you need to set the
+            <code>fill</code> instead. Note: Some icon sets automatically
+            respect CSS <code>currentColor</code> and won't need either of these
+            classes.
           </p>
           <inject-example data-example="inlineSVG"></inject-example>
         </section>
@@ -229,10 +234,7 @@
 
         <section>
           <h2 id="divider">Dividers</h2>
-          <inject-example
-            data-properties="--candy-divider-*"
-            data-example="divider"
-          ></inject-example>
+          <inject-example data-example="divider"></inject-example>
         </section>
 
         <section>
@@ -241,35 +243,29 @@
             The class <code>candy-code</code> can be used for multiline code
             blocks.
           </p>
-          <inject-example
-            data-properties="--candy-code-*"
-            data-example="code"
-          ></inject-example>
+          <inject-example data-example="code"></inject-example>
         </section>
 
         <section>
           <h2 id="text">Text styles</h2>
           <p>
             The class <code>candy-link</code> can be used for styling anchor
-            tags. The class <code>candy-bright</code> can be used to apply the
-            brighter text color to an element.
+            tags.
           </p>
+          <p>
+            There are three link styles. <code>candy-link</code> is always
+            underlined. <code>candy-link-subtle</code> is only underlined on
+            hover, which suits navigation menus.
+            <code>candy-link-plain</code> is also only underlined on hover, but
+            uses the surrounding text color instead of the accent color.
+          </p>
+          <inject-example data-example="links"></inject-example>
           <p>
             The class <code>candy-prose</code> can be used as a wrapper which
             will cause many HTML elements to automatically receive certain
             styles:
           </p>
           <ul>
-            <li>
-              <p>
-                <code>h1</code>, <code>h2</code>, <code>h3</code>,
-                <code>h4</code>, <code>h5</code>, <code>h6</code>,
-                <code>b</code>, <code>i</code>, <code>em</code>,
-                <code>strong</code>, and <code>code</code> tags not directly
-                inside of <code>pre</code> tags will all behave as if they have
-                the class <code>candy-bright</code> applied to them.
-              </p>
-            </li>
             <li>
               <p>
                 <code>a</code> tags will behave as if they have the class
@@ -289,16 +285,31 @@
               </p>
             </li>
           </ul>
-          <inject-example
-            data-properties="--candy-link-*"
-            data-example="prose"
-          ></inject-example>
+          <inject-example data-example="prose"></inject-example>
+        </section>
+
+        <section>
+          <h2 id="interactive">Hover &amp; active effects</h2>
+          <p>
+            Apply the hover and active effects from buttons to your own
+            interactive elements, such as links in a sidebar. Elements with
+            <code>disabled</code> or <code>aria-disabled="true"</code> don't get
+            the effects.
+          </p>
+          <inject-example data-example="interactive"></inject-example>
         </section>
 
         <section>
           <h2 id="focus">Focus</h2>
           <p>Apply a focus ring to a custom component or scrollable area.</p>
           <inject-example data-example="focus"></inject-example>
+          <p>
+            Use <code>candy-focus-inset</code> for elements where the regular
+            focus ring would be cut off, such as items in a scrolling sidebar or
+            a nav bar that touches the edge of the page. It draws the focus ring
+            inside the element instead.
+          </p>
+          <inject-example data-example="focusInset"></inject-example>
         </section>
       </div>
     </main>
@@ -307,7 +318,7 @@
       <p>
         This is an
         <a href="#" class="candy-link">example link</a>
-        within a <span class="candy-bright">sentence</span>.
+        within a sentence.
       </p>
       <div class="candy-prose">
         <p>
@@ -591,6 +602,14 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea>
         </div></div
     ></template>
 
+    <template id="template-autosize">
+      <label class="candy-field">
+        <div>Message</div>
+        <textarea class="candy-input candy-autosize">
+Type more lines here and this text area will grow to fit them.</textarea>
+      </label>
+    </template>
+
     <template id="template-code">
       <pre class="candy-code language-js">
 function sayHello() {
@@ -644,7 +663,7 @@ function sayHello() {
     <template id="template-scrollbars">
       <div
         tabindex="0"
-        class="candy-scrollbar candy-card candy-focus"
+        class="candy-card candy-focus"
         style="overflow-y: scroll; max-height: 300px"
       >
         <p style="margin-top: 0">
@@ -825,61 +844,80 @@ function sayHello() {
       <div class="site-flex-column site-gap">
         <div class="site-flex-row-wrap">
           <svg
-            class="candy-svg"
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
             width="48"
             height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-search candy-svg-stroke"
           >
-            <path
-              d="M16,10c-.41,7.68-12,7.75-12,0s11.59-7.69,12,0c.1,1.92,3.1,1.93,3,0-.26-4.88-3.91-9-9-9a9.1,9.1,0,0,0-9,9,9.08,9.08,0,0,0,8.59,9c5.25.23,9.14-3.93,9.41-9C19.1,8.07,16.1,8.08,16,10Z"
-            />
-            <path
-              d="M14.44,16.56l5,5a1.5,1.5,0,0,0,2.12-2.12l-5-5a1.5,1.5,0,0,0-2.12,2.12Z"
-            />
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
           </svg>
           <svg
-            class="candy-svg"
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
             width="48"
             height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-trash candy-svg-stroke"
           >
-            <path
-              d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm2.94,16.56L12,14.25,9.06,17.56c-1.28,1.45-3.4-.68-2.12-2.12L10,12,6.94,8.56C5.66,7.12,7.78,5,9.06,6.44L12,9.75l2.94-3.31c1.28-1.45,3.4.68,2.12,2.12L14,12l3.06,3.44C18.34,16.88,16.23,19,14.94,17.56Z"
-            />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+            <path d="M3 6h18" />
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
           </svg>
         </div>
         <div class="site-flex-row-wrap">
           <button class="candy-button candy-primary">
             <svg
-              class="candy-svg"
+              role="img"
+              aria-label="Delete"
               xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
               viewBox="0 0 24 24"
-              width="48"
-              height="48"
-              style="width: 1em; height: 1em; vertical-align: sub"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-trash candy-svg-stroke"
             >
-              <path
-                d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm2.94,16.56L12,14.25,9.06,17.56c-1.28,1.45-3.4-.68-2.12-2.12L10,12,6.94,8.56C5.66,7.12,7.78,5,9.06,6.44L12,9.75l2.94-3.31c1.28-1.45,3.4.68,2.12,2.12L14,12l3.06,3.44C18.34,16.88,16.23,19,14.94,17.56Z"
-              />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M3 6h18" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
             </svg>
-            Delete
           </button>
           <button class="candy-button">
             <svg
-              class="candy-svg"
+              role="img"
+              aria-label="Search"
               xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
               viewBox="0 0 24 24"
-              width="48"
-              height="48"
-              style="width: 1em; height: 1em; vertical-align: sub"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-search candy-svg-stroke"
             >
-              <path
-                d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm2.94,16.56L12,14.25,9.06,17.56c-1.28,1.45-3.4-.68-2.12-2.12L10,12,6.94,8.56C5.66,7.12,7.78,5,9.06,6.44L12,9.75l2.94-3.31c1.28-1.45,3.4.68,2.12,2.12L14,12l3.06,3.44C18.34,16.88,16.23,19,14.94,17.56Z"
-              />
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
             </svg>
-            Delete
           </button>
         </div>
       </div>
@@ -1033,10 +1071,122 @@ function sayHello() {
       </div>
     </template>
 
+    <template id="template-shadow">
+      <div class="site-columns-auto">
+        <div
+          class="candy-shadow"
+          style="padding: 1rem; background: var(--candy-color-surface)"
+        >
+          This surface has a shadow.
+        </div>
+        <div
+          class="candy-shadow-inset"
+          style="padding: 1rem; background: var(--candy-color-surface)"
+        >
+          This surface has an inset shadow.
+        </div>
+      </div>
+    </template>
+
+    <template id="template-interactive">
+      <nav class="site-flex-column">
+        <a
+          href="#interactive"
+          class="candy-link-subtle candy-interactive"
+          style="display: block; padding: 0.5rem 1rem; border-radius: 8px"
+          >Home</a
+        >
+        <a
+          href="#interactive"
+          class="candy-link-subtle candy-interactive"
+          style="display: block; padding: 0.5rem 1rem; border-radius: 8px"
+          >Settings</a
+        >
+        <a
+          aria-disabled="true"
+          class="candy-link-subtle candy-interactive"
+          style="display: block; padding: 0.5rem 1rem; border-radius: 8px"
+          >Disabled</a
+        >
+      </nav>
+    </template>
+
+    <template id="template-disclosure">
+      <div>
+        <details class="candy-disclosure">
+          <summary>Apple</summary>
+          <div style="padding: 0.5rem 1rem">
+            Would you like a slice of apple pie?
+          </div>
+        </details>
+        <details class="candy-disclosure">
+          <summary>Banana</summary>
+          <div style="padding: 0.5rem 1rem">I baked you some banana bread!</div>
+        </details>
+        <details class="candy-disclosure">
+          <summary>Cherry</summary>
+          <div style="padding: 0.5rem 1rem">Let's eat cherry cobbler.</div>
+        </details>
+      </div>
+    </template>
+
+    <template id="template-accordion">
+      <div>
+        <details class="candy-disclosure" name="example-accordion">
+          <summary>Apple</summary>
+          <div style="padding: 0.5rem 1rem">
+            Would you like a slice of apple pie?
+          </div>
+        </details>
+        <details class="candy-disclosure" name="example-accordion">
+          <summary>Banana</summary>
+          <div style="padding: 0.5rem 1rem">I baked you some banana bread!</div>
+        </details>
+        <details class="candy-disclosure" name="example-accordion">
+          <summary>Cherry</summary>
+          <div style="padding: 0.5rem 1rem">Let's eat cherry cobbler.</div>
+        </details>
+      </div>
+    </template>
+
+    <template id="template-focusInset">
+      <nav
+        class="candy-card"
+        style="overflow-y: auto; max-height: 6rem; padding: 0"
+      >
+        <a
+          href="#focus"
+          class="candy-link-subtle candy-interactive candy-focus-inset"
+          style="display: block; padding: 0.5rem 1rem"
+          >Home</a
+        >
+        <a
+          href="#focus"
+          class="candy-link-subtle candy-interactive candy-focus-inset"
+          style="display: block; padding: 0.5rem 1rem"
+          >Settings</a
+        >
+        <a
+          href="#focus"
+          class="candy-link-subtle candy-interactive candy-focus-inset"
+          style="display: block; padding: 0.5rem 1rem"
+          >Profile</a
+        >
+      </nav>
+    </template>
+
+    <template id="template-links">
+      <div class="site-flex-row-wrap site-gap">
+        <a href="#text" class="candy-link">Link</a>
+        <a href="#text" class="candy-link-subtle">Subtle link</a>
+        <a href="#text" class="candy-link-plain">Plain link</a>
+      </div>
+    </template>
+
     <template id="template-focus">
       <div
         tabindex="0"
-        class="candy-scrollbar candy-card candy-focus"
+        class="candy-card candy-focus"
         style="overflow-y: scroll; max-height: 300px"
       >
         <p style="margin-top: 0">

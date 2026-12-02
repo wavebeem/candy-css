@@ -4,14 +4,9 @@
  * Copyright 2026 Sage Fennel Mock <sage@wavebeem.com>
  * https://github.com/wavebeem/candy-css#readme
  */
-
 @layer candy.root {
   .candy-root {
     /* Colors */
-    --candy-color-background: light-dark(
-      oklch(100% 0% 118),
-      oklch(23.5% 4.7% 143)
-    );
     --candy-color-background: light-dark(
       oklch(100% 0% 118),
       oklch(25.7% 5.5% 143)
@@ -21,29 +16,22 @@
       oklch(27.9% 6.2% 143)
     );
     --candy-color-card: light-dark(oklch(94.2% 6% 118), oklch(30.1% 7% 143));
-
     --candy-color-text: light-dark(oklch(23% 5.5% 120), oklch(93.5% 3% 143));
     --candy-color-text-muted: light-dark(
       oklch(52% 5% 120),
       oklch(62% 4.5% 143)
     );
-
     --candy-color-border: light-dark(
       oklch(65.5% 27.2% 121),
       oklch(55.1% 15% 143)
     );
     --candy-color-divider: light-dark(
-      oklch(82.5% 18.2% 119),
-      oklch(41.6% 10.7% 143)
-    );
-    --candy-color-divider: light-dark(
       oklch(91.3% 9% 119),
       oklch(34.4% 8.5% 143)
     );
-
-    --candy-color-accent: light-dark(
-      oklch(50.6% 32% 142),
-      oklch(81% 41.5% 122)
+    --candy-color-divider-strong: light-dark(
+      oklch(78.4% 18.1% 121),
+      oklch(44.8% 11.8% 143)
     );
     --candy-color-accent: light-dark(
       oklch(46.1% 28.7% 142),
@@ -57,666 +45,454 @@
       oklch(100% 0% 142),
       oklch(17.7% 5.8% 120)
     );
-
-    --candy-color-shadow: light-dark(
-      oklch(15% 4% 120 / 8%),
-      oklch(10% 3% 143 / 35%)
-    );
-
-    /* Radio buttons & checkboxes */
-    --candy-choice-item-radius: 8px;
-    --candy-choice-item-size: 1.5rem;
-    --candy-choice-gap: 0.5rem;
-    --candy-choice-padding-vertical: 0.5rem;
-    --candy-choice-padding-horizontal: 0.5rem;
-
-    /* Buttons */
-    --candy-button-radius: 128px;
-
-    /* Selects */
-    --candy-select-padding-horizontal: 1rem;
-    --candy-select-padding-vertical: 0.5rem;
-    --candy-select-radius: 4px;
-
-    /* Inputs */
-    --candy-input-padding-vertical: 0.5rem;
-    --candy-input-padding-horizontal: 0.5rem;
-    --candy-input-radius: 4px;
-
-    /* Tables */
-    --candy-table-padding-vertical: 0.5rem;
-
-    /* Code */
-    --candy-code-radius: 8px;
-
-    /* Cards */
-    --candy-card-radius: 16px;
-
+    --candy-color-shadow: light-dark(oklch(35% 5% 120), oklch(5% 2% 143));
     --candy-padding-small: 4px;
     --candy-padding-medium: 8px;
     --candy-padding-large: 16px;
-
-    /* Fieldsets */
-    --candy-fieldset-padding-horizontal: 0.5rem;
-    --candy-fieldset-padding-vertical: 0.5rem;
-    --candy-fieldset-radius: 8px;
-
-    /* Legends */
-    --candy-legend-padding-horizontal: 0.5rem;
-    --candy-legend-padding-vertical: 0rem;
-
-    /* Dividers */
-    --candy-divider-margin-horizontal: 0rem;
-    --candy-divider-margin-vertical: 0.5rem;
-
     /* Textures */
-    --candy-texture-striped-size: 4px;
-
-    /* Links */
-    --candy-link-radius: 2px;
-    --candy-link-underline: 1px;
-    --candy-link-offset: 0.15em;
-
-    @media (resolution >= 2dppx) {
-      --candy-link-underline: 0.5px;
-    }
-
+    --candy-striped-size: 4px;
     color-scheme: light dark;
     accent-color: var(--candy-color-accent);
+    scrollbar-color: var(--candy-color-accent) transparent;
     background: var(--candy-color-background);
     color: var(--candy-color-text);
   }
 }
-
 /* Checkbox / Radio Button Field Container */
-
 @layer candy.choice {
   .candy-choice {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
-    border-radius: var(--candy-choice-item-radius);
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    user-select: none;
+    border-radius: 8px;
     box-sizing: border-box;
     display: grid;
-    gap: var(--candy-choice-gap);
+    gap: 0.5rem;
     grid-template-columns: min-content 1fr;
     align-items: center;
-    padding: var(--candy-choice-padding-vertical)
-      var(--candy-choice-padding-horizontal);
+    padding: 0.5rem;
     user-select: none;
-
-    &:has(
-      :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
-    ) {
-      color: var(--candy-color-text-muted);
-    }
-
-    & > label {
-      display: block;
-    }
   }
-
+  .candy-choice:has(:is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled=true])) {
+    color: var(--candy-color-text-muted);
+  }
+  .candy-choice > label {
+    display: block;
+  }
   /* Checkbox / Radio Button */
-
-  .candy-checkbox,
-  .candy-radio {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
-
+  :is(.candy-checkbox, .candy-radio) {
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
     --_fg: transparent;
-
     appearance: none;
     box-sizing: border-box;
     display: grid;
     place-items: center;
     align-self: start;
-    width: var(--candy-choice-item-size);
-    height: var(--candy-choice-item-size);
+    width: 1.5rem;
+    height: 1.5rem;
     margin: 0;
     color: var(--candy-color-text);
     border: 1px solid transparent;
-
-    &::before,
-    &::after {
-      content: "";
-      grid-area: 1 / 1;
-      background: var(--_fg);
-    }
-
-    &:not(:checked, :disabled, [aria-disabled="true"]) {
-  border: 1px solid var(--candy-color-border);
-  background: var(--candy-color-background);
-  box-shadow:
-    inset 0 1px 0 0
-      color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)),
-    inset 0 2px 3px 0 var(--candy-color-shadow);
-    }
-
-    &:checked:not(:disabled, [aria-disabled="true"]) {
-      --_csstools-mix-xx4bry-arg-0: var(--candy-color-accent);
-      --_csstools-mix-xx4bry-arg-1: var(--candy-color-accent-border);
-      --_csstools-m-xx4bry-0--bg: var(--_csstools-mix-xx4bry-arg-0);
-      --_csstools-m-xx4bry-0--border: var(--_csstools-mix-xx4bry-arg-1);
-      --_csstools-m-xx4bry-0--bg-extra: radial-gradient(transparent);
-  border: 1px solid transparent;
-  --_csstools-cf-2wslab-1-arg-0: var(--_csstools-m-xx4bry-0--bg);
-  --_csstools-cf-2wslab-0-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-1-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-1-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-3-arg-0: var(--_csstools-m-xx4bry-0--border);
-  --_csstools-cf-2wslab-2-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-3-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-3-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-5-arg-0: var(--_csstools-m-xx4bry-0--border);
-  --_csstools-cf-2wslab-4-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-5-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-5-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-xx4bry-0--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-0-result), var(--_csstools-m-xx4bry-0--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-2-result),
-        var(--_csstools-cf-2wslab-4-result)
-      )
-      border-box var(--_csstools-m-xx4bry-0--bg);
-      --_fg: var(--candy-color-accent-text);
-      color: var(--candy-color-accent-text);
-    }
-
-    &:is(:disabled, [aria-disabled="true"]) {
-  background: transparent;
-  transform: none;
-  box-shadow: none;
-  color: var(--candy-color-text-muted);
-  --_csstools-cf-2wslab-6-result: rgb(from var(--candy-color-border) r g b / 30%);
-  border-color: var(--_csstools-cf-2wslab-6-result);
-
-      &:checked {
-        --_fg: var(--candy-color-text-muted);
-      }
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
-    }
   }
-
+  :is(.candy-checkbox, .candy-radio)::before, :is(.candy-checkbox, .candy-radio)::after {
+    content: "";
+    grid-area: 1/1;
+    background: var(--_fg);
+  }
+  :is(.candy-checkbox, .candy-radio):not(:checked, :is(:disabled, [aria-disabled=true])) {
+    box-shadow: inset 0 1px 1.1px oklch(from var(--candy-color-shadow) l c h/20%), inset 0 1.6px 1.8px -1.2px oklch(from var(--candy-color-shadow) l c h/20%), inset 0 3.9px 4.4px -2.5px oklch(from var(--candy-color-shadow) l c h/20%);
+    border: 1px solid var(--candy-color-border);
+    background: var(--candy-color-background);
+  }
+  :is(.candy-checkbox, .candy-radio):checked:not(:is(:disabled, [aria-disabled=true])) {
+    border: 1px solid transparent;
+    background: radial-gradient(transparent), linear-gradient(light-dark(oklch(from var(--candy-color-accent) calc(l + 0.02) c h), oklch(from var(--candy-color-accent) calc(l + 0.02) c h)), var(--candy-color-accent)) padding-box, linear-gradient(light-dark(rgb(from var(--candy-color-accent-border) r g b/20%), rgb(from var(--candy-color-accent-border) r g b/90%)), light-dark(rgb(from var(--candy-color-accent-border) r g b/100%), rgb(from var(--candy-color-accent-border) r g b/30%))) border-box var(--candy-color-accent);
+    --_fg: var(--candy-color-accent-text);
+    color: var(--candy-color-accent-text);
+  }
+  :is(.candy-checkbox, .candy-radio):is(:disabled, [aria-disabled=true]) {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    color: var(--candy-color-text-muted);
+    border-color: rgb(from var(--candy-color-border) r g b/30%);
+  }
+  :is(.candy-checkbox, .candy-radio):is(:disabled, [aria-disabled=true]):checked {
+    --_fg: var(--candy-color-text-muted);
+  }
+  :is(.candy-checkbox, .candy-radio):focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 1px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
+  }
   .candy-checkbox {
-    border-radius: calc(var(--candy-choice-item-radius) / 2);
+    border-radius: 4px;
     /* Converted from https://lucide.dev/icons/check */
-    &::before {
-      width: 75%;
-      aspect-ratio: 1.235;
-      clip-path: polygon(
-        15% 39.4%,
-        0% 57.9%,
-        34.1% 100%,
-        100% 18.6%,
-        85% 0%,
-        34.1% 62.9%
-      );
-    }
   }
-
+  .candy-checkbox::before {
+    width: 75%;
+    aspect-ratio: 1.235;
+    clip-path: polygon(15% 39.4%, 0% 57.9%, 34.1% 100%, 100% 18.6%, 85% 0%, 34.1% 62.9%);
+  }
   .candy-radio {
     border-radius: 50%;
-
-    &::before {
-      width: 45%;
-      height: 45%;
-      border-radius: 50%;
-    }
-
-    &::after {
-      content: none;
-    }
+  }
+  .candy-radio::before {
+    width: 45%;
+    height: 45%;
+    border-radius: 50%;
+  }
+  .candy-radio::after {
+    content: none;
   }
 }
-
 @layer candy.table {
   .candy-table {
     box-sizing: border-box;
     background: var(--candy-color-background);
     color: var(--candy-color-text);
     border-collapse: collapse;
-
-    th {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
-      padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
-      text-align: left;
-    }
-
-    tbody tr:not(:last-of-type) {
-      border-bottom: 1px solid var(--candy-color-divider);
-    }
-
-    td {
-      background: var(--candy-color-background);
-      color: var(--candy-color-text);
-      padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
-    }
-
-    :is(tfoot, thead) :is(th, td) {
-      --_csstools-cf-13zgd4j-9-arg-0: var(--candy-color-surface);
-  --_csstools-cf-13zgd4j-8-result: light-dark(
-    oklch(from var(--_csstools-cf-13zgd4j-9-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-13zgd4j-9-arg-0) calc(l + 0.02) c h)
-  );
-      background: linear-gradient(
-        var(--_csstools-cf-13zgd4j-8-result),
-        var(--candy-color-surface)
-      );
-      color: var(--candy-color-text);
-      padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
-    }
-
-    thead {
-      border-top: 0;
-      border-bottom: 1px solid var(--candy-color-divider);
-    }
-
-    tfoot {
-      border-top: 1px solid var(--candy-color-divider);
-      border-bottom: 0;
-    }
+  }
+  .candy-table th {
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    padding: 0.5rem var(--candy-padding-large);
+    text-align: left;
+  }
+  .candy-table tbody tr:not(:last-of-type) {
+    border-bottom: 1px solid var(--candy-color-divider);
+  }
+  .candy-table td {
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
+    padding: 0.5rem var(--candy-padding-large);
+  }
+  .candy-table :is(tfoot, thead) :is(th, td) {
+    background: linear-gradient(light-dark(oklch(from var(--candy-color-surface) calc(l + 0.02) c h), oklch(from var(--candy-color-surface) calc(l + 0.02) c h)), var(--candy-color-surface));
+    color: var(--candy-color-text);
+    padding: 0.5rem var(--candy-padding-large);
+  }
+  .candy-table thead {
+    border-top: 0;
+    border-bottom: 1px solid var(--candy-color-divider);
+  }
+  .candy-table tfoot {
+    border-top: 1px solid var(--candy-color-divider);
+    border-bottom: 0;
   }
 }
-
 @layer candy.button {
   .candy-button {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
-    --_csstools-mix-1iq3k3z-arg-2: var(--candy-color-surface);
-    --_csstools-mix-1iq3k3z-arg-3: var(--candy-color-border);
-    --_csstools-m-1iq3k3z-1--bg: var(--_csstools-mix-1iq3k3z-arg-2);
-    --_csstools-m-1iq3k3z-1--border: var(--_csstools-mix-1iq3k3z-arg-3);
-    --_csstools-m-1iq3k3z-1--bg-extra: radial-gradient(transparent);
-  border: 1px solid transparent;
-  --_csstools-cf-2wslab-b-arg-0: var(--_csstools-m-1iq3k3z-1--bg);
-  --_csstools-cf-2wslab-a-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-b-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-b-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-d-arg-0: var(--_csstools-m-1iq3k3z-1--border);
-  --_csstools-cf-2wslab-c-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-d-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-d-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-f-arg-0: var(--_csstools-m-1iq3k3z-1--border);
-  --_csstools-cf-2wslab-e-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-f-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-f-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-1iq3k3z-1--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-a-result), var(--_csstools-m-1iq3k3z-1--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-c-result),
-        var(--_csstools-cf-2wslab-e-result)
-      )
-      border-box var(--_csstools-m-1iq3k3z-1--bg); /* {} */
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    border: 1px solid transparent;
+    background: radial-gradient(transparent), linear-gradient(light-dark(oklch(from var(--candy-color-surface) calc(l + 0.02) c h), oklch(from var(--candy-color-surface) calc(l + 0.02) c h)), var(--candy-color-surface)) padding-box, linear-gradient(light-dark(rgb(from var(--candy-color-border) r g b/20%), rgb(from var(--candy-color-border) r g b/90%)), light-dark(rgb(from var(--candy-color-border) r g b/100%), rgb(from var(--candy-color-border) r g b/30%))) border-box var(--candy-color-surface);
     box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--candy-padding-small);
     color: var(--candy-color-text);
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
-    border-radius: var(--candy-button-radius);
-
-    &:is(:disabled, [aria-disabled="true"]) {
-  background: transparent;
-  transform: none;
-  box-shadow: none;
-  color: var(--candy-color-text-muted);
-  --_csstools-cf-2wslab-g-result: rgb(from var(--candy-color-border) r g b / 30%);
-  border-color: var(--_csstools-cf-2wslab-g-result);
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
-    }
-
-    &.candy-primary:not(:disabled, [aria-disabled="true"]) {
-      --_csstools-mix-1iq3k3z-arg-4: var(--candy-color-accent);
-      --_csstools-mix-1iq3k3z-arg-5: var(--candy-color-accent-border);
-      --_csstools-m-1iq3k3z-2--bg: var(--_csstools-mix-1iq3k3z-arg-4);
-      --_csstools-m-1iq3k3z-2--border: var(--_csstools-mix-1iq3k3z-arg-5);
-      --_csstools-m-1iq3k3z-2--bg-extra: radial-gradient(transparent);
-  border: 1px solid transparent;
-  --_csstools-cf-2wslab-j-arg-0: var(--_csstools-m-1iq3k3z-2--bg);
-  --_csstools-cf-2wslab-i-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-j-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-j-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-l-arg-0: var(--_csstools-m-1iq3k3z-2--border);
-  --_csstools-cf-2wslab-k-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-l-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-l-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-n-arg-0: var(--_csstools-m-1iq3k3z-2--border);
-  --_csstools-cf-2wslab-m-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-n-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-n-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-1iq3k3z-2--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-i-result), var(--_csstools-m-1iq3k3z-2--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-k-result),
-        var(--_csstools-cf-2wslab-m-result)
-      )
-      border-box var(--_csstools-m-1iq3k3z-2--bg); /* {} */
-      color: var(--candy-color-accent-text);
-    }
-
-    &.candy-primary:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow: inset 0 0 0 2px var(--candy-color-accent-text);
-      box-shadow:
-        inset 0 0 0 2px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
-    }
+    border-radius: 128px;
+  }
+  .candy-button:is(:disabled, [aria-disabled=true]) {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    color: var(--candy-color-text-muted);
+    border-color: rgb(from var(--candy-color-border) r g b/30%);
+  }
+  .candy-button:focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 1px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
+  }
+  .candy-button.candy-primary:not(:is(:disabled, [aria-disabled=true])) {
+    border: 1px solid transparent;
+    background: radial-gradient(transparent), linear-gradient(light-dark(oklch(from var(--candy-color-accent) calc(l + 0.02) c h), oklch(from var(--candy-color-accent) calc(l + 0.02) c h)), var(--candy-color-accent)) padding-box, linear-gradient(light-dark(rgb(from var(--candy-color-accent-border) r g b/20%), rgb(from var(--candy-color-accent-border) r g b/90%)), light-dark(rgb(from var(--candy-color-accent-border) r g b/100%), rgb(from var(--candy-color-accent-border) r g b/30%))) border-box var(--candy-color-accent);
+    color: var(--candy-color-accent-text);
+  }
+  .candy-button.candy-primary:focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 2px var(--candy-color-accent-text);
+    box-shadow: inset 0 0 0 2px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
   }
 }
-
 @layer candy.select {
   .candy-select {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
-    --_csstools-mix-1p4wcbj-arg-6: var(--candy-color-surface);
-    --_csstools-mix-1p4wcbj-arg-7: var(--candy-color-border);
-    --_csstools-mix-1p4wcbj-arg-8: var(--_candy-select-arrow);
-    --_csstools-m-1p4wcbj-3--bg: var(--_csstools-mix-1p4wcbj-arg-6);
-    --_csstools-m-1p4wcbj-3--border: var(--_csstools-mix-1p4wcbj-arg-7);
-    --_csstools-m-1p4wcbj-3--bg-extra: var(--_csstools-mix-1p4wcbj-arg-8);
-  border: 1px solid transparent;
-  --_csstools-cf-2wslab-p-arg-0: var(--_csstools-m-1p4wcbj-3--bg);
-  --_csstools-cf-2wslab-o-result: light-dark(
-    oklch(from var(--_csstools-cf-2wslab-p-arg-0) calc(l + 0.02) c h),
-    oklch(from var(--_csstools-cf-2wslab-p-arg-0) calc(l + 0.02) c h)
-  );
-  --_csstools-cf-2wslab-r-arg-0: var(--_csstools-m-1p4wcbj-3--border);
-  --_csstools-cf-2wslab-q-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-r-arg-0) r g b / 20%),
-    rgb(from var(--_csstools-cf-2wslab-r-arg-0) r g b / 90%)
-  );
-  --_csstools-cf-2wslab-t-arg-0: var(--_csstools-m-1p4wcbj-3--border);
-  --_csstools-cf-2wslab-s-result: light-dark(
-    rgb(from var(--_csstools-cf-2wslab-t-arg-0) r g b / 100%),
-    rgb(from var(--_csstools-cf-2wslab-t-arg-0) r g b / 30%)
-  );
-  background:
-    var(--_csstools-m-1p4wcbj-3--bg-extra),
-    linear-gradient(var(--_csstools-cf-2wslab-o-result), var(--_csstools-m-1p4wcbj-3--bg)) padding-box,
-    linear-gradient(
-        var(--_csstools-cf-2wslab-q-result),
-        var(--_csstools-cf-2wslab-s-result)
-      )
-      border-box var(--_csstools-m-1p4wcbj-3--bg);
-    /* {} */
-    --_candy-select-blur: 0.5px;
-    --_candy-select-handle-angle: 45deg;
-    --_candy-select-handle-size: 6px;
-    --_candy-select-handle-width: var(--_candy-select-handle-size);
-    --_candy-select-handle-height: var(--_candy-select-handle-size);
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    border: 1px solid transparent;
+    background: linear-gradient(-45deg, transparent 50%, var(--_candy-select-handle-fg) calc(50% + 0.5px)) calc(100% - var(--candy-padding-large) - 0.5px) 50%/6px 6px no-repeat, linear-gradient(45deg, transparent 50%, var(--_candy-select-handle-fg) calc(50% + 0.5px)) calc(100% - 6px - var(--candy-padding-large)) 50%/6px 6px no-repeat, linear-gradient(light-dark(oklch(from var(--candy-color-surface) calc(l + 0.02) c h), oklch(from var(--candy-color-surface) calc(l + 0.02) c h)), var(--candy-color-surface)) padding-box, linear-gradient(light-dark(rgb(from var(--candy-color-border) r g b/20%), rgb(from var(--candy-color-border) r g b/90%)), light-dark(rgb(from var(--candy-color-border) r g b/100%), rgb(from var(--candy-color-border) r g b/30%))) border-box var(--candy-color-surface);
     --_candy-select-handle-fg: var(--candy-color-text);
-    --_candy-select-arrow:
-      linear-gradient(
-          calc(-1 * var(--_candy-select-handle-angle)),
-          transparent 50%,
-          var(--_candy-select-handle-fg) calc(50% + var(--_candy-select-blur))
-        )
-        calc(100% - var(--candy-padding-large) - 0.5px) 50% /
-        var(--_candy-select-handle-width) var(--_candy-select-handle-height)
-        no-repeat,
-      linear-gradient(
-          var(--_candy-select-handle-angle),
-          transparent 50%,
-          var(--_candy-select-handle-fg) calc(50% + var(--_candy-select-blur))
-        )
-        calc(
-          100% - var(--_candy-select-handle-width) - var(--candy-padding-large)
-        )
-        50% / var(--_candy-select-handle-width)
-        var(--_candy-select-handle-height) no-repeat;
-    width: 100%;
     box-sizing: border-box;
     -webkit-appearance: none;
     appearance: none;
     color: var(--candy-color-text);
-
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
-    padding-right: calc(
-      2 * var(--candy-padding-large) + 2 * var(--_candy-select-handle-width)
-    );
+    padding-right: calc(2 * var(--candy-padding-large) + 12px);
     border: 1px solid transparent;
-    border-radius: var(--candy-select-radius);
-
-    &:is(:disabled, [aria-disabled="true"]) {
-  background: transparent;
-  transform: none;
-  box-shadow: none;
-  color: var(--candy-color-text-muted);
-  --_csstools-cf-2wslab-u-result: rgb(from var(--candy-color-border) r g b / 30%);
-  border-color: var(--_csstools-cf-2wslab-u-result);
-
-      background: var(--_candy-select-arrow);
-      --_candy-select-handle-fg: var(--candy-color-border);
-      --_candy-select-handle-bg: var(--candy-color-surface);
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
-    }
+    border-radius: 4px;
+  }
+  .candy-select:is(:disabled, [aria-disabled=true]) {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    color: var(--candy-color-text-muted);
+    border-color: rgb(from var(--candy-color-border) r g b/30%);
+    background: linear-gradient(-45deg, transparent 50%, var(--_candy-select-handle-fg) calc(50% + 0.5px)) calc(100% - var(--candy-padding-large) - 0.5px) 50%/6px 6px no-repeat, linear-gradient(45deg, transparent 50%, var(--_candy-select-handle-fg) calc(50% + 0.5px)) calc(100% - 6px - var(--candy-padding-large)) 50%/6px 6px no-repeat;
+    --_candy-select-handle-fg: var(--candy-color-border);
+  }
+  .candy-select:focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 1px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
   }
 }
-
 @layer candy.text {
-  /* Text styles */
-  .candy-prose
-    :where(h1, h2, h3, h4, h5, h6, b, i, em, strong, :not(pre) > code),
-  .candy-bright {
-    color: var(--candy-color-text);
+  .candy-label {
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
   }
-
   /* Link */
-  .candy-prose :where(a),
-  .candy-link {
+  :is(.candy-prose :where(a),
+  .candy-link,
+  .candy-link-subtle,
+  .candy-link-plain) {
     color: var(--candy-color-accent);
-    border-radius: var(--candy-link-radius);
-    text-decoration-thickness: var(--candy-link-underline);
-    text-underline-offset: var(--candy-link-offset);
-
-    &:focus-visible {
-      text-decoration-line: none;
-      outline: 2px solid var(--candy-color-accent);
-      outline-offset: 1px;
-      box-shadow:
-        0 0 0 1px var(--candy-color-background),
-        0 0 0 4px var(--candy-color-background);
+    border-radius: 2px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  @media (resolution >= 2dppx) {
+    :is(.candy-prose :where(a),
+    .candy-link,
+    .candy-link-subtle,
+    .candy-link-plain) {
+      text-decoration-thickness: 0.5px;
     }
   }
+  :is(.candy-prose :where(a),
+  .candy-link,
+  .candy-link-subtle,
+  .candy-link-plain):focus-visible {
+    text-decoration-line: none;
+    outline: 2px solid var(--candy-color-accent);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 1px var(--candy-color-background), 0 0 0 4px var(--candy-color-background);
+  }
+  .candy-link {
+    text-decoration-line: underline;
+  }
+  :is(.candy-link-subtle, .candy-link-plain) {
+    text-decoration-line: none;
+  }
+  :is(.candy-link-subtle, .candy-link-plain):hover {
+    text-decoration-line: underline;
+  }
+  .candy-link-plain {
+    color: inherit;
+  }
 }
-
 @layer candy.input {
   .candy-field {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
     display: flex;
     flex-direction: column;
     gap: var(--candy-padding-small);
   }
-
   .candy-input {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-  border: 1px solid var(--candy-color-border);
-  background: var(--candy-color-background);
-  box-shadow:
-    inset 0 1px 0 0
-      color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)),
-    inset 0 2px 3px 0 var(--candy-color-shadow);
-
-    /* You can always put this back to auto if you really want dynamically sized inputs... */
-    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    box-shadow: inset 0 1px 1.1px oklch(from var(--candy-color-shadow) l c h/20%), inset 0 1.6px 1.8px -1.2px oklch(from var(--candy-color-shadow) l c h/20%), inset 0 3.9px 4.4px -2.5px oklch(from var(--candy-color-shadow) l c h/20%);
+    border: 1px solid var(--candy-color-border);
+    background: var(--candy-color-background);
     box-sizing: border-box;
     color: var(--candy-color-text);
     padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-medium);
-    border-radius: var(--candy-input-radius);
-
-    &:is(:disabled, [aria-disabled="true"]) {
-  background: transparent;
-  transform: none;
-  box-shadow: none;
-  color: var(--candy-color-text-muted);
-  --_csstools-cf-2wslab-w-result: rgb(from var(--candy-color-border) r g b / 30%);
-  border-color: var(--_csstools-cf-2wslab-w-result);
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
-    }
-
-    &::placeholder {
-      opacity: unset;
-      color: var(--candy-color-text-muted);
-    }
-
-    &::selection {
-      background: var(--candy-color-text);
-      color: var(--candy-color-background);
-    }
+    border-radius: 4px;
+  }
+  .candy-input:is(textarea) {
+    resize: none;
+  }
+  .candy-input:is(:disabled, [aria-disabled=true]) {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    color: var(--candy-color-text-muted);
+    border-color: rgb(from var(--candy-color-border) r g b/30%);
+  }
+  .candy-input:focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 1px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
+  }
+  .candy-input::placeholder {
+    opacity: unset;
+    color: var(--candy-color-text-muted);
+  }
+  .candy-input.candy-autosize {
+    field-sizing: content;
+    min-block-size: calc(3lh + 2 * var(--candy-padding-medium));
+  }
+  .candy-input::selection {
+    background: var(--candy-color-text);
+    color: var(--candy-color-background);
   }
 }
-
 @layer candy.fieldset {
   .candy-fieldset {
-    border: 1px solid
-      color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider));
-    padding: var(--candy-fieldset-padding-vertical)
-      var(--candy-fieldset-padding-horizontal);
+    border: 1px solid var(--candy-color-divider-strong);
+    padding: 0.5rem;
     margin: 0;
-    border-radius: var(--candy-fieldset-radius);
+    border-radius: 8px;
   }
-
   .candy-legend {
-  font-family: inherit;
-  font-size: inherit;
-  font-style: inherit;
-  font-weight: normal;
-  line-height: inherit;
-
-  font-weight: 500;
-  letter-spacing: 0.1px;
-
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
     border: 0;
-    padding-top: var(--candy-legend-padding-vertical);
-    padding-right: var(--candy-legend-padding-horizontal);
-    padding-bottom: var(--candy-legend-padding-vertical);
+    padding-top: 0;
+    padding-right: 0.5rem;
+    padding-bottom: 0;
     padding-left: 0;
     margin: 0;
-    margin-left: calc(-1 * var(--candy-fieldset-padding-vertical) - 1px);
+    margin-left: calc(-0.5rem - 1px);
   }
 }
-
-@layer candy.misc {
-  .candy-choice:not(:has(:is(:disabled, [aria-disabled="true"]))),
-  :is(.candy-button, .candy-select):not(:disabled, [aria-disabled="true"]) {
-    &:hover {
-      box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b / 4%);
-    }
-
-    &:active {
-      box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b / 12%);
-    }
+@layer candy.disclosure {
+  .candy-disclosure {
+    border-bottom: 1px solid var(--candy-color-divider);
   }
-
+  .candy-disclosure:not(.candy-disclosure + .candy-disclosure) {
+    border-top: 1px solid var(--candy-color-divider);
+  }
+  .candy-disclosure > summary {
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--candy-padding-medium);
+    padding: var(--candy-padding-medium) var(--candy-padding-large);
+    user-select: none;
+  }
+  .candy-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .candy-disclosure > summary::after {
+    content: "";
+    width: 0.75em;
+    height: 0.375em;
+    background: currentcolor;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .candy-disclosure[open] > summary::after {
+    rotate: 180deg;
+  }
+}
+@layer candy.misc {
+  :is(.candy-choice:not(:has(:is(:disabled, [aria-disabled=true]))),
+  :is(.candy-button,
+  .candy-select,
+  .candy-interactive,
+  .candy-disclosure > summary):not(:is(:disabled, [aria-disabled=true]))):hover {
+    box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b/4%);
+  }
+  :is(.candy-choice:not(:has(:is(:disabled, [aria-disabled=true]))),
+  :is(.candy-button,
+  .candy-select,
+  .candy-interactive,
+  .candy-disclosure > summary):not(:is(:disabled, [aria-disabled=true]))):active {
+    box-shadow: inset 0 0 0 100vmax rgb(from currentColor r g b/12%);
+  }
+  :where(.candy-interactive, .candy-disclosure > summary):focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 1px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
+  }
+  .candy-shadow {
+    box-shadow: 0 1px 1.1px oklch(from var(--candy-color-shadow) l c h/20%), 0 1.6px 1.8px -1.2px oklch(from var(--candy-color-shadow) l c h/20%), 0 3.9px 4.4px -2.5px oklch(from var(--candy-color-shadow) l c h/20%);
+  }
+  .candy-shadow-inset {
+    box-shadow: inset 0 1px 1.1px oklch(from var(--candy-color-shadow) l c h/20%), inset 0 1.6px 1.8px -1.2px oklch(from var(--candy-color-shadow) l c h/20%), inset 0 3.9px 4.4px -2.5px oklch(from var(--candy-color-shadow) l c h/20%);
+  }
   .candy-card {
     box-sizing: border-box;
     background: var(--candy-color-card);
     border: 1px solid transparent;
     padding: var(--candy-padding-large) var(--candy-padding-large);
-    border-radius: var(--candy-card-radius);
+    border-radius: 16px;
   }
-
   .candy-box {
     box-sizing: border-box;
     border: 1px solid var(--candy-color-divider);
   }
-
-  .candy-scrollbar {
-    scrollbar-color: var(--candy-color-accent) transparent;
-  }
-
-  .candy-svg {
+  .candy-svg-fill {
     fill: currentcolor;
   }
-
+  .candy-svg-stroke {
+    stroke: currentcolor;
+  }
   .candy-prose :where(hr),
   .candy-divider {
     box-sizing: border-box;
     border: 0;
     border-top: 1px solid var(--candy-color-divider);
-    margin: var(--candy-divider-margin-vertical)
-      var(--candy-divider-margin-horizontal);
+    margin: 0.5rem 0;
   }
-
   .candy-prose :where(pre),
   .candy-code {
     box-sizing: border-box;
@@ -726,35 +502,21 @@
     /* border: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
     overflow-x: auto;
     padding: var(--candy-padding-large) var(--candy-padding-large);
-    border-radius: var(--candy-code-radius);
+    border-radius: 8px;
   }
-
   .candy-focus:focus-visible {
     outline: 3px solid var(--candy-color-accent);
     outline-offset: -1px;
-    box-shadow:
-      inset 0 0 0 1px var(--candy-color-background),
-      0 0 0 3px var(--candy-color-background);
+    box-shadow: inset 0 0 0 1px var(--candy-color-background), 0 0 0 3px var(--candy-color-background);
+  }
+  .candy-focus-inset:focus-visible {
+    outline: 3px solid var(--candy-color-accent);
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 4px var(--candy-color-background);
   }
 }
-
-@layer candy.texture {
-  .candy-texture-striped {
-    background: repeating-linear-gradient(
-        -45deg,
-        var(--candy-color-surface) 0
-          calc(0.5 * var(--candy-texture-striped-size)),
-        color-mix(
-            in oklab,
-            var(--candy-color-background) 30%,
-            var(--candy-color-surface)
-          )
-          calc(0.5 * var(--candy-texture-striped-size) + 0.5px)
-          calc(1.5 * var(--candy-texture-striped-size) - 0.5px),
-        var(--candy-color-surface)
-          calc(1.5 * var(--candy-texture-striped-size))
-          calc(2 * var(--candy-texture-striped-size))
-      )
-      var(--candy-color-surface);
+@layer candy.striped {
+  .candy-striped {
+    background: repeating-linear-gradient(-45deg, var(--candy-color-surface) 0 calc(0.5 * var(--candy-striped-size)), color-mix(in oklab, var(--candy-color-background) 30%, var(--candy-color-surface)) calc(0.5 * var(--candy-striped-size) + 0.5px) calc(1.5 * var(--candy-striped-size) - 0.5px), var(--candy-color-surface) calc(1.5 * var(--candy-striped-size)) calc(2 * var(--candy-striped-size))) var(--candy-color-surface);
   }
 }

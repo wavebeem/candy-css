@@ -1,64 +1,41 @@
+@use "tokens" as *;
+@use "util" as *;
+
 @layer candy.select {
   .candy-select {
-    @apply --_candy-ui-label;
-    @apply --_candy-button(
-      var(--candy-color-surface),
-      var(--candy-color-border),
-      var(--_candy-select-arrow)
-    );
-    /* {} */
-    --_candy-select-blur: 0.5px;
-    --_candy-select-handle-angle: 45deg;
-    --_candy-select-handle-size: 6px;
-    --_candy-select-handle-width: var(--_candy-select-handle-size);
-    --_candy-select-handle-height: var(--_candy-select-handle-size);
-    --_candy-select-handle-fg: var(--candy-color-text);
-    --_candy-select-arrow:
-      linear-gradient(
-          calc(-1 * var(--_candy-select-handle-angle)),
-          transparent 50%,
-          var(--_candy-select-handle-fg) calc(50% + var(--_candy-select-blur))
-        )
-        calc(100% - var(--candy-padding-large) - 0.5px) 50% /
-        var(--_candy-select-handle-width) var(--_candy-select-handle-height)
-        no-repeat,
-      linear-gradient(
-          var(--_candy-select-handle-angle),
-          transparent 50%,
-          var(--_candy-select-handle-fg) calc(50% + var(--_candy-select-blur))
-        )
-        calc(
-          100% - var(--_candy-select-handle-width) - var(--candy-padding-large)
-        )
-        50% / var(--_candy-select-handle-width)
-        var(--_candy-select-handle-height) no-repeat;
-    width: 100%;
+    $blur: 0.5px;
+    $angle: 45deg;
+    $handle: 6px;
+    $handle-fg: var(--_candy-select-handle-fg);
+
+    $arrow:
+      linear-gradient(-$angle, transparent 50%, $handle-fg calc(50% + $blur))
+        calc(100% - $padding-large - 0.5px) 50% / #{$handle} $handle no-repeat,
+      linear-gradient($angle, transparent 50%, $handle-fg calc(50% + $blur))
+        calc(100% - $handle - $padding-large) 50% / #{$handle} $handle no-repeat;
+
+    @include label;
+    @include button($color-surface, $color-border, $arrow);
+    --_candy-select-handle-fg: #{$color-text};
     box-sizing: border-box;
     -webkit-appearance: none;
     appearance: none;
-    color: var(--candy-color-text);
+    color: $color-text;
 
-    padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
-    padding-right: calc(
-      2 * var(--candy-padding-large) + 2 * var(--_candy-select-handle-width)
-    );
+    padding: $padding-medium-control $padding-large;
+    padding-right: calc(2 * $padding-large + 2 * $handle);
     border: 1px solid transparent;
-    border-radius: var(--candy-select-radius);
+    border-radius: 4px;
 
-    &:is(:disabled, [aria-disabled="true"]) {
-      @apply --_candy-disabled;
+    &#{$disabled} {
+      @include disabled;
 
-      background: var(--_candy-select-arrow);
-      --_candy-select-handle-fg: var(--candy-color-border);
-      --_candy-select-handle-bg: var(--candy-color-surface);
+      background: $arrow;
+      --_candy-select-handle-fg: #{$color-border};
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
+      @include focus-ring;
     }
   }
 }

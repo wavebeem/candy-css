@@ -1,22 +1,25 @@
+@use "tokens" as *;
+@use "util" as *;
+
 @layer candy.fieldset {
+  $padding: 0.5rem;
+
   .candy-fieldset {
-    border: 1px solid
-      color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider));
-    padding: var(--candy-fieldset-padding-vertical)
-      var(--candy-fieldset-padding-horizontal);
+    border: 1px solid $color-divider-strong;
+    padding: $padding;
     margin: 0;
-    border-radius: var(--candy-fieldset-radius);
+    border-radius: 8px;
   }
 
   .candy-legend {
-    @apply --_candy-ui-label;
+    @include label;
 
     border: 0;
-    padding-top: var(--candy-legend-padding-vertical);
-    padding-right: var(--candy-legend-padding-horizontal);
-    padding-bottom: var(--candy-legend-padding-vertical);
+    padding-top: 0;
+    padding-right: 0.5rem;
+    padding-bottom: 0;
     padding-left: 0;
     margin: 0;
-    margin-left: calc(-1 * var(--candy-fieldset-padding-vertical) - 1px);
+    margin-left: calc(-1 * $padding - 1px);
   }
 }

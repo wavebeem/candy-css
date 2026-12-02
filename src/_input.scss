@@ -1,42 +1,48 @@
+@use "tokens" as *;
+@use "util" as *;
+
 @layer candy.input {
   .candy-field {
-    @apply --_candy-ui-label;
+    @include label;
     display: flex;
     flex-direction: column;
-    gap: var(--candy-padding-small);
+    gap: $padding-small;
   }
 
   .candy-input {
-    @apply --_candy-font-reset;
-    @apply --_candy-input;
+    @include font-reset;
+    @include input;
 
-    /* You can always put this back to auto if you really want dynamically sized inputs... */
-    width: 100%;
     box-sizing: border-box;
-    color: var(--candy-color-text);
-    padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-medium);
-    border-radius: var(--candy-input-radius);
+    color: $color-text;
+    padding: $padding-medium-control $padding-medium;
+    border-radius: 4px;
 
-    &:is(:disabled, [aria-disabled="true"]) {
-      @apply --_candy-disabled;
+    &:is(textarea) {
+      resize: none;
+    }
+
+    &#{$disabled} {
+      @include disabled;
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
+      @include focus-ring;
     }
 
     &::placeholder {
       opacity: unset;
-      color: var(--candy-color-text-muted);
+      color: $color-text-muted;
+    }
+
+    &.candy-autosize {
+      field-sizing: content;
+      min-block-size: calc(3lh + 2 * $padding-medium);
     }
 
     &::selection {
-      background: var(--candy-color-text);
-      color: var(--candy-color-background);
+      background: $color-text;
+      color: $color-background;
     }
   }
 }

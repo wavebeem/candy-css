@@ -1,42 +1,39 @@
+@use "tokens" as *;
+@use "util" as *;
+
 @layer candy.button {
   .candy-button {
-    @apply --_candy-ui-label;
-    @apply --_candy-button(
-      var(--candy-color-surface),
-      var(--candy-color-border)
-    ); /* {} */
+    @include label;
+    @include button($color-surface, $color-border);
     box-sizing: border-box;
-    color: var(--candy-color-text);
-    padding: calc(var(--candy-padding-medium) - 1px) var(--candy-padding-large);
-    border-radius: var(--candy-button-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $padding-small;
+    color: $color-text;
+    padding: $padding-medium-control $padding-large;
+    border-radius: 128px;
 
-    &:is(:disabled, [aria-disabled="true"]) {
-      @apply --_candy-disabled;
+    &#{$disabled} {
+      @include disabled;
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
+      @include focus-ring;
     }
 
-    &.candy-primary:not(:disabled, [aria-disabled="true"]) {
-      @apply --_candy-button(
-        var(--candy-color-accent),
-        var(--candy-color-accent-border)
-      ); /* {} */
-      color: var(--candy-color-accent-text);
+    &.candy-primary:not(#{$disabled}) {
+      @include button($color-accent, $color-accent-border);
+      color: $color-accent-text;
     }
 
     &.candy-primary:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
+      outline: 3px solid $color-accent;
       outline-offset: -1px;
-      box-shadow: inset 0 0 0 2px var(--candy-color-accent-text);
+      box-shadow: inset 0 0 0 2px $color-accent-text;
       box-shadow:
-        inset 0 0 0 2px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
+        inset 0 0 0 2px $color-background,
+        0 0 0 3px $color-background;
     }
   }
 }

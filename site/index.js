@@ -29,9 +29,9 @@ class SiteNav extends HTMLElement {
     this.innerHTML = html`
       <nav>
         <ul class="site-nav-menu">
-          <li><a href="/" class="candy-link">Home</a></li>
-          <li><a href="/docs/" class="candy-link">Docs</a></li>
-          <li><a href="/examples/" class="candy-link">Examples</a></li>
+          <li><a href="/" class="candy-link-subtle">Home</a></li>
+          <li><a href="/docs/" class="candy-link-subtle">Docs</a></li>
+          <li><a href="/examples/" class="candy-link-subtle">Examples</a></li>
         </ul>
       </nav>
     `;

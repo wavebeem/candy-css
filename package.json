@@ -17,14 +17,16 @@
   "scripts": {
     "upgrade": "npm-check -u",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build:css": "postcss --no-map src/candy.post.css -o site/candy.css",
-    "build": "npm run build:css",
-    "dev:css": "postcss --watch --no-map src/candy.post.css -o site/candy.css",
+    "build:meta": "node scripts/meta.js",
+    "build:css": "sass --no-source-map src/candy.scss site/candy.css",
+    "build": "npm run -s build:meta && npm run -s build:css",
+    "dev:css": "npm run -s build:meta && sass --watch --no-source-map src/candy.scss site/candy.css",
     "dev:serve": "eleventy-dev-server --dir=site",
     "dev": "concurrently -k -c cyan,green \"npm:dev:*\"",
-    "prepack": "npm run -s build",
+    "prepack": "npm run -s build:meta && sass --no-source-map src/candy.scss dist/candy.css",
     "format": "prettier --write src",
-    "check": "prettier --check src",
+    "check": "prettier --check src scripts && npm run -s build && node scripts/check-docs.js",
+    "preversion": "npm run -s check",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {
@@ -43,14 +45,10 @@
   ],
   "devDependencies": {
     "@11ty/eleventy-dev-server": "^2.1.2",
-    "@csstools/postcss-custom-functions": "^1.1.0",
-    "@csstools/postcss-mixins": "^1.2.0",
     "concurrently": "^10.0.7",
     "npm-check": "^6.0.1",
-    "postcss": "^8.5.34",
-    "postcss-cli": "^12.0.0",
-    "postcss-import": "^17.0.1",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "sass": "^1.89.2"
   },
   "publishConfig": {
     "access": "public",

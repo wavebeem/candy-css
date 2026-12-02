@@ -1,22 +1,24 @@
+@use "tokens" as *;
+@use "util" as *;
+
 /* Checkbox / Radio Button Field Container */
 
 @layer candy.choice {
   .candy-choice {
-    @apply --_candy-ui-label;
-    border-radius: var(--candy-choice-item-radius);
+    @include label;
+
+    user-select: none;
+    border-radius: 8px;
     box-sizing: border-box;
     display: grid;
-    gap: var(--candy-choice-gap);
+    gap: 0.5rem;
     grid-template-columns: min-content 1fr;
     align-items: center;
-    padding: var(--candy-choice-padding-vertical)
-      var(--candy-choice-padding-horizontal);
+    padding: 0.5rem;
     user-select: none;
 
-    &:has(
-      :is(.candy-radio, .candy-checkbox):is(:disabled, [aria-disabled="true"])
-    ) {
-      color: var(--candy-color-text-muted);
+    &:has(:is(.candy-radio, .candy-checkbox)#{$disabled}) {
+      color: $color-text-muted;
     }
 
     & > label {
@@ -26,9 +28,8 @@
 
   /* Checkbox / Radio Button */
 
-  .candy-checkbox,
-  .candy-radio {
-    @apply --_candy-ui-label;
+  :is(.candy-checkbox, .candy-radio) {
+    @include label;
 
     --_fg: transparent;
 
@@ -37,10 +38,10 @@
     display: grid;
     place-items: center;
     align-self: start;
-    width: var(--candy-choice-item-size);
-    height: var(--candy-choice-item-size);
+    width: 1.5rem;
+    height: 1.5rem;
     margin: 0;
-    color: var(--candy-color-text);
+    color: $color-text;
     border: 1px solid transparent;
 
     &::before,
@@ -50,38 +51,31 @@
       background: var(--_fg);
     }
 
-    &:not(:checked, :disabled, [aria-disabled="true"]) {
-      @apply --_candy-input;
+    &:not(:checked, #{$disabled}) {
+      @include input;
     }
 
-    &:checked:not(:disabled, [aria-disabled="true"]) {
-      @apply --_candy-button(
-        var(--candy-color-accent),
-        var(--candy-color-accent-border)
-      );
-      --_fg: var(--candy-color-accent-text);
-      color: var(--candy-color-accent-text);
+    &:checked:not(#{$disabled}) {
+      @include button($color-accent, $color-accent-border);
+      --_fg: #{$color-accent-text};
+      color: $color-accent-text;
     }
 
-    &:is(:disabled, [aria-disabled="true"]) {
-      @apply --_candy-disabled;
+    &#{$disabled} {
+      @include disabled;
 
       &:checked {
-        --_fg: var(--candy-color-text-muted);
+        --_fg: #{$color-text-muted};
       }
     }
 
     &:focus-visible {
-      outline: 3px solid var(--candy-color-accent);
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 1px var(--candy-color-background),
-        0 0 0 3px var(--candy-color-background);
+      @include focus-ring;
     }
   }
 
   .candy-checkbox {
-    border-radius: calc(var(--candy-choice-item-radius) / 2);
+    border-radius: 4px;
     /* Converted from https://lucide.dev/icons/check */
     &::before {
       width: 75%;

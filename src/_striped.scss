@@ -1,20 +1,16 @@
-@layer candy.texture {
-  .candy-texture-striped {
+@use "tokens" as *;
+
+@layer candy.striped {
+  .candy-striped {
+    $size: var(--candy-striped-size);
+
     background: repeating-linear-gradient(
         -45deg,
-        var(--candy-color-surface) 0
-          calc(0.5 * var(--candy-texture-striped-size)),
-        color-mix(
-            in oklab,
-            var(--candy-color-background) 30%,
-            var(--candy-color-surface)
-          )
-          calc(0.5 * var(--candy-texture-striped-size) + 0.5px)
-          calc(1.5 * var(--candy-texture-striped-size) - 0.5px),
-        var(--candy-color-surface)
-          calc(1.5 * var(--candy-texture-striped-size))
-          calc(2 * var(--candy-texture-striped-size))
+        $color-surface 0 calc(0.5 * $size),
+        color-mix(in oklab, $color-background 30%, $color-surface)
+          calc(0.5 * $size + 0.5px) calc(1.5 * $size - 0.5px),
+        $color-surface calc(1.5 * $size) calc(2 * $size)
       )
-      var(--candy-color-surface);
+      $color-surface;
   }
 }

@@ -1,42 +1,45 @@
+@use "tokens" as *;
+@use "util" as *;
+
 @layer candy.table {
   .candy-table {
     box-sizing: border-box;
-    background: var(--candy-color-background);
-    color: var(--candy-color-text);
+    background: $color-background;
+    color: $color-text;
     border-collapse: collapse;
 
     th {
-      @apply --_candy-ui-label;
-      padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
+      @include label;
+      padding: 0.5rem $padding-large;
       text-align: left;
     }
 
     tbody tr:not(:last-of-type) {
-      border-bottom: 1px solid var(--candy-color-divider);
+      border-bottom: 1px solid $color-divider;
     }
 
     td {
-      background: var(--candy-color-background);
-      color: var(--candy-color-text);
-      padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
+      background: $color-background;
+      color: $color-text;
+      padding: 0.5rem $padding-large;
     }
 
     :is(tfoot, thead) :is(th, td) {
       background: linear-gradient(
-        --_candy-raised-bg-top(var(--candy-color-surface)),
-        var(--candy-color-surface)
+        raised-bg-top($color-surface),
+        $color-surface
       );
-      color: var(--candy-color-text);
-      padding: var(--candy-table-padding-vertical) var(--candy-padding-large);
+      color: $color-text;
+      padding: 0.5rem $padding-large;
     }
 
     thead {
       border-top: 0;
-      border-bottom: 1px solid var(--candy-color-divider);
+      border-bottom: 1px solid $color-divider;
     }
 
     tfoot {
-      border-top: 1px solid var(--candy-color-divider);
+      border-top: 1px solid $color-divider;
       border-bottom: 0;
     }
   }

@@ -1,0 +1,20 @@
+$color-background: var(--candy-color-background);
+$color-surface: var(--candy-color-surface);
+$color-card: var(--candy-color-card);
+$color-text: var(--candy-color-text);
+$color-text-muted: var(--candy-color-text-muted);
+$color-border: var(--candy-color-border);
+$color-divider: var(--candy-color-divider);
+$color-divider-strong: var(--candy-color-divider-strong);
+$color-accent: var(--candy-color-accent);
+$color-accent-border: var(--candy-color-accent-border);
+$color-accent-text: var(--candy-color-accent-text);
+$color-shadow: var(--candy-color-shadow);
+
+$padding-small: var(--candy-padding-small);
+$padding-medium: var(--candy-padding-medium);
+$padding-large: var(--candy-padding-large);
+
+$padding-medium-control: calc($padding-medium - 1px);
+
+$disabled: ':is(:disabled, [aria-disabled="true"])';
