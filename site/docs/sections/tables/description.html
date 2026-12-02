@@ -1,31 +1,30 @@
 <h2>Tables</h2>
 
 <p>
-  <code>.candy-table</code> has no outer border. For one, wrap it in a
-  <code>.candy-box</code>, or put <code>.candy-box</code> on the table itself.
+  Use <code>.candy-table</code> on tables. It has no outer border, so add
+  <code>.candy-box</code> to the table or a wrapper if you want one. Use
+  <code>&lt;th&gt;</code> inside <code>&lt;tbody&gt;</code> for row headers.
 </p>
 
-<p>
-  Wide tables should scroll instead of overflowing the page. Wrap the table in
-  <code>.candy-table-scroll</code>, which also makes the table fill its width.
-  Add <code>tabindex="0"</code> and <code>.candy-focus</code> to the wrapper so
-  keyboard users can scroll it too.
-</p>
-
-<p>
-  Put <code>.candy-table-numeric</code> on cells with numbers, including their
-  header. It right-aligns them and makes every digit the same width, so the
-  digits line up. It also works on a whole row or table, but that right-aligns
-  text cells too.
-</p>
-
-<p>
-  For values that are always the same length, like dates, times, and IDs, use
-  <code>.candy-tabular-nums</code> instead. It lines up the digits without
-  changing alignment, and it works outside of tables too.
-</p>
-
-<p>
-  Use <code>&lt;th&gt;</code> inside <code>&lt;tbody&gt;</code> for row headers,
-  and <code>&lt;tfoot&gt;</code> for table footers.
-</p>
+<ul>
+  <li>
+    <code>.candy-table-scroll</code> wraps a wide table so it scrolls sideways.
+    Add <code>tabindex="0"</code> and <code>.candy-focus</code> so keyboard
+    users can scroll it too. The table fills the wrapper; give the wrapper
+    <code>max-width: max-content</code> to keep a small table compact.
+  </li>
+  <li>
+    <code>.candy-table-sticky</code> keeps the header and footer rows visible
+    while scrolling. Inside a scroll wrapper they stick to the wrapper, so give
+    it a <code>height</code> or <code>max-height</code>. If your page has its
+    own sticky header, set <code>top</code> on the header cells.
+  </li>
+  <li>
+    <code>.candy-table-numeric</code> goes on number cells and their header. It
+    right-aligns them and lines up the digits.
+  </li>
+  <li>
+    <code>.candy-tabular-nums</code> lines up digits without changing alignment,
+    for values like dates, times, and IDs. It works outside tables too.
+  </li>
+</ul>

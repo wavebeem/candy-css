@@ -298,12 +298,26 @@ samp {
   min-width: 300px;
 }
 
-.site-table-reference :is(th, td) {
+.site-table-wide :is(th, td) {
+  white-space: nowrap;
+}
+
+.site-table-receipt :is(th, td):not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.site-table-elements :is(th, td):not(:nth-child(3)) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.site-table-reference :is(th, td):first-child {
+  width: 1%;
   white-space: nowrap;
 }
 
 .site-table-reference :is(th, td):nth-child(2) {
-  white-space: normal;
   min-width: 15rem;
 }
 
@@ -401,6 +415,14 @@ samp {
 
 .site-example > * + * {
   margin-top: 1rem;
+}
+
+.site-example > * + h4 {
+  margin-top: 2rem;
+}
+
+.site-example > h4 + * {
+  margin-top: 0.5rem;
 }
 
 .site-nav,

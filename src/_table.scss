@@ -51,9 +51,34 @@
 
   .candy-table-scroll {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
 
     & > .candy-table {
       width: 100%;
+    }
+  }
+
+  .candy-table-sticky {
+    > thead {
+      border-bottom: 0;
+    }
+
+    > tfoot {
+      border-top: 0;
+    }
+
+    > thead > tr > * {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      box-shadow: inset 0 -1px 0 $color-divider;
+    }
+
+    > tfoot > tr > * {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      box-shadow: inset 0 1px 0 $color-divider;
     }
   }
 }
