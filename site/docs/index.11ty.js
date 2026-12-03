@@ -5,7 +5,7 @@ import { loadSections } from "./sections.js";
 function renderTOCLink({ id, title, groupStart }) {
   return html`${groupStart ? html`<hr class="candy-divider toc-divider" />` : null}<a
       href="#${id}"
-      class="toc-link candy-link-plain candy-focus-inset"
+      class="toc-link candy-link-plain candy-focus-inset candy-interactive"
       >${{ unsafeHTML: title }}</a
     >`;
 }

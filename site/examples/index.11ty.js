@@ -1,9 +1,7 @@
 import { siteCopyright } from "../_lib/components.js";
 import { html } from "../_lib/html.js";
 
-export const data = {
-  layout: "base.11ty.js",
-};
+export const data = { layout: "base.11ty.js" };
 
 export default function () {
   return html`
@@ -32,7 +30,7 @@ export default function () {
           </div>
 
           <div class="site-flex-column site-gap-m">
-            <div class="candy-field">
+            <label class="candy-field">
               <div>Macaron</div>
               <select name="macaron" class="candy-select">
                 <option selected>Vanilla</option>
@@ -40,8 +38,8 @@ export default function () {
                 <option>Pistachio</option>
                 <option>Raspberry</option>
               </select>
-            </div>
-            <div class="candy-field">
+            </label>
+            <label class="candy-field">
               <div>Eclair</div>
               <select name="eclair" class="candy-select">
                 <option selected>Chocolate</option>
@@ -49,7 +47,7 @@ export default function () {
                 <option>Vanilla</option>
                 <option>Hazlenut</option>
               </select>
-            </div>
+            </label>
           </div>
         </div>
       </section>

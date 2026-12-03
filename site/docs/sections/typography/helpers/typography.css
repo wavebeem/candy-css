@@ -69,11 +69,24 @@ h3 {
   font-size: 0.9em;
 }
 
-/* prettier-ignore */
 @media (width >= 900px) {
-  body { font-size: 1.25rem; }
-  h1   { font-size: 3.5rem; }
-  h2   { font-size: 2.0rem; }
-  h3   { font-size: 1.5rem; }
-  pre  { font-size: 1.0rem; }
+  .candy-prose {
+    font-size: 1.25rem;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  pre {
+    font-size: 1rem;
+  }
 }

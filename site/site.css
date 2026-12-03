@@ -95,7 +95,7 @@ section {
 }
 
 p {
-  margin-block: 1.5rem;
+  margin-block: 1lh;
 }
 
 h1,
@@ -130,7 +130,7 @@ th {
 }
 
 .site-header .site-logo {
-  font-size: 1.5rem;
+  font-size: 1.25em;
 }
 
 h1,
@@ -169,6 +169,17 @@ h3 {
   margin-top: 1rem;
 }
 
+/* margin-trim fallback for Firefox (see Disclosures docs) */
+.candy-accordion > details {
+  > summary + * {
+    margin-block-start: 0;
+  }
+
+  > :not(summary):last-child {
+    margin-block-end: 0;
+  }
+}
+
 .site-header div {
   padding-block: 0.5rem;
   display: flex;
@@ -178,7 +189,7 @@ h3 {
 
 .site-header {
   line-height: 1;
-  font-size: 1.25rem;
+  /* font-size: 1.25rem; */
   padding: 0 1rem;
   display: flex;
   flex-direction: column;
@@ -477,10 +488,6 @@ samp {
     display: flex;
     flex-direction: column;
   }
-
-  .site-nav-menu a {
-    /* display: inline; */
-  }
 }
 
 @media (width >= 500px) {
@@ -533,7 +540,7 @@ samp {
 }
 
 @media (width >= 900px) {
-  body {
+  .candy-prose {
     font-size: 1.25rem;
   }
 
@@ -560,7 +567,6 @@ samp {
   .site-nav {
     margin-inline: -1rem;
     padding-inline: 1rem;
-    background: var(--candy-color-card);
     border-top: 1px solid var(--candy-color-divider);
   }
 }
