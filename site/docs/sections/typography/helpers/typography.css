@@ -36,7 +36,7 @@
   font-feature-settings: "ss01";
 }
 
-:is(h1, h2, h3) {
+:is(h1, h2, h3, h4) {
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -58,6 +58,11 @@ h3 {
   font-weight: var(--candy-label-font-weight);
 }
 
+h4 {
+  font-size: 1.125rem;
+  font-weight: var(--candy-label-font-weight);
+}
+
 :is(pre, code, kbd, samp) {
   font-family: "IBM Plex Mono", monospace;
   font-variant-ligatures: none;
@@ -69,7 +74,11 @@ h3 {
   font-size: 0.9em;
 }
 
-@media (width >= 900px) {
+pre {
+  font-size: 0.875rem;
+}
+
+@media (width >= 56.25rem) {
   .candy-prose {
     font-size: 1.25rem;
   }
@@ -83,10 +92,10 @@ h3 {
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
 
-  pre {
+  :is(pre, .candy-table) {
     font-size: 1rem;
   }
 }

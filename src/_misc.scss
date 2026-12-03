@@ -96,7 +96,7 @@
   .candy-prose :where(:not(pre) > code),
   .candy-code {
     background: $color-surface;
-    color: $color-text;
+    color: inherit;
     padding: calc(1em / 32) calc(1em / 16);
     border-radius: calc(1em / 8);
   }

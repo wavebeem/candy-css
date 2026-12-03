@@ -42,11 +42,11 @@ export default async function ({ title, content }) {
       </head>
       <body>
         <header class="site-header candy-striped candy-shadow">
-          <div>
-            <a href="/" class="candy-link-plain"
-              ><b class="site-logo">candy.css</b></a
-            >
-          </div>
+          <a
+            href="/"
+            class="site-header-link candy-link-plain candy-focus-inset"
+            ><b class="site-logo">candy.css</b></a
+          >
           ${siteNav()}
         </header>
         ${{ unsafeHTML: content }}

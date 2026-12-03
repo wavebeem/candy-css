@@ -28,9 +28,15 @@
 
 :root {
   --site-sidebar-width: 20rem;
+  --site-header-height: 2.25rem;
+  --site-header-link-padding: 0.5rem;
+  --site-header-total-height: calc(var(--site-header-height) + 1px);
+  scroll-padding-top: var(--site-header-total-height);
   box-sizing: border-box;
   padding: 0;
   line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --site-font-monospace: "IBM Plex Mono", monospace;
   --site-font-sans: "Open Sans", system-ui, sans-serif;
   --site-font-sans-aspect: 0.535;
@@ -135,7 +141,8 @@ th {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -161,6 +168,10 @@ h3 {
   font-size: 1.25rem;
 }
 
+h4 {
+  font-size: 1.125rem;
+}
+
 [id] {
   scroll-margin-top: 1rem;
 }
@@ -180,21 +191,12 @@ h3 {
   }
 }
 
-.site-header div {
-  padding-block: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
 .site-header {
-  line-height: 1;
-  /* font-size: 1.25rem; */
-  padding: 0 1rem;
+  line-height: 1.2;
+  padding-inline: calc(1rem - var(--site-header-link-padding));
   display: flex;
-  flex-direction: column;
   flex-wrap: wrap;
-  gap: 0 2rem;
+  column-gap: 1rem;
   z-index: 1;
   position: sticky;
   top: 0;
@@ -247,7 +249,7 @@ h3 {
   font-weight: var(--candy-label-font-weight);
 }
 
-@media (width >= 900px) {
+@media (width >= 56.25rem) {
   body {
     position: fixed;
     top: 0;
@@ -281,6 +283,10 @@ samp {
 
 :not(pre) > code {
   font-size: 0.9em;
+}
+
+pre {
+  font-size: 0.875rem;
 }
 
 .font-mono {
@@ -331,34 +337,23 @@ samp {
   min-width: 15rem;
 }
 
+.site-header-link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--site-header-height);
+  padding-inline: var(--site-header-link-padding);
+}
+
 .site-nav-menu {
   font-weight: var(--candy-label-font-weight);
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 0;
   padding: 0;
-  margin: 0 0 0 -1rem;
+  margin: 0;
   list-style-type: none;
 
-  li,
-  a {
+  li {
     display: flex;
-    align-items: center;
-  }
-
-  a {
-    padding: 0.5rem 0.5rem;
-    line-height: 1.2;
-
-    @media (width >= 900px) {
-      padding-block: 1rem;
-    }
-
-    li:first-child & {
-      padding-inline-start: 1rem;
-    }
   }
 }
 
@@ -435,13 +430,6 @@ samp {
   margin-top: 0.5rem;
 }
 
-.site-nav,
-.site-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-}
-
 .site-copyright {
   margin-top: 4rem;
   padding-bottom: 2rem;
@@ -478,7 +466,7 @@ samp {
   padding-left: 1rem;
 }
 
-@media (width >= 900px) {
+@media (width >= 56.25rem) {
   .content,
   section {
     padding-inline: 2rem;
@@ -490,18 +478,34 @@ samp {
   }
 }
 
-@media (width >= 500px) {
-  .site-header {
-    flex-direction: row;
+@media (width < 31.25rem) {
+  :root {
+    --site-header-total-height: calc(2 * var(--site-header-height) + 2px);
   }
 
-  .site-nav-menu {
-    display: flex;
-    flex-direction: row;
+  .site-header {
+    flex-direction: column;
+  }
+
+  .site-header > .site-header-link {
+    align-self: flex-start;
+  }
+
+  .site-nav {
+    --_inset: calc(1rem - var(--site-header-link-padding));
+    margin-inline: calc(-1 * var(--_inset));
+    padding-inline: var(--_inset);
+    border-top: 1px solid var(--candy-color-divider);
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 56.25rem) {
+  :root {
+    --site-header-height: 3.25rem;
+  }
+}
+
+@media (width >= 56.25rem) {
   .docs-container {
     flex-direction: row;
     overflow: hidden;
@@ -518,13 +522,13 @@ samp {
   }
 }
 
-@media (width < 900px) {
+@media (width < 56.25rem) {
   .docs-sidebar {
     display: none;
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 56.25rem) {
   .docs-toc-mobile {
     display: none;
   }
@@ -539,17 +543,17 @@ samp {
   padding-block: 0.5rem;
 }
 
-@media (width >= 900px) {
+@media (width >= 56.25rem) {
   .candy-prose {
     font-size: 1.25rem;
   }
 
-  pre {
+  :is(pre, .candy-table) {
     font-size: 1rem;
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 56.25rem) {
   h1 {
     font-size: 3.5rem;
   }
@@ -559,14 +563,6 @@ samp {
   }
 
   h3 {
-    font-size: 1.5rem;
-  }
-}
-
-@media (width < 500px) {
-  .site-nav {
-    margin-inline: -1rem;
-    padding-inline: 1rem;
-    border-top: 1px solid var(--candy-color-divider);
+    font-size: 1.75rem;
   }
 }
