@@ -213,26 +213,22 @@ h4 {
   /* font-style: italic; */
 }
 
-.token.tag,
-.token.selector,
-.token.keyword {
-  color: var(--candy-color-accent);
-}
+.token {
+  &:is(.tag, .selector, .keyword) {
+    color: var(--candy-color-accent);
+  }
 
-.token.punctuation {
-  color: var(--candy-color-text);
-}
+  &.punctuation {
+    color: var(--candy-color-text);
+  }
 
-.token.attr-name,
-.token.property {
-  color: oklch(from var(--candy-color-accent) l c calc(h - 45));
-}
+  &:is(.attr-name, .property) {
+    color: oklch(from var(--candy-color-accent) l c calc(h - 45));
+  }
 
-.token.attr-value,
-.token.string,
-.token.number,
-.token.function {
-  color: oklch(from var(--candy-color-accent) l c calc(h - 90));
+  &:is(.attr-value, .string, .number, .function) {
+    color: oklch(from var(--candy-color-accent) l c calc(h - 90));
+  }
 }
 
 .site-toc {
