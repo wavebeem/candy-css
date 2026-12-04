@@ -208,11 +208,6 @@ h4 {
   text-underline-offset: 0.2em;
 }
 
-.token.comment {
-  color: oklch(from var(--candy-color-accent) l calc(c * 0.45) h);
-  /* font-style: italic; */
-}
-
 .token {
   &:is(.tag, .selector, .keyword) {
     color: var(--candy-color-accent);
@@ -220,6 +215,10 @@ h4 {
 
   &.punctuation {
     color: var(--candy-color-text);
+  }
+
+  &.comment {
+    color: oklch(from var(--candy-color-accent) l calc(c * 0.45) h);
   }
 
   &:is(.attr-name, .property) {
