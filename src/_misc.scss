@@ -2,8 +2,8 @@
 @use "util" as *;
 
 @layer candy.misc {
-  $hover-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 4%);
-  $active-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 12%);
+  $hover-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 3%);
+  $active-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 6%);
 
   :is(
     .candy-choice:not(:has(#{$disabled})),
