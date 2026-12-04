@@ -1,42 +1,53 @@
-<div class="x-flex-column x-gap">
-  <div class="x-columns-auto-fit x-gap" style="--x-grid-min: 12rem">
+<div class="x-flex-column x-gap-m">
+  <div class="x-columns-auto-fit x-gap-m" style="--x-grid-min: 12rem">
     <label class="candy-field">
       <div>Name</div>
-      <input class="candy-input" value="Text" />
+      <input name="name" class="candy-input" value="Text" />
     </label>
     <label class="candy-field">
       <div>Name</div>
-      <input class="candy-input" placeholder="Placeholder" />
+      <input name="name" class="candy-input" placeholder="Placeholder" />
     </label>
     <label class="candy-field">
       <div>Name</div>
-      <input class="candy-input" />
+      <input name="name" class="candy-input" />
     </label>
   </div>
-  <div class="x-columns-auto-fit x-gap" style="--x-grid-min: 12rem">
+  <div class="x-columns-auto-fit x-gap-m" style="--x-grid-min: 12rem">
     <label class="candy-field">
       <div>Name</div>
-      <input disabled class="candy-input" value="Text" />
+      <input disabled name="name" class="candy-input" value="Text" />
     </label>
     <label class="candy-field">
       <div>Name</div>
-      <input disabled class="candy-input" placeholder="Placeholder" />
+      <input
+        disabled
+        name="name"
+        class="candy-input"
+        placeholder="Placeholder"
+      />
     </label>
     <label class="candy-field">
       <div>Name</div>
-      <input disabled class="candy-input" />
+      <input disabled name="name" class="candy-input" />
     </label>
   </div>
   <br />
-  <div class="x-columns-auto-fit x-gap" style="--x-grid-min: 12rem">
+  <div class="x-columns-auto-fit x-gap-m" style="--x-grid-min: 12rem">
     <label class="candy-field">
       <div>Description</div>
-      <textarea rows="4" class="candy-input" spellcheck="false">
+      <textarea
+        name="description"
+        rows="4"
+        class="candy-input"
+        spellcheck="false"
+      >
 A &lt;textarea&gt; is used for multi-line text input.</textarea>
     </label>
     <label class="candy-field">
       <div>Description</div>
       <textarea
+        name="description"
         rows="4"
         class="candy-input"
         spellcheck="false"
@@ -45,19 +56,31 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea>
     </label>
     <label class="candy-field">
       <div>Description</div>
-      <textarea rows="4" class="candy-input" spellcheck="false"></textarea>
+      <textarea
+        name="description"
+        rows="4"
+        class="candy-input"
+        spellcheck="false"
+      ></textarea>
     </label>
   </div>
-  <div class="x-columns-auto-fit x-gap" style="--x-grid-min: 12rem">
+  <div class="x-columns-auto-fit x-gap-m" style="--x-grid-min: 12rem">
     <label class="candy-field">
       <div>Description</div>
-      <textarea disabled rows="4" class="candy-input" spellcheck="false">
+      <textarea
+        name="description"
+        disabled
+        rows="4"
+        class="candy-input"
+        spellcheck="false"
+      >
 A &lt;textarea&gt; is used for multi-line text input.</textarea>
     </label>
     <label class="candy-field">
       <div>Description</div>
       <textarea
         disabled
+        name="description"
         rows="4"
         class="candy-input"
         spellcheck="false"
@@ -68,6 +91,7 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea>
       <div>Description</div>
       <textarea
         disabled
+        name="description"
         rows="4"
         class="candy-input"
         spellcheck="false"
@@ -78,6 +102,6 @@ A &lt;textarea&gt; is used for multi-line text input.</textarea>
 
 <label class="candy-field">
   <div>Message</div>
-  <textarea class="candy-input candy-autosize">
+  <textarea name="message" class="candy-input candy-autosize">
 Type more lines here and this text area will grow to fit them.</textarea>
 </label>

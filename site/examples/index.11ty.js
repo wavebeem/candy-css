@@ -16,11 +16,11 @@ export default function () {
           <div class="x-flex-column x-gap-m">
             <label class="candy-field"
               ><div>Display name</div>
-              <input type="text" class="candy-input" />
+              <input name="display-name" type="text" class="candy-input" />
             </label>
             <label class="candy-field"
               ><div>Favorite animal</div>
-              <input type="text" class="candy-input" />
+              <input name="favorite-animal" type="text" class="candy-input" />
             </label>
 
             <div class="x-flex-row-wrap">
@@ -55,17 +55,25 @@ export default function () {
       <section>
         <h2>On cards</h2>
         <div class="x-columns-2 x-gap-s">
-          <div class="x-column x-gap-s">
+          <div class="x-flex-column x-gap-s">
             <div class="candy-card">
               <div class="x-flex-column x-gap-m">
                 <div class="x-flex-column x-gap-m">
                   <label class="candy-field"
                     ><div>Display name</div>
-                    <input type="text" class="candy-input" />
+                    <input
+                      name="display-name"
+                      type="text"
+                      class="candy-input"
+                    />
                   </label>
                   <label class="candy-field"
                     ><div>Favorite animal</div>
-                    <input type="text" class="candy-input" />
+                    <input
+                      name="favorite-animal"
+                      type="text"
+                      class="candy-input"
+                    />
                   </label>
                 </div>
 
@@ -75,10 +83,10 @@ export default function () {
                 </div>
               </div>
             </div>
-            <div class="candy-card x-column x-gap-m">
+            <div class="candy-card x-flex-column x-gap-m">
               <label class="candy-field">
                 State
-                <select class="candy-select">
+                <select name="state" class="candy-select">
                   <option selected disabled>&ndash;</option>
                   <option>Alabama</option>
                   <option>Alaska</option>
@@ -135,7 +143,11 @@ export default function () {
 
               <label class="candy-field">
                 <div>Delivery instructions</div>
-                <textarea rows="4" class="candy-input"></textarea>
+                <textarea
+                  name="delivery-instructions"
+                  rows="4"
+                  class="candy-input"
+                ></textarea>
               </label>
 
               <div>
@@ -180,6 +192,7 @@ export default function () {
                   <input
                     type="radio"
                     class="candy-radio"
+                    name="r-favorite-animal"
                     value="Disabled"
                     disabled
                   />
@@ -189,6 +202,7 @@ export default function () {
                   <input
                     type="radio"
                     class="candy-radio"
+                    name="r-favorite-animal-disabled"
                     value="Disabled checked"
                     disabled
                     checked

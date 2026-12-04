@@ -2,6 +2,13 @@ import { assetUrl } from "../_lib/asset-url.js";
 import { siteNav } from "../_lib/components.js";
 import { html } from "../_lib/html.js";
 
+const fonts = [
+  "OpenSans.woff2",
+  "Jost.woff2",
+  "IBMPlexMono-Regular.woff2",
+  "IBMPlexMono-Medium.woff2",
+];
+
 export default async function ({ title, content }) {
   const [favicon16, favicon32, favicon180, favicon192, favicon512] =
     await Promise.all(
@@ -19,8 +26,18 @@ export default async function ({ title, content }) {
         <link rel="icon" sizes="192x192" href="${favicon192}" />
         <link rel="icon" sizes="512x512" href="${favicon512}" />
         <link rel="apple-touch-icon" sizes="180x180" href="${favicon180}" />
+        ${fonts.map(
+          (font) =>
+            html`<link
+              rel="preload"
+              href="/fonts/${font}"
+              as="font"
+              type="font/woff2"
+              crossorigin
+            />`,
+        )}
         <link rel="stylesheet" href="/candy.css" />
-        <link rel="stylesheet" href="/site.css" />
+        <link rel="stylesheet" href="/css/site.css" />
         <script
           defer
           data-domain="candy.wavebeem.com"
