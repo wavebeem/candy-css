@@ -30,9 +30,9 @@
       </tr>
       <tr>
         <td>
-          <a href="#buttons"><code>.candy-primary</code></a>
+          <a href="#buttons"><code>.candy-button-primary</code></a>
         </td>
-        <td>The main button, alongside <code>.candy-button</code></td>
+        <td>Primary buttons, used instead of <code>.candy-button</code></td>
       </tr>
       <tr>
         <td>
@@ -126,9 +126,9 @@
       </tr>
       <tr>
         <td>
-          <a href="#cards"><code>.candy-surface</code></a>
+          <a href="#cards"><code>.candy-subtle</code></a>
         </td>
-        <td>Filling an area with the surface color</td>
+        <td>Filling an area with the subtle color</td>
       </tr>
       <tr>
         <td>
@@ -216,7 +216,7 @@
       </tr>
       <tr>
         <td>
-          <a href="#text"><code>.candy-link-subtle</code></a>
+          <a href="#text"><code>.candy-link-quiet</code></a>
         </td>
         <td>Links that are underlined on hover, such as menus</td>
       </tr>
@@ -224,7 +224,7 @@
         <td>
           <a href="#text"><code>.candy-link-plain</code></a>
         </td>
-        <td>Like <code>.candy-link-subtle</code>, in the text color</td>
+        <td>Like <code>.candy-link-quiet</code>, in the text color</td>
       </tr>
       <tr>
         <td>
@@ -278,16 +278,36 @@
     </thead>
     <tbody>
       <tr>
+        <td><code>--candy-hue-light</code></td>
+        <td>Hue for every non-accent color in light mode</td>
+      </tr>
+      <tr>
+        <td><code>--candy-hue-dark</code></td>
+        <td>Hue for every non-accent color in dark mode</td>
+      </tr>
+      <tr>
+        <td><code>--candy-hue-light-accent</code></td>
+        <td>Accent hue in light mode (defaults to light hue + 20)</td>
+      </tr>
+      <tr>
+        <td><code>--candy-hue-dark-accent</code></td>
+        <td>Accent hue in dark mode (defaults to dark hue + 20)</td>
+      </tr>
+      <tr>
         <td><code>--candy-color-background</code></td>
         <td>The page background</td>
       </tr>
       <tr>
-        <td><code>--candy-color-surface</code></td>
+        <td><code>--candy-color-subtle</code></td>
         <td>Quiet fills, such as code blocks and table headers</td>
       </tr>
       <tr>
-        <td><code>--candy-color-card</code></td>
-        <td>Cards</td>
+        <td><code>--candy-color-raised</code></td>
+        <td>Containers, such as cards</td>
+      </tr>
+      <tr>
+        <td><code>--candy-color-control</code></td>
+        <td>Buttons and selects</td>
       </tr>
       <tr>
         <td><code>--candy-color-text</code></td>

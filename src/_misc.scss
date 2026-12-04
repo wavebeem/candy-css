@@ -46,7 +46,7 @@
 
   .candy-card {
     box-sizing: border-box;
-    background: $color-card;
+    background: $color-raised;
     border: 1px solid transparent;
     padding: $padding-large $padding-large;
     border-radius: $radius-large;
@@ -56,8 +56,8 @@
     background: $color-background;
   }
 
-  .candy-surface {
-    background: $color-surface;
+  .candy-subtle {
+    background: $color-subtle;
   }
 
   .candy-box {
@@ -84,7 +84,7 @@
   .candy-prose :where(pre),
   .candy-pre {
     box-sizing: border-box;
-    background: $color-surface;
+    background: $color-subtle;
     color: $color-text;
     border: 1px solid transparent;
     /* border: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
@@ -95,7 +95,7 @@
 
   .candy-prose :where(:not(pre) > code),
   .candy-code {
-    background: $color-surface;
+    background: $color-subtle;
     color: inherit;
     padding: calc(1em / 32) calc(1em / 16);
     border-radius: calc(1em / 8);

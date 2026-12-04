@@ -2,9 +2,9 @@
 @use "util" as *;
 
 @layer candy.button {
-  .candy-button {
+  :is(.candy-button, .candy-button-primary) {
     @include label;
-    @include button($color-surface-raised, $color-border);
+    @include button($color-control, $color-border);
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -21,16 +21,17 @@
     &:focus-visible {
       @include focus-ring;
     }
+  }
 
-    &.candy-primary:not(#{$disabled}) {
+  .candy-button-primary {
+    &:not(#{$disabled}) {
       @include button($color-accent, $color-accent-border);
       color: $color-accent-text;
     }
 
-    &.candy-primary:focus-visible {
+    &:focus-visible {
       outline: 3px solid $color-accent;
       outline-offset: -1px;
-      box-shadow: inset 0 0 0 2px $color-accent-text;
       box-shadow:
         inset 0 0 0 2px $color-background,
         0 0 0 3px $color-background;

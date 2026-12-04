@@ -26,8 +26,8 @@
 
     :is(tfoot, thead) :is(th, td) {
       background: linear-gradient(
-        raised-bg-top($color-surface),
-        $color-surface
+        raised-bg-top($color-subtle),
+        $color-subtle
       );
       color: $color-text;
       padding: $padding-medium $padding-large;

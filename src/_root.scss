@@ -1,36 +1,66 @@
 @layer candy.root {
   .candy-root {
-    --candy-color-background: light-dark(oklch(100% 0% 120), oklch(20% 5% 300));
-    --candy-color-surface: light-dark(oklch(96% 5% 120), oklch(23% 8.5% 300));
-    --candy-color-card: light-dark(oklch(93.5% 8% 120), oklch(24.5% 7.5% 300));
+    --candy-hue-light: 120;
+    --candy-hue-dark: 300;
+    --candy-hue-light-accent: calc(var(--candy-hue-light) + 20);
+    --candy-hue-dark-accent: calc(var(--candy-hue-dark) + 20);
 
-    --candy-color-text: light-dark(oklch(23% 6.5% 120), oklch(93.5% 3% 300));
-    --candy-color-text-muted: light-dark(
-      oklch(50% 6.5% 120),
-      oklch(67% 4.5% 300)
+    --candy-color-background: light-dark(
+      oklch(100% 0% var(--candy-hue-light)),
+      oklch(16% 4% var(--candy-hue-dark))
+    );
+    --candy-color-subtle: light-dark(
+      oklch(96% 5% var(--candy-hue-light)),
+      oklch(21% 7% var(--candy-hue-dark))
+    );
+    --candy-color-raised: light-dark(
+      oklch(93.5% 8% var(--candy-hue-light)),
+      oklch(25% 8.5% var(--candy-hue-dark))
+    );
+    --candy-color-control: light-dark(
+      oklch(96% 5% var(--candy-hue-light)),
+      oklch(31% 11.5% var(--candy-hue-dark))
     );
 
-    --candy-color-border: light-dark(oklch(60% 29.5% 120), oklch(58% 15% 300));
+    --candy-color-text: light-dark(
+      oklch(23% 6.5% var(--candy-hue-light)),
+      oklch(93.5% 3% var(--candy-hue-dark))
+    );
+    --candy-color-text-muted: light-dark(
+      oklch(50% 6.5% var(--candy-hue-light)),
+      oklch(67% 4.5% var(--candy-hue-dark))
+    );
+
+    --candy-color-border: light-dark(
+      oklch(60% 29.5% var(--candy-hue-light)),
+      oklch(58% 15% var(--candy-hue-dark))
+    );
     --candy-color-divider: light-dark(
-      oklch(90.5% 11% 120),
-      oklch(31% 8.5% 300)
+      oklch(90.5% 11% var(--candy-hue-light)),
+      oklch(31% 8.5% var(--candy-hue-dark))
     );
     --candy-color-divider-strong: light-dark(
-      oklch(78% 21% 120),
-      oklch(42% 12% 300)
+      oklch(78% 21% var(--candy-hue-light)),
+      oklch(42% 12% var(--candy-hue-dark))
     );
 
-    --candy-color-accent: light-dark(oklch(46% 28.5% 142), oklch(75% 40% 123));
+    --candy-color-accent: light-dark(
+      oklch(46% 28.5% var(--candy-hue-light-accent)),
+      oklch(75% 30% var(--candy-hue-dark-accent))
+    );
     --candy-color-accent-border: light-dark(
-      oklch(24% 12.5% 142),
-      oklch(93.5% 26.5% 120)
+      oklch(24% 12.5% var(--candy-hue-light-accent)),
+      oklch(93.5% 16.5% var(--candy-hue-dark-accent))
     );
     --candy-color-accent-text: light-dark(
-      oklch(100% 0% 142),
-      oklch(17.5% 6% 120)
+      oklch(100% 0% var(--candy-hue-light-accent)),
+      oklch(17.5% 6% var(--candy-hue-dark-accent))
     );
 
-    --candy-color-shadow: light-dark(oklch(35% 6.5% 120), oklch(5% 2% 300));
+    --candy-color-shadow: light-dark(
+      oklch(35% 6.5% var(--candy-hue-light)),
+      oklch(5% 2% var(--candy-hue-dark))
+    );
 
     --candy-padding-small: 4px;
     --candy-padding-medium: 8px;

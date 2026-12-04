@@ -23,7 +23,7 @@
     }
 
     @include label;
-    @include button($color-surface-raised, $color-border, $arrow);
+    @include button($color-control, $color-border, $arrow);
     --_candy-select-handle-fg: #{$color-text};
     box-sizing: border-box;
     -webkit-appearance: none;

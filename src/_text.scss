@@ -14,7 +14,7 @@
   :is(
     .candy-prose :where(a),
     .candy-link,
-    .candy-link-subtle,
+    .candy-link-quiet,
     .candy-link-plain
   ) {
     color: $color-accent;
@@ -36,7 +36,7 @@
     text-decoration-line: underline;
   }
 
-  :is(.candy-link-subtle, .candy-link-plain) {
+  :is(.candy-link-quiet, .candy-link-plain) {
     text-decoration-line: none;
 
     @media (hover: hover) {

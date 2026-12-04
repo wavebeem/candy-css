@@ -1,0 +1,12 @@
+/* Pick your favorite OKLCH hue at https://oklch.com/ */
+.candy-root {
+  --candy-hue-light: 250;
+  --candy-hue-dark: 250;
+
+  /*
+    Optional: by default, the accent hues are calculated as the base hues + 20,
+    so they follow along automatically when you change the hues above
+  */
+  --candy-hue-light-accent: 330;
+  --candy-hue-dark-accent: 330;
+}

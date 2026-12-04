@@ -11,7 +11,7 @@ export default function () {
       </div>
 
       <section>
-        <h2>On surface</h2>
+        <h2>On background</h2>
         <div class="site-columns-2 site-gap-s">
           <div class="site-flex-column site-gap-m">
             <label class="candy-field"
@@ -24,7 +24,7 @@ export default function () {
             </label>
 
             <div class="site-flex-row-wrap">
-              <button class="candy-button candy-primary">Sign up</button>
+              <button class="candy-button-primary">Sign up</button>
               <button class="candy-button">Log in</button>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function () {
                 </div>
 
                 <div class="site-flex-row-wrap">
-                  <button class="candy-button candy-primary">Sign up</button>
+                  <button class="candy-button-primary">Sign up</button>
                   <button class="candy-button">Log in</button>
                 </div>
               </div>
@@ -139,7 +139,7 @@ export default function () {
               </label>
 
               <div>
-                <button class="candy-button candy-primary">Save</button>
+                <button class="candy-button-primary">Save</button>
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function () {
                 </label>
               </fieldset>
               <div>
-                <button class="candy-button candy-primary">Save</button>
+                <button class="candy-button-primary">Save</button>
               </div>
             </div>
           </div>
