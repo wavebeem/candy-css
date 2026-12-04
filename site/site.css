@@ -377,6 +377,10 @@ pre {
   flex-wrap: wrap;
 }
 
+.site-items-center {
+  align-items: center;
+}
+
 .site-example h4 {
   margin: 0;
 }
