@@ -41,11 +41,9 @@ export default async function ({ title, content }) {
         />
       </head>
       <body>
-        <header class="site-header candy-striped candy-shadow">
-          <a
-            href="/"
-            class="site-header-link candy-link-plain candy-focus-inset"
-            ><b class="site-logo">candy.css</b></a
+        <header class="x-header candy-striped candy-shadow">
+          <a href="/" class="x-header-link candy-link-plain candy-focus-inset"
+            ><b class="x-logo">candy.css</b></a
           >
           ${siteNav()}
         </header>

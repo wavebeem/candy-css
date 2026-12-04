@@ -5,15 +5,15 @@ export const data = { layout: "base.11ty.js" };
 
 export default function () {
   return html`
-    <main class="site-main">
-      <div class="content">
+    <main class="x-main">
+      <div class="x-content">
         <h1>Examples</h1>
       </div>
 
       <section>
         <h2>On background</h2>
-        <div class="site-columns-2 site-gap-s">
-          <div class="site-flex-column site-gap-m">
+        <div class="x-columns-2 x-gap-s">
+          <div class="x-flex-column x-gap-m">
             <label class="candy-field"
               ><div>Display name</div>
               <input type="text" class="candy-input" />
@@ -23,13 +23,13 @@ export default function () {
               <input type="text" class="candy-input" />
             </label>
 
-            <div class="site-flex-row-wrap">
+            <div class="x-flex-row-wrap">
               <button class="candy-button-primary">Sign up</button>
               <button class="candy-button">Log in</button>
             </div>
           </div>
 
-          <div class="site-flex-column site-gap-m">
+          <div class="x-flex-column x-gap-m">
             <label class="candy-field">
               <div>Macaron</div>
               <select name="macaron" class="candy-select">
@@ -54,11 +54,11 @@ export default function () {
 
       <section>
         <h2>On cards</h2>
-        <div class="site-columns-2 site-gap-s">
-          <div class="site-column site-gap-s">
+        <div class="x-columns-2 x-gap-s">
+          <div class="x-column x-gap-s">
             <div class="candy-card">
-              <div class="site-flex-column site-gap-m">
-                <div class="site-flex-column site-gap-m">
+              <div class="x-flex-column x-gap-m">
+                <div class="x-flex-column x-gap-m">
                   <label class="candy-field"
                     ><div>Display name</div>
                     <input type="text" class="candy-input" />
@@ -69,13 +69,13 @@ export default function () {
                   </label>
                 </div>
 
-                <div class="site-flex-row-wrap">
+                <div class="x-flex-row-wrap">
                   <button class="candy-button-primary">Sign up</button>
                   <button class="candy-button">Log in</button>
                 </div>
               </div>
             </div>
-            <div class="candy-card site-column site-gap-m">
+            <div class="candy-card x-column x-gap-m">
               <label class="candy-field">
                 State
                 <select class="candy-select">
@@ -145,7 +145,7 @@ export default function () {
           </div>
 
           <div class="candy-card">
-            <div class="site-flex-column site-gap-m">
+            <div class="x-flex-column x-gap-m">
               <fieldset class="candy-fieldset">
                 <legend class="candy-legend">Favorite animal</legend>
                 <label class="candy-choice">

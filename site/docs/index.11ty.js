@@ -3,9 +3,9 @@ import { html } from "../_lib/html.js";
 import { loadSections } from "./sections.js";
 
 function renderTOCLink({ id, title, groupStart }) {
-  return html`${groupStart ? html`<hr class="candy-divider toc-divider" />` : null}<a
+  return html`${groupStart ? html`<hr class="candy-divider x-toc-divider" />` : null}<a
       href="#${id}"
-      class="toc-link candy-link-plain candy-focus-inset candy-interactive"
+      class="x-toc-link candy-link-plain candy-focus-inset candy-interactive"
       >${{ unsafeHTML: title }}</a
     >`;
 }
@@ -16,8 +16,8 @@ function renderExample(example) {
   }
   return html`
     <h3>Example</h3>
-    <div class="site-example">${{ unsafeHTML: example }}</div>
-    <details class="candy-disclosure site-show-code">
+    <div class="x-example">${{ unsafeHTML: example }}</div>
+    <details class="candy-disclosure x-show-code">
       <summary>Show code</summary>
       ${codeBlock("html", example)}
     </details>
@@ -26,7 +26,7 @@ function renderExample(example) {
 
 function renderHelper({ name, language, code }) {
   return html`
-    <details class="candy-disclosure site-show-code">
+    <details class="candy-disclosure x-show-code">
       <summary>Show ${name}</summary>
       ${codeBlock(language, code)}
     </details>
@@ -50,18 +50,18 @@ export const data = { layout: "base.11ty.js", title: "Docs" };
 export default async function () {
   const sections = await loadSections();
   return html`
-    <main class="site-main docs-container">
-      <nav class="docs-sidebar site-toc candy-focus-inset">
+    <main class="x-main x-docs-container">
+      <nav class="x-docs-sidebar x-toc candy-focus-inset">
         ${sections.map(renderTOCLink)}
       </nav>
 
-      <div class="docs-content">
-        <div class="content">
+      <div class="x-docs-content">
+        <div class="x-content">
           <h1>Docs</h1>
-          <details class="candy-disclosure docs-toc-mobile">
+          <details class="candy-disclosure x-docs-toc-mobile">
             <summary>Table of contents</summary>
             <div class="candy-box">
-              <nav class="site-toc candy-focus-inset">
+              <nav class="x-toc candy-focus-inset">
                 ${sections.map(renderTOCLink)}
               </nav>
             </div>

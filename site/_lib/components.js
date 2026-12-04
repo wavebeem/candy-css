@@ -4,26 +4,24 @@ import { html } from "./html.js";
 
 export function siteNav() {
   return html`
-    <nav class="site-nav">
-      <ul class="site-nav-menu">
+    <nav class="x-nav">
+      <ul class="x-nav-menu">
         <li>
-          <a
-            href="/"
-            class="site-header-link candy-link-plain candy-focus-inset"
+          <a href="/" class="x-header-link candy-link-plain candy-focus-inset"
             >Home</a
           >
         </li>
         <li>
           <a
             href="/docs/"
-            class="site-header-link candy-link-plain candy-focus-inset"
+            class="x-header-link candy-link-plain candy-focus-inset"
             >Docs</a
           >
         </li>
         <li>
           <a
             href="/examples/"
-            class="site-header-link candy-link-plain candy-focus-inset"
+            class="x-header-link candy-link-plain candy-focus-inset"
             >Examples</a
           >
         </li>
@@ -34,7 +32,7 @@ export function siteNav() {
 
 export function siteCopyright() {
   return html`
-    <div class="site-copyright">
+    <div class="x-copyright">
       &copy; ${buildDate.getFullYear()}
       <a href="https://www.wavebeem.com" class="candy-link">wavebeem</a>
     </div>

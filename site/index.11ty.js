@@ -7,17 +7,17 @@ export const data = {
 
 export default function () {
   return html`
-    <main class="site-main">
-      <div class="content">
-        <h1 class="site-logo-title">candy.css</h1>
+    <main class="x-main">
+      <div class="x-content">
+        <h1 class="x-logo-title">candy.css</h1>
       </div>
 
       <section>
         <h2>Introduction</h2>
         <p>
-          <b class="site-logo">candy.css</b> is a small CSS library that adds
-          eye candy to practical web pages, inspired by Web 2.0. Its color
-          palette is completely customizable using
+          <b class="x-logo">candy.css</b> is a small CSS library that adds eye
+          candy to practical web pages, inspired by Web 2.0. Its color palette
+          is completely customizable using
           <a
             class="candy-link"
             href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*"
@@ -37,7 +37,7 @@ export default function () {
         ${codeBlock("html", `<link rel="stylesheet" href="candy.css" />`)}
         <p>
           <small>
-            Looking for the old version of <b class="site-logo">candy.css</b>?
+            Looking for the old version of <b class="x-logo">candy.css</b>?
             Download
             <a download href="/candy-v0.3.0.css" class="candy-link">
               candy-v0.3.0.css</a
