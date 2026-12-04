@@ -9,21 +9,21 @@ export function siteNav() {
         <li>
           <a
             href="/"
-            class="site-header-link candy-link-subtle candy-focus-inset"
+            class="site-header-link candy-link-plain candy-focus-inset"
             >Home</a
           >
         </li>
         <li>
           <a
             href="/docs/"
-            class="site-header-link candy-link-subtle candy-focus-inset"
+            class="site-header-link candy-link-plain candy-focus-inset"
             >Docs</a
           >
         </li>
         <li>
           <a
             href="/examples/"
-            class="site-header-link candy-link-subtle candy-focus-inset"
+            class="site-header-link candy-link-plain candy-focus-inset"
             >Examples</a
           >
         </li>
