@@ -1,5 +1,5 @@
 [
-  ["introduction"],
+  ["introduction", "theming"],
   ["buttons", "inputs", "selects", "checkboxes", "fieldsets"],
   ["cards", "tables", "disclosures"],
   ["text", "code", "typography"],

@@ -4,6 +4,8 @@
 
 - Basically a complete rewrite... please re-read the docs!
 
+- Import the CSS with `import "@wavebeem/candy-css/candy.css"` instead of `import "@wavebeem/candy-css"`
+
 ## v0.3.0
 
 - `--candy-choice-item-radius` now defaults to `0px`

@@ -33,7 +33,7 @@ export default async function ({ title, content }) {
         <meta name="og:title" content="candy.css" />
         <meta
           name="og:description"
-          content="A glossy CSS library inspired by Web 2.0 design"
+          content="Eye candy for your website: a CSS library inspired by Web 2.0"
         />
         <meta
           name="og:image"

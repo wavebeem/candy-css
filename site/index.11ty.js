@@ -15,8 +15,8 @@ export default function () {
       <section>
         <h2>Introduction</h2>
         <p>
-          <b class="site-logo">candy.css</b> is a small CSS library for making
-          decorative but practical web pages in the style of Web 2.0. Its color
+          <b class="site-logo">candy.css</b> is a small CSS library that adds
+          eye candy to practical web pages, inspired by Web 2.0. Its color
           palette is completely customizable using
           <a
             class="candy-link"
@@ -28,7 +28,7 @@ export default function () {
       </section>
 
       <section>
-        <h2>Self hosting</h2>
+        <h2>Self-hosting</h2>
         <p>
           Download
           <a download href="/candy.css" class="candy-link">candy.css</a>
@@ -59,7 +59,7 @@ export default function () {
         </p>
         <pre class="candy-pre">npm install @wavebeem/candy-css</pre>
         <p>Then load the CSS through your JavaScript:</p>
-        ${codeBlock("javascript", `import "@wavebeem/candy-css";`)}
+        ${codeBlock("javascript", `import "@wavebeem/candy-css/candy.css";`)}
       </section>
 
       <section>${siteCopyright()}</section>

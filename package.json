@@ -2,14 +2,16 @@
   "name": "@wavebeem/candy-css",
   "type": "module",
   "version": "0.4.0",
-  "description": "A shiny CSS library for making Web 2.0 inspired websites.",
+  "description": "Eye candy for your website: a CSS library inspired by Web 2.0.",
   "author": "Sage Fennel Mock <sage@wavebeem.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/wavebeem/candy-css/issues"
   },
   "homepage": "https://github.com/wavebeem/candy-css#readme",
-  "browser": "dist/candy.css",
+  "exports": {
+    "./candy.css": "./dist/candy.css"
+  },
   "files": [
     "dist/candy.css",
     "CHANGELOG.md"

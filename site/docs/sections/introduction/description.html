@@ -1,7 +1,7 @@
 <h2>Introduction</h2>
 <p>
-  This page demonstrates some of the ways <b class="site-logo">candy.css</b> can
-  be used, as well as code for its examples.
+  This page shows how to use <b class="site-logo">candy.css</b>, with code for
+  every example.
 </p>
 <p>
   Start by putting <code>.candy-root</code> on your <code>&lt;html&gt;</code>
@@ -14,11 +14,9 @@
   <code>--candy-</code>, so you'll always know when you're using it.
 </p>
 <p>
-  To recolor everything, pick your favorite hue on
-  <a href="https://oklch.com/" class="candy-link">oklch.com</a> and set
-  <code>--candy-hue-light</code> and <code>--candy-hue-dark</code> to it. They
-  can be different, if you want light and dark mode to have their own colors.
-  The defaults are 120 for light and 300 for dark.
-  The accent hues are optional, since they default to 20 degrees past the main
-  hues.
+  All styles are inside
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer"
+    ><code>@layer candy</code></a
+  >, so any CSS you write outside a layer overrides them, no matter how specific
+  the selectors are.
 </p>

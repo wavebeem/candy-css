@@ -209,30 +209,32 @@ h4 {
 }
 
 .token {
+  font-weight: initial;
+
   &:is(.tag, .selector, .keyword) {
+    font-weight: var(--candy-label-font-weight);
     color: var(--candy-color-accent);
   }
 
   &.punctuation {
-    color: var(--candy-color-text);
+    color: var(--candy-color-text-muted);
   }
 
   &.comment {
     color: oklch(from var(--candy-color-accent) l calc(c * 0.45) h);
   }
 
-  &:is(.attr-name, .property) {
+  &:is(.attr-name, .property, .function) {
     color: oklch(from var(--candy-color-accent) l c calc(h - 45));
   }
 
-  &:is(.attr-value, .string, .number, .function) {
+  &:is(.attr-value, .string, .number, .regex-source) {
     color: oklch(from var(--candy-color-accent) l c calc(h - 90));
   }
 }
 
 .site-toc {
   padding: 0;
-  /* border-bottom: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
   overflow: auto;
   display: flex;
   gap: 0;

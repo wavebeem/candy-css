@@ -104,7 +104,10 @@
         <td>
           <a href="#tables"><code>.candy-table-numeric</code></a>
         </td>
-        <td>Number cells: right-aligned with lined-up digits</td>
+        <td>
+          Number cells, or a whole table of them: right-aligned with lined-up
+          digits
+        </td>
       </tr>
       <tr>
         <td>
@@ -218,7 +221,7 @@
         <td>
           <a href="#text"><code>.candy-link-quiet</code></a>
         </td>
-        <td>Links that are underlined on hover, such as menus</td>
+        <td>Links that are underlined on hover, such as in menus</td>
       </tr>
       <tr>
         <td>
@@ -278,20 +281,40 @@
     </thead>
     <tbody>
       <tr>
+        <td><code>--candy-hue</code></td>
+        <td>Hue for every non-accent color in both modes (unset by default)</td>
+      </tr>
+      <tr>
         <td><code>--candy-hue-light</code></td>
-        <td>Hue for every non-accent color in light mode</td>
+        <td>
+          Hue for every non-accent color in light mode (defaults to
+          <code>--candy-hue</code>, or 120)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-hue-dark</code></td>
-        <td>Hue for every non-accent color in dark mode</td>
+        <td>
+          Hue for every non-accent color in dark mode (defaults to
+          <code>--candy-hue</code>, or 300)
+        </td>
+      </tr>
+      <tr>
+        <td><code>--candy-hue-accent</code></td>
+        <td>Accent hue in both modes (unset by default)</td>
       </tr>
       <tr>
         <td><code>--candy-hue-light-accent</code></td>
-        <td>Accent hue in light mode (defaults to light hue + 20)</td>
+        <td>
+          Accent hue in light mode (defaults to
+          <code>--candy-hue-accent</code>, or light hue + 20)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-hue-dark-accent</code></td>
-        <td>Accent hue in dark mode (defaults to dark hue + 20)</td>
+        <td>
+          Accent hue in dark mode (defaults to
+          <code>--candy-hue-accent</code>, or dark hue + 20)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-background</code></td>
@@ -323,7 +346,9 @@
       </tr>
       <tr>
         <td><code>--candy-color-divider</code></td>
-        <td>Quietly separating content, such as boxes and table rows</td>
+        <td>
+          Quietly separating content, such as boxes, accordions, and table rows
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-divider-strong</code></td>
@@ -371,32 +396,43 @@
     <tbody>
       <tr>
         <td><code>--candy-padding-small</code></td>
-        <td>Padding and gaps</td>
+        <td>Tight gaps, such as between a label and its input</td>
         <td class="candy-table-numeric"><code>4px</code></td>
       </tr>
       <tr>
         <td><code>--candy-padding-medium</code></td>
-        <td>Padding and gaps</td>
+        <td>
+          Padding inside inputs and fieldsets, and gaps between a checkbox and
+          its label
+        </td>
         <td class="candy-table-numeric"><code>8px</code></td>
       </tr>
       <tr>
         <td><code>--candy-padding-large</code></td>
-        <td>Padding and gaps</td>
+        <td>
+          Padding inside cards and code blocks, and the sides of buttons and
+          table cells
+        </td>
         <td class="candy-table-numeric"><code>16px</code></td>
       </tr>
       <tr>
         <td><code>--candy-radius-small</code></td>
-        <td>Corners of inputs and selects</td>
+        <td>
+          Corners of small controls, such as inputs, selects, and checkboxes
+        </td>
         <td class="candy-table-numeric"><code>4px</code></td>
       </tr>
       <tr>
         <td><code>--candy-radius-medium</code></td>
-        <td>Corners of code blocks and fieldsets</td>
+        <td>
+          Corners of medium containers, such as code blocks, fieldsets, and
+          choices
+        </td>
         <td class="candy-table-numeric"><code>8px</code></td>
       </tr>
       <tr>
         <td><code>--candy-radius-large</code></td>
-        <td>Corners of cards</td>
+        <td>Corners of large containers, such as cards</td>
         <td class="candy-table-numeric"><code>16px</code></td>
       </tr>
       <tr>
@@ -411,7 +447,7 @@
       </tr>
       <tr>
         <td><code>--candy-underline-thickness</code></td>
-        <td>Link underlines</td>
+        <td>The thickness of link underlines</td>
         <td class="candy-table-numeric"><code>0.5px</code></td>
       </tr>
       <tr>

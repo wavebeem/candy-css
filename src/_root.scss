@@ -1,9 +1,17 @@
 @layer candy.root {
   .candy-root {
-    --candy-hue-light: 120;
-    --candy-hue-dark: 300;
-    --candy-hue-light-accent: calc(var(--candy-hue-light) + 20);
-    --candy-hue-dark-accent: calc(var(--candy-hue-dark) + 20);
+    --candy-hue: initial;
+    --candy-hue-light: var(--candy-hue, 120);
+    --candy-hue-dark: var(--candy-hue, 300);
+    --candy-hue-accent: initial;
+    --candy-hue-light-accent: var(
+      --candy-hue-accent,
+      calc(var(--candy-hue-light) + 20)
+    );
+    --candy-hue-dark-accent: var(
+      --candy-hue-accent,
+      calc(var(--candy-hue-dark) + 20)
+    );
 
     --candy-color-background: light-dark(
       oklch(100% 0% var(--candy-hue-light)),
