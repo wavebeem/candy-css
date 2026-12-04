@@ -1,0 +1,14 @@
+<h2>Inline SVG</h2>
+<p>
+  SVG strokes default to <code>none</code> and fills default to black. If an
+  icon sets <code>stroke="currentColor"</code> or
+  <code>fill="currentColor"</code> on its <code>&lt;svg&gt;</code> element, it
+  already matches the current text color and doesn't need a class.
+</p>
+<p>
+  Otherwise, use <code>.candy-svg-stroke</code> or
+  <code>.candy-svg-fill</code> to set the <code>stroke</code> or
+  <code>fill</code> to <code>currentcolor</code>. They override attributes such
+  as <code>stroke="#000"</code> on the <code>&lt;svg&gt;</code> element, but not
+  attributes on the shapes inside it.
+</p>

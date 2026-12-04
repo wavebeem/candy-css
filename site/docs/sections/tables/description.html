@@ -1,0 +1,36 @@
+<h2>Tables</h2>
+
+<p>
+  Use <code>.candy-table</code> on tables. It has no outer border, so add
+  <code>.candy-box</code> to the table or a wrapper if you want one. Use
+  <code>&lt;th&gt;</code> inside <code>&lt;tbody&gt;</code> for row headers.
+</p>
+
+<ul>
+  <li>
+    <code>.candy-table-scroll</code> wraps a wide table so it scrolls sideways.
+    Add <code>tabindex="0"</code> and <code>.candy-focus</code> so keyboard
+    users can scroll it too. The table fills the wrapper; give the wrapper
+    <code>max-width: max-content</code> to keep a small table compact.
+  </li>
+  <li>
+    <code>.candy-table-sticky</code> keeps the header and footer rows visible
+    while scrolling. Inside a scroll wrapper they stick to the wrapper, so give
+    it a <code>height</code> or <code>max-height</code>. If your page has its
+    own sticky header, set <code>top</code> on the header cells.
+  </li>
+  <li>
+    <code>.candy-table-sticky-start</code> keeps the first column visible while
+    scrolling sideways. Keep this column narrow, especially if you expect mobile
+    visitors.
+  </li>
+  <li>
+    <code>.candy-table-numeric</code> right-aligns cells and lines up their
+    digits. Put it on each cell in a column of numbers, including the header, or
+    on the whole table if every column is numeric.
+  </li>
+  <li>
+    <code>.candy-tabular-nums</code> lines up digits without changing alignment,
+    for values like dates, times, and IDs. It works outside tables too.
+  </li>
+</ul>

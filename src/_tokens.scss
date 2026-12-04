@@ -1,0 +1,28 @@
+$color-background: var(--candy-color-background);
+$color-subtle: var(--candy-color-subtle);
+$color-raised: var(--candy-color-raised);
+$color-text: var(--candy-color-text);
+$color-text-muted: var(--candy-color-text-muted);
+$color-border: var(--candy-color-border);
+$color-divider: var(--candy-color-divider);
+$color-divider-strong: var(--candy-color-divider-strong);
+$color-accent: var(--candy-color-accent);
+$color-accent-border: var(--candy-color-accent-border);
+$color-accent-text: var(--candy-color-accent-text);
+$color-control: var(--candy-color-control);
+$color-shadow: var(--candy-color-shadow);
+
+$padding-small: var(--candy-padding-small);
+$padding-medium: var(--candy-padding-medium);
+$padding-large: var(--candy-padding-large);
+
+$radius-small: var(--candy-radius-small);
+$radius-medium: var(--candy-radius-medium);
+$radius-large: var(--candy-radius-large);
+
+$label-font-weight: var(--candy-label-font-weight);
+
+$underline-offset: var(--candy-underline-offset);
+$underline-thickness: var(--candy-underline-thickness);
+
+$disabled: ':is(:disabled, [aria-disabled="true"])';

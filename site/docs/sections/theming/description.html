@@ -1,0 +1,34 @@
+<h2>Theming</h2>
+<p>
+  To recolor everything, pick your favorite hue on
+  <a href="https://oklch.com/" class="candy-link">oklch.com</a>. Start with one
+  property and add more as you need them:
+</p>
+<ol>
+  <li>
+    <code>--candy-hue</code> sets the hue for everything. The accent color is 20
+    degrees past it.
+  </li>
+  <li>
+    <code>--candy-hue-accent</code> gives the accent color its own hue. Used on
+    links, primary buttons, focus rings, etc.
+  </li>
+  <li>
+    <code>--candy-hue-light</code>, <code>--candy-hue-dark</code>,
+    <code>--candy-hue-light-accent</code>, and
+    <code>--candy-hue-dark-accent</code> give light and dark mode their own
+    hues.
+  </li>
+</ol>
+<p>
+  If you set more than one, the more specific one wins. If you don't set any of
+  them, light mode uses 120 and dark mode uses 300.
+</p>
+<p>
+  Colors switch automatically with the device's light or dark mode. To force
+  one, set <code>color-scheme: light</code> or <code>color-scheme: dark</code>.
+</p>
+<p>
+  Set these on the same element as <code>.candy-root</code>. To give part of the
+  page its own theme, add <code>.candy-root</code> to that element too.
+</p>

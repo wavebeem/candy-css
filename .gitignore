@@ -1,8 +1,6 @@
 .DS_Store
-.vscode
-*.bak
-*~
-*.tgz
-
-dist
 node_modules
+.notes
+src/_meta.scss
+dist
+_site

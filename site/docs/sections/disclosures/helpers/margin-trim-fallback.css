@@ -1,0 +1,9 @@
+.candy-accordion > details {
+  > summary + * {
+    margin-block-start: 0;
+  }
+
+  > :not(summary):last-child {
+    margin-block-end: 0;
+  }
+}

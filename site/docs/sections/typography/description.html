@@ -1,0 +1,28 @@
+<h2>Typography</h2>
+<p>
+  <b class="x-logo">candy.css</b> doesn't set <code>font-family</code> or
+  <code>font-size</code>, so controls inherit them from your page. Fonts are up
+  to you, but here's what this site uses, if you want a starting point.
+</p>
+<p>
+  Text uses
+  <a href="https://fonts.google.com/specimen/Open+Sans">Open Sans</a>, headings
+  use <a href="https://fonts.google.com/specimen/Jost">Jost</a>, and code uses
+  <a href="https://fonts.google.com/specimen/IBM+Plex+Mono">IBM Plex Mono</a>.
+  They're all free on Google Fonts. Download them and self-host them with
+  <code>@font-face</code> instead of loading them from Google.
+</p>
+<p>
+  On larger screens, this site sets a bigger <code>font-size</code> on headings
+  and <a href="#text"><code>.candy-prose</code></a> instead of on
+  <code>&lt;body&gt;</code>. That way, long-form text is easier to read, but
+  buttons, inputs, and tables stay compact.
+</p>
+<p>
+  <strong>Note:</strong> Always serve fonts as <code>.woff2</code> files, which
+  are much smaller than <code>.ttf</code> and <code>.otf</code> files. If you
+  only have those, convert them first. Run <code>npm add -D wawoff2</code>, then
+  save this script as <code>font-to-woff2.mjs</code> and run it with your font
+  files, such as <code>node font-to-woff2.mjs fonts/*.ttf</code>. It needs Node
+  22 or later.
+</p>

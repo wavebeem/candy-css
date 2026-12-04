@@ -1,25 +1,36 @@
 {
   "name": "@wavebeem/candy-css",
-  "version": "0.3.0",
-  "description": "A shiny CSS library for making Web 2.0 inspired websites.",
-  "author": "Sage Fehttps://colorjs.io/dist/color.jsnnel <sage@wavebeem.com>",
+  "type": "module",
+  "version": "0.4.0",
+  "description": "Eye candy for your website: a CSS library inspired by Web 2.0.",
+  "author": "Sage Fennel Mock <sage@wavebeem.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/wavebeem/candy-css/issues"
   },
   "homepage": "https://github.com/wavebeem/candy-css#readme",
-  "browser": "dist/candy.css",
+  "exports": {
+    "./candy.css": "./dist/candy.css"
+  },
   "files": [
     "dist/candy.css",
     "CHANGELOG.md"
   ],
   "scripts": {
     "upgrade": "npm-check -u",
-    "start": "serve src",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node bin/build.js",
-    "prepack": "npm run build",
-    "favicon": "node bin/favicon.js",
+    "build:meta": "node scripts/meta.js",
+    "build:favicons": "node scripts/favicons.js",
+    "build:css": "sass --no-source-map src/candy.scss _site/candy.css",
+    "build:site": "eleventy --quiet",
+    "build": "npm run -s build:meta && npm run -s build:css && node scripts/check-docs.js && npm run -s build:site",
+    "dev:css": "npm run -s build:meta && sass --watch --no-source-map src/candy.scss _site/candy.css",
+    "dev:serve": "eleventy --serve --quiet",
+    "dev": "concurrently -k -c cyan,green \"npm:dev:*\"",
+    "prepack": "npm run -s build:meta && sass --no-source-map src/candy.scss dist/candy.css",
+    "format": "prettier --write src",
+    "check": "prettier --check src scripts site && npm run -s build",
+    "preversion": "npm run -s check",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {
@@ -37,10 +48,13 @@
     "ui library"
   ],
   "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "concurrently": "^10.0.7",
     "npm-check": "^6.0.1",
-    "prettier": "^3.2.5",
-    "serve": "^14.2.1",
-    "shelljs": "^0.8.5"
+    "prettier": "3.10.1",
+    "prismjs": "^1.30.0",
+    "sass": "^1.89.2",
+    "sharp": "^0.35.5"
   },
   "publishConfig": {
     "access": "public",

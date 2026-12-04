@@ -1,0 +1,109 @@
+@use "tokens" as *;
+
+@function minus-border($size) {
+  @return calc(#{$size} - 1px);
+}
+
+@function raised-bg-top($color) {
+  @return light-dark(
+    oklch(from $color calc(l + 0.02) c h),
+    oklch(from $color calc(l + 0.02) c h)
+  );
+}
+
+@function raised-top($color) {
+  @return light-dark(
+    rgb(from $color r g b / 30%),
+    rgb(from $color r g b / 100%)
+  );
+}
+
+@function raised-bottom($color) {
+  @return light-dark(
+    rgb(from $color r g b / 100%),
+    rgb(from $color r g b / 30%)
+  );
+}
+
+@mixin button($fill, $edge, $extra: radial-gradient(transparent)) {
+  border: 1px solid transparent;
+  background:
+    $extra,
+    linear-gradient(raised-bg-top($fill), $fill) padding-box,
+    linear-gradient(raised-top($edge), raised-bottom($edge)) border-box $fill;
+}
+
+@mixin shadow {
+  $c: light-dark(
+    oklch(from $color-shadow l c h / 5%),
+    oklch(from $color-shadow l c h / 10%)
+  );
+  box-shadow:
+    0 1px 1.1px $c,
+    0 3.2px 3.6px -0.8px $c,
+    0 8.1px 9.1px -1.7px $c,
+    0 19.7px 22.2px -2.5px $c;
+}
+
+@mixin shadow-inset {
+  $c: light-dark(
+    oklch(from $color-shadow l c h / 10%),
+    oklch(from $color-shadow l c h / 20%)
+  );
+  box-shadow:
+    inset 0 1px 1.1px $c,
+    inset 0 1.6px 1.8px -1.2px $c,
+    inset 0 3.9px 4.4px -2.5px $c;
+}
+
+@mixin input {
+  @include shadow-inset;
+
+  border: 1px solid $color-border;
+  background: $color-background;
+}
+
+@mixin font-reset {
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: normal;
+  line-height: inherit;
+}
+
+@mixin label {
+  @include font-reset;
+
+  font-weight: $label-font-weight;
+  letter-spacing: 0.1px;
+}
+
+@mixin disabled {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+  color: $color-text-muted;
+  border-color: rgb(from $color-border r g b / 30%);
+}
+
+@mixin disclosure-arrow {
+  content: "";
+  width: 12px;
+  height: 6px;
+  background: currentcolor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+@mixin focus-ring {
+  outline: 3px solid $color-accent;
+  outline-offset: -1px;
+  box-shadow:
+    inset 0 0 0 1px $color-background,
+    0 0 0 3px $color-background;
+}
+
+@mixin focus-ring-inset {
+  outline: 3px solid $color-accent;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 4px $color-background;
+}

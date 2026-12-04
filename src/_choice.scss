@@ -1,0 +1,109 @@
+@use "tokens" as *;
+@use "util" as *;
+
+/* Checkbox / Radio Button Field Container */
+
+@layer candy.choice {
+  .candy-choice {
+    @include label;
+
+    user-select: none;
+    border-radius: $radius-medium;
+    box-sizing: border-box;
+    display: grid;
+    gap: $padding-medium;
+    grid-template-columns: min-content 1fr;
+    align-items: center;
+    border: 1px solid transparent;
+    padding: $padding-small $padding-medium;
+    user-select: none;
+
+    &:has(:is(.candy-radio, .candy-checkbox)#{$disabled}) {
+      color: $color-text-muted;
+    }
+
+    & > label {
+      display: block;
+    }
+  }
+
+  /* Checkbox / Radio Button */
+
+  :is(.candy-checkbox, .candy-radio) {
+    @include label;
+
+    --_fg: transparent;
+
+    appearance: none;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    margin-block-start: calc((1lh - 24px) / 2);
+    color: $color-text;
+    border: 1px solid transparent;
+
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      background: var(--_fg);
+    }
+
+    &:not(:checked, #{$disabled}) {
+      @include input;
+    }
+
+    &:checked:not(#{$disabled}) {
+      @include button($color-accent, $color-accent-border);
+      --_fg: #{$color-accent-text};
+      color: $color-accent-text;
+    }
+
+    &#{$disabled} {
+      @include disabled;
+
+      &:checked {
+        --_fg: #{$color-text-muted};
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  .candy-checkbox {
+    border-radius: $radius-small;
+    /* Converted from https://lucide.dev/icons/check */
+    &::before {
+      width: 72.75%;
+      aspect-ratio: 1.235;
+      clip-path: polygon(
+        15% 39.4%,
+        0% 57.9%,
+        34.1% 100%,
+        100% 18.6%,
+        85% 0%,
+        34.1% 62.9%
+      );
+    }
+  }
+
+  .candy-radio {
+    border-radius: 50%;
+
+    &::before {
+      width: 45%;
+      height: 45%;
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}

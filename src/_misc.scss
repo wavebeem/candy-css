@@ -1,0 +1,111 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy.misc {
+  $hover-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 3%);
+  $active-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 6%);
+
+  :is(
+    .candy-choice:not(:has(#{$disabled})),
+    :is(
+      .candy-button,
+      .candy-select,
+      .candy-interactive,
+      .candy-accordion > details > summary
+    ):not(#{$disabled})
+  ) {
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: $hover-tint;
+      }
+    }
+
+    &:active {
+      box-shadow: $active-tint;
+    }
+  }
+
+  .candy-choice:not(:has(#{$disabled})):has(:focus-visible):not(:active) {
+    box-shadow: $hover-tint;
+  }
+
+  :where(
+    .candy-interactive,
+    .candy-accordion > details > summary
+  ):focus-visible {
+    @include focus-ring;
+  }
+
+  .candy-shadow {
+    @include shadow;
+  }
+
+  .candy-shadow-inset {
+    @include shadow-inset;
+  }
+
+  .candy-card {
+    box-sizing: border-box;
+    background: $color-raised;
+    border: 1px solid transparent;
+    padding: $padding-large $padding-large;
+    border-radius: $radius-large;
+  }
+
+  .candy-background {
+    background: $color-background;
+  }
+
+  .candy-subtle {
+    background: $color-subtle;
+  }
+
+  .candy-box {
+    box-sizing: border-box;
+    border: 1px solid $color-divider;
+  }
+
+  .candy-svg-fill {
+    fill: currentcolor;
+  }
+
+  .candy-svg-stroke {
+    stroke: currentcolor;
+  }
+
+  .candy-prose :where(hr),
+  .candy-divider {
+    box-sizing: border-box;
+    border: 0;
+    border-top: 1px solid $color-divider;
+    margin: $padding-medium 0;
+  }
+
+  .candy-prose :where(pre),
+  .candy-pre {
+    box-sizing: border-box;
+    background: $color-subtle;
+    color: $color-text;
+    border: 1px solid transparent;
+    /* border: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
+    overflow-x: auto;
+    padding: $padding-large $padding-large;
+    border-radius: $radius-medium;
+  }
+
+  .candy-prose :where(:not(pre) > code),
+  .candy-code {
+    background: $color-subtle;
+    color: inherit;
+    padding: calc(1em / 32) calc(1em / 16);
+    border-radius: calc(1em / 8);
+  }
+
+  .candy-focus:focus-visible {
+    @include focus-ring;
+  }
+
+  .candy-focus-inset:focus-visible {
+    @include focus-ring-inset;
+  }
+}

@@ -1,0 +1,102 @@
+@layer candy.root {
+  .candy-root {
+    --candy-hue: initial;
+    --candy-hue-light: var(--candy-hue, 120);
+    --candy-hue-dark: var(--candy-hue, 300);
+    --candy-hue-accent: initial;
+    --candy-hue-light-accent: var(
+      --candy-hue-accent,
+      calc(var(--candy-hue-light) + 20)
+    );
+    --candy-hue-dark-accent: var(
+      --candy-hue-accent,
+      calc(var(--candy-hue-dark) + 20)
+    );
+
+    --candy-color-background: light-dark(
+      oklch(100% 0% var(--candy-hue-light)),
+      oklch(16% 4% var(--candy-hue-dark))
+    );
+    --candy-color-subtle: light-dark(
+      oklch(96% 5% var(--candy-hue-light)),
+      oklch(21% 7% var(--candy-hue-dark))
+    );
+    --candy-color-raised: light-dark(
+      oklch(93.5% 8% var(--candy-hue-light)),
+      oklch(25% 8.5% var(--candy-hue-dark))
+    );
+    --candy-color-control: light-dark(
+      oklch(96% 5% var(--candy-hue-light)),
+      oklch(31% 11.5% var(--candy-hue-dark))
+    );
+
+    --candy-color-text: light-dark(
+      oklch(23% 6.5% var(--candy-hue-light)),
+      oklch(93.5% 3% var(--candy-hue-dark))
+    );
+    --candy-color-text-muted: light-dark(
+      oklch(50% 6.5% var(--candy-hue-light)),
+      oklch(67% 4.5% var(--candy-hue-dark))
+    );
+
+    --candy-color-border: light-dark(
+      oklch(60% 29.5% var(--candy-hue-light)),
+      oklch(58% 15% var(--candy-hue-dark))
+    );
+    --candy-color-divider: light-dark(
+      oklch(90.5% 11% var(--candy-hue-light)),
+      oklch(31% 8.5% var(--candy-hue-dark))
+    );
+    --candy-color-divider-strong: light-dark(
+      oklch(78% 21% var(--candy-hue-light)),
+      oklch(42% 12% var(--candy-hue-dark))
+    );
+
+    --candy-color-accent: light-dark(
+      oklch(46% 28.5% var(--candy-hue-light-accent)),
+      oklch(75% 30% var(--candy-hue-dark-accent))
+    );
+    --candy-color-accent-border: light-dark(
+      oklch(24% 12.5% var(--candy-hue-light-accent)),
+      oklch(93.5% 16.5% var(--candy-hue-dark-accent))
+    );
+    --candy-color-accent-text: light-dark(
+      oklch(100% 0% var(--candy-hue-light-accent)),
+      oklch(17.5% 6% var(--candy-hue-dark-accent))
+    );
+
+    --candy-color-shadow: light-dark(
+      oklch(35% 6.5% var(--candy-hue-light)),
+      oklch(5% 2% var(--candy-hue-dark))
+    );
+
+    --candy-padding-small: 4px;
+    --candy-padding-medium: 8px;
+    --candy-padding-large: 16px;
+
+    --candy-radius-small: 4px;
+    --candy-radius-medium: 8px;
+    --candy-radius-large: 16px;
+
+    --candy-label-font-weight: 500;
+
+    --candy-underline-offset: 0.2em;
+    --candy-underline-thickness: 0.5px;
+
+    --candy-striped-size: 4px;
+
+    color-scheme: light dark;
+    accent-color: var(--candy-color-accent);
+    scrollbar-color: var(--candy-color-border) transparent;
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
+  }
+
+  .candy-root ::selection {
+    background: light-dark(
+      oklch(from var(--candy-color-accent) 85% c h),
+      oklch(from var(--candy-color-accent) 35% c h)
+    );
+    color: var(--candy-color-text);
+  }
+}

@@ -1,0 +1,56 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy.text {
+  .candy-label {
+    @include label;
+  }
+
+  .candy-tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Link */
+  :is(
+    .candy-prose :where(a),
+    .candy-link,
+    .candy-link-quiet,
+    .candy-link-plain
+  ) {
+    color: $color-accent;
+    border-radius: 2px;
+    text-decoration-thickness: $underline-thickness;
+    text-underline-offset: $underline-offset;
+
+    &:focus-visible {
+      text-decoration-line: none;
+      outline: 2px solid $color-accent;
+      outline-offset: 1px;
+      box-shadow:
+        0 0 0 1px $color-background,
+        0 0 0 4px $color-background;
+    }
+  }
+
+  .candy-link {
+    text-decoration-line: underline;
+  }
+
+  :is(.candy-link-quiet, .candy-link-plain) {
+    text-decoration-line: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+
+    &:active {
+      text-decoration-line: underline;
+    }
+  }
+
+  .candy-link-plain {
+    color: inherit;
+  }
+}

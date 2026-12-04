@@ -1,0 +1,25 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy.fieldset {
+  $padding: $padding-medium;
+
+  .candy-fieldset {
+    border: 1px solid $color-divider-strong;
+    padding: $padding;
+    margin: 0;
+    border-radius: $radius-medium;
+  }
+
+  .candy-legend {
+    @include label;
+
+    border: 0;
+    padding-top: 0;
+    padding-inline-end: $padding-medium;
+    padding-bottom: $padding-small;
+    padding-inline-start: 0;
+    margin: 0;
+    margin-inline-start: calc(-1 * $padding - 1px);
+  }
+}

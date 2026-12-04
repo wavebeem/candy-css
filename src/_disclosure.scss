@@ -1,0 +1,70 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy.disclosure {
+  .candy-disclosure > summary {
+    @include label;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: $padding-medium;
+    max-width: max-content;
+    color: $color-accent;
+    border-radius: 2px;
+    user-select: none;
+
+    text-decoration-thickness: $underline-thickness;
+    text-underline-offset: $underline-offset;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+
+    &:active {
+      text-decoration-line: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 1px;
+    }
+  }
+
+  .candy-accordion > details {
+    & + details {
+      border-top: 1px solid $color-divider;
+    }
+
+    & > summary {
+      @include label;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $padding-medium;
+      padding: $padding-medium $padding-large;
+      user-select: none;
+    }
+
+    &[open]::details-content {
+      padding: $padding-medium $padding-large;
+      margin-trim: block;
+    }
+  }
+
+  :is(.candy-disclosure, .candy-accordion > details) {
+    & > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    & > summary::after {
+      @include disclosure-arrow;
+    }
+
+    &[open] > summary::after {
+      rotate: 180deg;
+    }
+  }
+}
