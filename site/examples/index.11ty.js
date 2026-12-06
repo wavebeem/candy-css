@@ -24,7 +24,9 @@ export default function () {
             </label>
 
             <div class="x-flex-row-wrap">
-              <button class="candy-button-primary">Sign up</button>
+              <button class="candy-button candy-button--primary">
+                Sign up
+              </button>
               <button class="candy-button">Log in</button>
             </div>
           </div>
@@ -78,7 +80,9 @@ export default function () {
                 </div>
 
                 <div class="x-flex-row-wrap">
-                  <button class="candy-button-primary">Sign up</button>
+                  <button class="candy-button candy-button--primary">
+                    Sign up
+                  </button>
                   <button class="candy-button">Log in</button>
                 </div>
               </div>
@@ -151,7 +155,7 @@ export default function () {
               </label>
 
               <div>
-                <button class="candy-button-primary">Save</button>
+                <button class="candy-button candy-button--primary">Save</button>
               </div>
             </div>
           </div>
@@ -269,7 +273,7 @@ export default function () {
                 </label>
               </fieldset>
               <div>
-                <button class="candy-button-primary">Save</button>
+                <button class="candy-button candy-button--primary">Save</button>
               </div>
             </div>
           </div>

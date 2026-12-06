@@ -10,13 +10,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Link */
-  :is(
-    .candy-prose :where(a),
-    .candy-link,
-    .candy-link-quiet,
-    .candy-link-plain
-  ) {
+  :is(.candy-prose :where(a), .candy-link) {
     color: $color-accent;
     border-radius: 2px;
     text-decoration-thickness: $underline-thickness;
@@ -36,7 +30,7 @@
     text-decoration-line: underline;
   }
 
-  :is(.candy-link-quiet, .candy-link-plain) {
+  :is(.candy-link--quiet, .candy-link--plain) {
     text-decoration-line: none;
 
     @media (hover: hover) {
@@ -50,7 +44,7 @@
     }
   }
 
-  .candy-link-plain {
+  .candy-link--plain {
     color: inherit;
   }
 }

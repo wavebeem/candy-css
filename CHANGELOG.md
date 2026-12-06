@@ -1,10 +1,16 @@
 # Changelog
 
-## v0.4.0
+## v1.0.0
 
-- Basically a complete rewrite... please re-read the docs!
+- A complete redesign: less color and no glossy textures, but still full of Web 2.0 flavor, with modern sizing and spacing. Read the [upgrade guide](https://candy.wavebeem.com/docs/#upgrading) to move from v0.3.
 
 - Import the CSS with `import "@wavebeem/candy-css/candy.css"` instead of `import "@wavebeem/candy-css"`
+
+- All styles are inside `@layer candy`
+
+  - `@layer reset, candy, page;` in your CSS so that reset styles come before candy.css, and page styles come after
+
+- All color and size custom properties were replaced. Theme with `--candy-hue` and `--candy-chroma-factor` instead.
 
 ## v0.3.0
 

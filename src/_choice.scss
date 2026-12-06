@@ -1,8 +1,6 @@
 @use "tokens" as *;
 @use "util" as *;
 
-/* Checkbox / Radio Button Field Container */
-
 @layer candy.choice {
   .candy-choice {
     @include label;
@@ -11,12 +9,11 @@
     border-radius: $radius-medium;
     box-sizing: border-box;
     display: grid;
-    gap: $padding-medium;
+    gap: $space-medium;
     grid-template-columns: min-content 1fr;
     align-items: center;
     border: 1px solid transparent;
-    padding: $padding-small $padding-medium;
-    user-select: none;
+    padding: $space-small $space-medium;
 
     &:has(:is(.candy-radio, .candy-checkbox)#{$disabled}) {
       color: $color-text-muted;
@@ -26,8 +23,6 @@
       display: block;
     }
   }
-
-  /* Checkbox / Radio Button */
 
   :is(.candy-checkbox, .candy-radio) {
     @include label;

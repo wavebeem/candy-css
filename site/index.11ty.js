@@ -1,11 +1,13 @@
 import { codeBlock, siteCopyright } from "./_lib/components.js";
+import { getCssSize } from "./_lib/css-size.js";
 import { html } from "./_lib/html.js";
 
 export const data = {
   layout: "base.11ty.js",
 };
 
-export default function () {
+export default async function () {
+  const cssSize = await getCssSize();
   return html`
     <main class="x-main">
       <div class="x-content">
@@ -32,9 +34,16 @@ export default function () {
         <p>
           Download
           <a download href="/candy.css" class="candy-link">candy.css</a>
-          and use a <code class="candy-code">&lt;link&gt;</code> tag:
+          (${cssSize.raw}, or ${cssSize.brotli} compressed with brotli) and use
+          a <code class="candy-code">&lt;link&gt;</code> tag:
         </p>
         ${codeBlock("html", `<link rel="stylesheet" href="candy.css" />`)}
+        <p>
+          <small>
+            Please serve it from your own site instead of linking to this one,
+            since this copy changes with every release.
+          </small>
+        </p>
         <p>
           <small>
             Looking for the old version of <b class="x-logo">candy.css</b>?

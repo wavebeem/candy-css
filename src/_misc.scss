@@ -40,7 +40,7 @@
     @include shadow;
   }
 
-  .candy-shadow-inset {
+  .candy-shadow--inset {
     @include shadow-inset;
   }
 
@@ -48,7 +48,7 @@
     box-sizing: border-box;
     background: $color-raised;
     border: 1px solid transparent;
-    padding: $padding-large $padding-large;
+    padding: $space-large $space-large;
     border-radius: $radius-large;
   }
 
@@ -58,6 +58,10 @@
 
   .candy-subtle {
     background: $color-subtle;
+  }
+
+  .candy-raised {
+    background: $color-raised;
   }
 
   .candy-box {
@@ -78,7 +82,7 @@
     box-sizing: border-box;
     border: 0;
     border-top: 1px solid $color-divider;
-    margin: $padding-medium 0;
+    margin: $space-medium 0;
   }
 
   .candy-prose :where(pre),
@@ -87,9 +91,8 @@
     background: $color-subtle;
     color: $color-text;
     border: 1px solid transparent;
-    /* border: 1px solid color-mix(in oklab, var(--candy-color-border), var(--candy-color-divider)); */
     overflow-x: auto;
-    padding: $padding-large $padding-large;
+    padding: $space-large $space-large;
     border-radius: $radius-medium;
   }
 
@@ -105,7 +108,7 @@
     @include focus-ring;
   }
 
-  .candy-focus-inset:focus-visible {
+  .candy-focus--inset:focus-visible {
     @include focus-ring-inset;
   }
 }

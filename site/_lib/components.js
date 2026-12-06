@@ -7,21 +7,23 @@ export function siteNav() {
     <nav class="x-nav">
       <ul class="x-nav-menu">
         <li>
-          <a href="/" class="x-header-link candy-link-plain candy-focus-inset"
+          <a
+            href="/"
+            class="x-header-link candy-link candy-link--plain candy-focus candy-focus--inset"
             >Home</a
           >
         </li>
         <li>
           <a
             href="/docs/"
-            class="x-header-link candy-link-plain candy-focus-inset"
+            class="x-header-link candy-link candy-link--plain candy-focus candy-focus--inset"
             >Docs</a
           >
         </li>
         <li>
           <a
             href="/examples/"
-            class="x-header-link candy-link-plain candy-focus-inset"
+            class="x-header-link candy-link candy-link--plain candy-focus candy-focus--inset"
             >Examples</a
           >
         </li>

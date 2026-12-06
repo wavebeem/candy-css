@@ -1,9 +1,10 @@
 <h2>Text styles</h2>
 <p>
-  There are three link styles: <code>.candy-link</code> is always underlined,
-  <code>.candy-link-quiet</code> is only underlined on hover, which suits
-  navigation menus, and <code>.candy-link-plain</code> is also only underlined
-  on hover, but uses the surrounding text color instead of the accent color.
+  Use <code>.candy-link</code> for links. They're always underlined, unless you
+  add a modifier: <code>.candy-link--quiet</code> is only underlined on hover,
+  which suits navigation menus, and <code>.candy-link--plain</code> is also only
+  underlined on hover, but uses the surrounding text color instead of the accent
+  color.
 </p>
 
 <p>
@@ -27,4 +28,14 @@
     <code>&lt;code&gt;</code> tags outside of a <code>&lt;pre&gt;</code> are
     styled like <code>.candy-code</code>.
   </li>
+  <li>
+    <code>&lt;table&gt;</code> tags are styled like <code>.candy-table</code>.
+  </li>
 </ul>
+
+<p>
+  <code>.candy-prose</code> is a starting point. Elements such as
+  <code>&lt;blockquote&gt;</code> are styled very differently from site to site,
+  so it leaves them alone. Add your own styles for them, such as
+  <code>.candy-prose blockquote { &hellip; }</code>.
+</p>

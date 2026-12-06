@@ -25,8 +25,22 @@
   them, light mode uses 120 and dark mode uses 300.
 </p>
 <p>
+  To make colors more or less colorful, set <code>--candy-chroma-factor</code>.
+  It scales the chroma of every color, so <code>0</code> gives you grays,
+  <code>0.5</code> is half as colorful, and <code>1</code> is the default. Set
+  <code>--candy-chroma-factor-accent</code> to scale the accent colors
+  separately, such as a gray theme with a colorful accent.
+</p>
+<p>
   Colors switch automatically with the device's light or dark mode. To force
   one, set <code>color-scheme: light</code> or <code>color-scheme: dark</code>.
+</p>
+<p>
+  You can also override any of the colors in the
+  <a href="#reference">reference</a>. Give each one a light and a dark value
+  with <code>light-dark()</code>, such as
+  <code>--candy-color-accent: light-dark(#c00, #f88)</code>. A plain color is
+  used in both light and dark mode.
 </p>
 <p>
   Set these on the same element as <code>.candy-root</code>. To give part of the

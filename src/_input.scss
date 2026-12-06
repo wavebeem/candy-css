@@ -6,7 +6,7 @@
     @include label;
     display: flex;
     flex-direction: column;
-    gap: $padding-small;
+    gap: $space-small;
   }
 
   .candy-input {
@@ -15,7 +15,7 @@
 
     box-sizing: border-box;
     color: $color-text;
-    padding: minus-border($padding-medium) $padding-medium;
+    padding: minus-border($space-medium) $space-medium;
     border-radius: $radius-small;
 
     &:is(textarea) {
@@ -35,9 +35,9 @@
       color: $color-text-muted;
     }
 
-    &.candy-autosize {
+    &.candy-input--autosize {
       field-sizing: content;
-      min-block-size: calc(3lh + 2 * $padding-medium);
+      min-block-size: calc(3lh + 2 * $space-medium);
       max-block-size: 100dvh;
     }
 

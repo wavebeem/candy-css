@@ -10,4 +10,8 @@
   /* --candy-hue-dark: 280; */
   /* --candy-hue-light-accent: 330; */
   /* --candy-hue-dark-accent: 360; */
+
+  /* Optional: 0 for grays, 1 for the default colorfulness */
+  /* --candy-chroma-factor: 0; */
+  /* --candy-chroma-factor-accent: 1; */
 }

@@ -2,7 +2,7 @@
 @use "util" as *;
 
 @layer candy.fieldset {
-  $padding: $padding-medium;
+  $padding: $space-medium;
 
   .candy-fieldset {
     border: 1px solid $color-divider-strong;
@@ -16,8 +16,8 @@
 
     border: 0;
     padding-top: 0;
-    padding-inline-end: $padding-medium;
-    padding-bottom: $padding-small;
+    padding-inline-end: $space-medium;
+    padding-bottom: $space-small;
     padding-inline-start: 0;
     margin: 0;
     margin-inline-start: calc(-1 * $padding - 1px);

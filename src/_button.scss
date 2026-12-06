@@ -2,16 +2,17 @@
 @use "util" as *;
 
 @layer candy.button {
-  :is(.candy-button, .candy-button-primary) {
+  .candy-button {
     @include label;
     @include button($color-control, $color-border);
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: $padding-small;
+    gap: $space-small;
     color: $color-text;
-    padding: minus-border($padding-medium) $padding-large;
+    text-decoration-line: none;
+    padding: minus-border($space-medium) $space-large;
     border-radius: 128px;
 
     &#{$disabled} {
@@ -23,7 +24,7 @@
     }
   }
 
-  .candy-button-primary {
+  .candy-button--primary {
     &:not(#{$disabled}) {
       @include button($color-accent, $color-accent-border);
       color: $color-accent-text;

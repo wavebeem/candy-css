@@ -2,7 +2,7 @@
 @use "util" as *;
 
 @layer candy.table {
-  .candy-table {
+  :is(.candy-table, .candy-prose :where(table)) {
     box-sizing: border-box;
     background: $color-background;
     color: $color-text;
@@ -10,7 +10,7 @@
 
     th {
       @include label;
-      padding: $padding-medium $padding-large;
+      padding: $space-medium $space-large;
       text-align: start;
     }
 
@@ -21,13 +21,13 @@
     td {
       background: $color-background;
       color: $color-text;
-      padding: $padding-medium $padding-large;
+      padding: $space-medium $space-large;
     }
 
     :is(tfoot, thead) :is(th, td) {
       background: linear-gradient(raised-bg-top($color-subtle), $color-subtle);
       color: $color-text;
-      padding: $padding-medium $padding-large;
+      padding: $space-medium $space-large;
     }
 
     thead {
@@ -55,7 +55,7 @@
     }
   }
 
-  .candy-table-sticky {
+  .candy-table--sticky {
     isolation: isolate;
 
     > thead {
@@ -81,7 +81,7 @@
     }
   }
 
-  .candy-table-sticky-start {
+  .candy-table--sticky-start {
     isolation: isolate;
 
     > * > tr > :first-child {
@@ -94,7 +94,7 @@
         position: absolute;
         inset-block: 0;
         inset-inline-start: 100%;
-        width: $padding-large;
+        width: $space-large;
         background: inherit;
         mask-image: linear-gradient(to right, black, transparent);
         pointer-events: none;

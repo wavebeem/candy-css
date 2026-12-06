@@ -30,9 +30,9 @@
       </tr>
       <tr>
         <td>
-          <a href="#buttons"><code>.candy-button-primary</code></a>
+          <a href="#buttons"><code>.candy-button--primary</code></a>
         </td>
-        <td>Primary buttons, used instead of <code>.candy-button</code></td>
+        <td>Primary buttons, used with <code>.candy-button</code></td>
       </tr>
       <tr>
         <td>
@@ -48,7 +48,7 @@
       </tr>
       <tr>
         <td>
-          <a href="#inputs"><code>.candy-autosize</code></a>
+          <a href="#inputs"><code>.candy-input--autosize</code></a>
         </td>
         <td>Text areas that grow with their content</td>
       </tr>
@@ -90,13 +90,13 @@
       </tr>
       <tr>
         <td>
-          <a href="#tables"><code>.candy-table-sticky</code></a>
+          <a href="#tables"><code>.candy-table--sticky</code></a>
         </td>
         <td>Header and footer rows that stay visible while scrolling</td>
       </tr>
       <tr>
         <td>
-          <a href="#tables"><code>.candy-table-sticky-start</code></a>
+          <a href="#tables"><code>.candy-table--sticky-start</code></a>
         </td>
         <td>A first column that stays visible while scrolling sideways</td>
       </tr>
@@ -135,6 +135,12 @@
       </tr>
       <tr>
         <td>
+          <a href="#cards"><code>.candy-raised</code></a>
+        </td>
+        <td>Filling an area with the raised color</td>
+      </tr>
+      <tr>
+        <td>
           <a href="#cards"><code>.candy-striped</code></a>
         </td>
         <td>Filling an area with diagonal stripes</td>
@@ -159,7 +165,7 @@
       </tr>
       <tr>
         <td>
-          <a href="#shadows"><code>.candy-shadow-inset</code></a>
+          <a href="#shadows"><code>.candy-shadow--inset</code></a>
         </td>
         <td>Sinking an element into the page</td>
       </tr>
@@ -219,15 +225,15 @@
       </tr>
       <tr>
         <td>
-          <a href="#text"><code>.candy-link-quiet</code></a>
+          <a href="#text"><code>.candy-link--quiet</code></a>
         </td>
         <td>Links that are underlined on hover, such as in menus</td>
       </tr>
       <tr>
         <td>
-          <a href="#text"><code>.candy-link-plain</code></a>
+          <a href="#text"><code>.candy-link--plain</code></a>
         </td>
-        <td>Like <code>.candy-link-quiet</code>, in the text color</td>
+        <td>Like <code>.candy-link--quiet</code>, in the text color</td>
       </tr>
       <tr>
         <td>
@@ -255,7 +261,7 @@
       </tr>
       <tr>
         <td>
-          <a href="#focus"><code>.candy-focus-inset</code></a>
+          <a href="#focus"><code>.candy-focus--inset</code></a>
         </td>
         <td>A focus ring drawn inside the element</td>
       </tr>
@@ -314,6 +320,20 @@
         <td>
           Accent hue in dark mode (defaults to
           <code>--candy-hue-accent</code>, or dark hue + 20)
+        </td>
+      </tr>
+      <tr>
+        <td><code>--candy-chroma-factor</code></td>
+        <td>
+          Colorfulness of every color, from 0 for grays to 1 for the default
+          (defaults to 1)
+        </td>
+      </tr>
+      <tr>
+        <td><code>--candy-chroma-factor-accent</code></td>
+        <td>
+          Colorfulness of the accent colors (defaults to
+          <code>--candy-chroma-factor</code>)
         </td>
       </tr>
       <tr>
@@ -398,12 +418,12 @@
     </thead>
     <tbody>
       <tr>
-        <td><code>--candy-padding-small</code></td>
+        <td><code>--candy-space-small</code></td>
         <td>Tight gaps, such as between a label and its input</td>
         <td class="candy-table-numeric"><code>4px</code></td>
       </tr>
       <tr>
-        <td><code>--candy-padding-medium</code></td>
+        <td><code>--candy-space-medium</code></td>
         <td>
           Padding inside inputs and fieldsets, and gaps between a checkbox and
           its label
@@ -411,7 +431,7 @@
         <td class="candy-table-numeric"><code>8px</code></td>
       </tr>
       <tr>
-        <td><code>--candy-padding-large</code></td>
+        <td><code>--candy-space-large</code></td>
         <td>
           Padding inside cards and code blocks, and the sides of buttons and
           table cells

@@ -4,6 +4,11 @@
   every example.
 </p>
 <p>
+  <a href="/">Download candy.css</a> and serve it from your own site, or install
+  it from npm. Please don't link to the copy on this site, since it changes with
+  every release.
+</p>
+<p>
   Start by putting <code>.candy-root</code> on your <code>&lt;html&gt;</code>
   element. It sets up the colors and custom properties that everything else
   uses.
@@ -11,12 +16,24 @@
 <p>
   Every class in <b class="x-logo">candy.css</b> starts with
   <code>candy-</code>, and every custom property starts with
-  <code>--candy-</code>, so you'll always know when you're using it.
+  <code>--candy-</code>, so you'll always know when you're using it. Classes
+  with <code>--</code> in their name are modifiers, which you add alongside the
+  class they modify, such as
+  <code>class="candy-button candy-button--primary"</code>.
 </p>
 <p>
   All styles are inside
   <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer"
     ><code>@layer candy</code></a
   >, so any CSS you write outside a layer overrides them, no matter how specific
-  the selectors are.
+  the selectors are. That's handy for small tweaks, but broad rules like
+  <code>a { text-decoration: none }</code> or a CSS reset will override
+  <b class="x-logo">candy.css</b> too.
+</p>
+<p>
+  To avoid that, put your own CSS in layers. Declare the order before loading
+  <b class="x-logo">candy.css</b>, such as
+  <code>@layer reset, candy, site;</code>, so your reset goes underneath
+  <b class="x-logo">candy.css</b> and your site's styles go on top. This starter
+  page shows how:
 </p>

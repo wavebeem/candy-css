@@ -8,7 +8,7 @@
   "bugs": {
     "url": "https://github.com/wavebeem/candy-css/issues"
   },
-  "homepage": "https://github.com/wavebeem/candy-css#readme",
+  "homepage": "https://candy.wavebeem.com",
   "exports": {
     "./candy.css": "./dist/candy.css"
   },
@@ -21,12 +21,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:meta": "node scripts/meta.js",
     "build:favicons": "node scripts/favicons.js",
-    "build:css": "sass --no-source-map src/candy.scss _site/candy.css",
     "build:site": "eleventy --quiet",
-    "build": "npm run -s build:meta && npm run -s build:css && node scripts/check-docs.js && npm run -s build:site",
-    "dev:css": "npm run -s build:meta && sass --watch --no-source-map src/candy.scss _site/candy.css",
-    "dev:serve": "eleventy --serve --quiet",
-    "dev": "concurrently -k -c cyan,green \"npm:dev:*\"",
+    "build": "npm run -s build:meta && npm run -s build:site && node scripts/check-docs.js",
+    "dev": "npm run -s build:meta && eleventy --serve --quiet",
     "prepack": "npm run -s build:meta && sass --no-source-map src/candy.scss dist/candy.css",
     "format": "prettier --write src",
     "check": "prettier --check src scripts site && npm run -s build",
@@ -49,7 +46,6 @@
   ],
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "concurrently": "^10.0.7",
     "npm-check": "^6.0.1",
     "prettier": "3.10.1",
     "prismjs": "^1.30.0",

@@ -5,8 +5,17 @@
 </p>
 
 <p>
-  Add <code>.candy-autosize</code> to a text area to make it grow with its
-  content, starting at three lines tall. This ignores the
+  <code>.candy-input</code> supports text areas and these input types:
+  <code>text</code>, <code>email</code>, <code>password</code>,
+  <code>search</code>, <code>tel</code>, <code>url</code>, and
+  <code>number</code>. Other types, such as <code>date</code>,
+  <code>color</code>, <code>range</code>, and <code>file</code>, aren't
+  supported.
+</p>
+
+<p>
+  Add <code>.candy-input--autosize</code> to a text area to make it grow with
+  its content, starting at three lines tall. This ignores the
   <code>rows</code> attribute. It stops growing at the height of the viewport,
   so it's never taller than the screen. If you know a better limit for your
   layout, set your own <code>max-height</code>.

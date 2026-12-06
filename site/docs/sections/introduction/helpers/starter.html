@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" class="candy-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My site</title>
+    <style>
+      @layer reset, candy, site;
+    </style>
+    <link rel="stylesheet" href="candy.css" />
+    <style>
+      @layer reset {
+        body {
+          margin: 0;
+        }
+      }
+
+      @layer site {
+        body {
+          font-family: system-ui, sans-serif;
+          line-height: 1.5;
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hello!</h1>
+    <button type="button" class="candy-button candy-button--primary">
+      Click me
+    </button>
+  </body>
+</html>
