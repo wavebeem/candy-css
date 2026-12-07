@@ -33,5 +33,6 @@
 
   .candy-button--icon {
     padding: minus-border($space-medium);
+    flex-shrink: 0;
   }
 }

@@ -1,5 +1,18 @@
+@use "sass:math";
 @use "tokens" as *;
 @use "util" as *;
+
+$-choice-inner-size: 22;
+$-check-width: 18;
+$-check-height: 15;
+
+@function -fraction($part, $whole) {
+  @return math.percentage(math.div($part, $whole));
+}
+
+@function -check-point($x, $y) {
+  @return -fraction($x, $-check-width) -fraction($y, $-check-height);
+}
 
 @layer candy.choice {
   .candy-choice {
@@ -31,7 +44,8 @@
     place-items: center;
     align-self: start;
     width: 24px;
-    height: 24px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
     margin: 0;
     margin-block-start: calc((1lh - 24px) / 2);
     color: $color-text;
@@ -85,15 +99,15 @@
   .candy-checkbox {
     border-radius: $radius-small;
     &::before {
-      width: 18px;
-      height: 15px;
+      width: -fraction($-check-width, $-choice-inner-size);
+      height: -fraction($-check-height, $-choice-inner-size);
       clip-path: polygon(
-        6px 14.5px,
-        18px 2.5px,
-        15.5px 0,
-        6px 9.5px,
-        2.5px 6px,
-        0 8.5px
+        -check-point(6, 14.5),
+        -check-point(18, 2.5),
+        -check-point(15.5, 0),
+        -check-point(6, 9.5),
+        -check-point(2.5, 6),
+        -check-point(0, 8.5)
       );
     }
   }
@@ -102,8 +116,8 @@
     border-radius: 50%;
 
     &::before {
-      width: 10px;
-      height: 10px;
+      width: -fraction(10, $-choice-inner-size);
+      height: -fraction(10, $-choice-inner-size);
       border-radius: 50%;
     }
 
