@@ -12,7 +12,7 @@ export default function () {
 
       <section>
         <h2>On background</h2>
-        <div class="x-columns-2 x-gap-s">
+        <div class="x-columns-2 x-gap-m">
           <div class="x-flex-column x-gap-m">
             <label class="candy-field"
               ><div>Display name</div>
