@@ -152,7 +152,7 @@
 
     &:is(.tag, .selector, .keyword) {
       font-weight: var(--candy-label-font-weight);
-      color: var(--candy-color-accent);
+      color: var(--candy-color-accent-strong);
     }
 
     &.punctuation {
@@ -160,15 +160,15 @@
     }
 
     &.comment {
-      color: oklch(from var(--candy-color-accent) l calc(c * 0.45) h);
+      color: oklch(from var(--candy-color-accent-strong) l calc(c * 0.45) h);
     }
 
     &:is(.attr-name, .property, .function) {
-      color: oklch(from var(--candy-color-accent) l c calc(h - 45));
+      color: oklch(from var(--candy-color-accent-strong) l c calc(h - 45));
     }
 
     &:is(.attr-value, .string, .number, .regex-source) {
-      color: oklch(from var(--candy-color-accent) l c calc(h - 90));
+      color: oklch(from var(--candy-color-accent-strong) l c calc(h - 90));
     }
   }
 
@@ -241,6 +241,10 @@
 
   :where(.x-docs-content, .x-content) li + li {
     margin-block-start: 0.5rem;
+  }
+
+  .x-license {
+    white-space: pre-wrap;
   }
 
   .x-copyright {

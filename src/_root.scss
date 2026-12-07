@@ -45,17 +45,20 @@
     );
 
     --candy-color-accent: light-dark(
+      hsl(#{$hue-accent-light} 56% 62%),
+      hsl(#{$hue-accent-dark} 60% 40%)
+    );
+    --candy-color-accent-strong: light-dark(
       hsl(#{$hue-accent-light} 56% 27%),
       hsl(#{$hue-accent-dark} 60% 72%)
     );
-    --candy-color-accent-strong: var(--candy-color-accent);
     --candy-color-accent-border: light-dark(
-      hsl(#{$hue-accent-light} 56% 10%),
-      hsl(#{$hue-accent-dark} 100% 94%)
+      hsl(#{$hue-accent-light} 56% 27%),
+      hsl(#{$hue-accent-dark} 60% 72%)
     );
     --candy-color-accent-text: light-dark(
-      hsl(#{$hue-accent-light} 0% 100%),
-      hsl(#{$hue-accent-dark} 28% 7%)
+      hsl(#{$hue-accent-light} 56% 10%),
+      hsl(#{$hue-accent-dark} 100% 94%)
     );
 
     --candy-color-shadow: light-dark(
@@ -78,7 +81,7 @@
     --candy-striped-size: 4px;
 
     color-scheme: light dark;
-    accent-color: var(--candy-color-accent);
+    accent-color: var(--candy-color-accent-strong);
     scrollbar-color: var(--candy-color-border) transparent;
     background: var(--candy-color-background);
     color: var(--candy-color-text);

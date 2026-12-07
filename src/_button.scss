@@ -30,4 +30,8 @@
       color: $color-accent-text;
     }
   }
+
+  .candy-button--icon {
+    padding: minus-border($space-medium);
+  }
 }

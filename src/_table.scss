@@ -41,6 +41,30 @@
     }
   }
 
+  .candy-prose :where(table:not(.candy-table)) {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    background: none;
+
+    td {
+      background: none;
+    }
+
+    :is(tfoot, thead) :is(th, td) {
+      background: none;
+    }
+
+    thead {
+      border-bottom-color: $color-divider-strong;
+    }
+
+    tfoot {
+      border-top-color: $color-divider-strong;
+    }
+  }
+
   :is(.candy-table-numeric, .candy-table-numeric :is(th, td)) {
     font-variant-numeric: tabular-nums;
     text-align: end;

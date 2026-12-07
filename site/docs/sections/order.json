@@ -2,9 +2,9 @@
   ["introduction", "theming"],
   ["buttons", "inputs", "selects", "checkboxes", "fieldsets"],
   ["cards", "tables", "disclosures"],
-  ["text", "code", "typography"],
+  ["links", "prose", "code", "typography"],
   ["borders", "shadows", "svg"],
-  ["interactive", "focus", "scrollbars"],
+  ["interactive", "focus"],
   ["upgrading", "versioning"],
   ["reference"]
 ]
