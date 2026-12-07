@@ -29,13 +29,5 @@
       @include button($color-accent, $color-accent-border);
       color: $color-accent-text;
     }
-
-    &:focus-visible {
-      outline: 3px solid $color-accent;
-      outline-offset: -1px;
-      box-shadow:
-        inset 0 0 0 2px $color-background,
-        0 0 0 3px $color-background;
-    }
   }
 }

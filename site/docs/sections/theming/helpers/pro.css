@@ -1,0 +1,16 @@
+.candy-root {
+  color-scheme: dark;
+  --candy-color-background: hsl(0 0% 18%);
+  --candy-color-subtle: hsl(0 0% 26%);
+  --candy-color-raised: hsl(0 0% 24%);
+  --candy-color-control: hsl(0 0% 24%);
+  --candy-color-text: hsl(0 0% 95%);
+  --candy-color-text-muted: hsl(0 0% 75%);
+  --candy-color-border: hsl(0 0% 60%);
+  --candy-color-divider: hsl(0 0% 30%);
+  --candy-color-divider-strong: hsl(0 0% 40%);
+  --candy-color-accent: hsl(0 0% 100%);
+  --candy-color-accent-border: hsl(0 0% 100%);
+  --candy-color-accent-text: hsl(0 0% 15%);
+  --candy-color-shadow: hsl(0 0% 5%);
+}

@@ -9,7 +9,7 @@
     align-items: center;
     gap: $space-medium;
     max-width: max-content;
-    color: $color-accent;
+    color: $color-accent-strong;
     border-radius: 2px;
     user-select: none;
 
@@ -27,7 +27,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid $color-accent;
+      outline: 2px solid $color-accent-strong;
       outline-offset: 1px;
     }
   }

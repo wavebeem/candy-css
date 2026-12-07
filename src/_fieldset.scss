@@ -2,24 +2,22 @@
 @use "util" as *;
 
 @layer candy.fieldset {
-  $padding: $space-medium;
-
   .candy-fieldset {
-    border: 1px solid $color-divider-strong;
-    padding: $padding;
+    border: 0;
+    padding: 0;
     margin: 0;
-    border-radius: $radius-medium;
+    min-inline-size: 0;
+    display: grid;
   }
 
   .candy-legend {
     @include label;
 
+    float: inline-start;
+    inline-size: 100%;
     border: 0;
-    padding-top: 0;
-    padding-inline-end: $space-medium;
-    padding-bottom: $space-small;
-    padding-inline-start: 0;
+    padding: 0;
+    padding-block-end: $space-small;
     margin: 0;
-    margin-inline-start: calc(-1 * $padding - 1px);
   }
 }

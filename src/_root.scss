@@ -1,86 +1,67 @@
-@function chroma($c) {
-  @return calc(#{$c} * var(--candy-chroma-factor));
-}
-
-@function chroma-accent($c) {
-  @return calc(#{$c} * var(--candy-chroma-factor-accent));
-}
-
 @layer candy.root {
   .candy-root {
-    --candy-hue: initial;
-    --candy-hue-light: var(--candy-hue, 120);
-    --candy-hue-dark: var(--candy-hue, 300);
-    --candy-hue-accent: initial;
-    --candy-hue-light-accent: var(
-      --candy-hue-accent,
-      calc(var(--candy-hue-light) + 20)
-    );
-    --candy-hue-dark-accent: var(
-      --candy-hue-accent,
-      calc(var(--candy-hue-dark) + 20)
-    );
-
-    --candy-chroma-factor: 1;
-    --candy-chroma-factor-accent: var(--candy-chroma-factor);
+    $hue-light: 77;
+    $hue-dark: 260;
+    $hue-accent-light: 109;
+    $hue-accent-dark: 289;
 
     --candy-color-background: light-dark(
-      oklch(100% #{chroma(0%)} var(--candy-hue-light)),
-      oklch(16% #{chroma(4%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 0% 100%),
+      hsl(#{$hue-dark} 18% 8%)
     );
     --candy-color-subtle: light-dark(
-      oklch(96% #{chroma(5%)} var(--candy-hue-light)),
-      oklch(21% #{chroma(7%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 42% 93%),
+      hsl(#{$hue-dark} 18% 13%)
     );
     --candy-color-raised: light-dark(
-      oklch(93.5% #{chroma(8%)} var(--candy-hue-light)),
-      oklch(25% #{chroma(8.5%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 42% 88%),
+      hsl(#{$hue-dark} 18% 17%)
     );
     --candy-color-control: light-dark(
-      oklch(96% #{chroma(5%)} var(--candy-hue-light)),
-      oklch(31% #{chroma(11.5%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 42% 93%),
+      hsl(#{$hue-dark} 18% 24%)
     );
 
     --candy-color-text: light-dark(
-      oklch(23% #{chroma(6.5%)} var(--candy-hue-light)),
-      oklch(93.5% #{chroma(3%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 30% 9%),
+      hsl(#{$hue-dark} 18% 93%)
     );
     --candy-color-text-muted: light-dark(
-      oklch(50% #{chroma(6.5%)} var(--candy-hue-light)),
-      oklch(67% #{chroma(4.5%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 10% 37%),
+      hsl(#{$hue-dark} 6% 60%)
     );
 
     --candy-color-border: light-dark(
-      oklch(60% #{chroma(29.5%)} var(--candy-hue-light)),
-      oklch(58% #{chroma(15%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 48% 36%),
+      hsl(#{$hue-dark} 14% 52%)
     );
     --candy-color-divider: light-dark(
-      oklch(90.5% #{chroma(11%)} var(--candy-hue-light)),
-      oklch(31% #{chroma(8.5%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 42% 83%),
+      hsl(#{$hue-dark} 14% 23%)
     );
     --candy-color-divider-strong: light-dark(
-      oklch(78% #{chroma(21%)} var(--candy-hue-light)),
-      oklch(42% #{chroma(12%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 30% 63%),
+      hsl(#{$hue-dark} 14% 36%)
     );
 
     --candy-color-accent: light-dark(
-      oklch(46% #{chroma-accent(28.5%)} var(--candy-hue-light-accent)),
-      oklch(75% #{chroma-accent(30%)} var(--candy-hue-dark-accent))
+      hsl(#{$hue-accent-light} 56% 27%),
+      hsl(#{$hue-accent-dark} 60% 72%)
     );
+    --candy-color-accent-strong: var(--candy-color-accent);
     --candy-color-accent-border: light-dark(
-      oklch(24% #{chroma-accent(12.5%)} var(--candy-hue-light-accent)),
-      oklch(93.5% #{chroma-accent(16.5%)} var(--candy-hue-dark-accent))
+      hsl(#{$hue-accent-light} 56% 10%),
+      hsl(#{$hue-accent-dark} 100% 94%)
     );
     --candy-color-accent-text: light-dark(
-      oklch(100% #{chroma-accent(0%)} var(--candy-hue-light-accent)),
-      oklch(17.5% #{chroma-accent(6%)} var(--candy-hue-dark-accent))
+      hsl(#{$hue-accent-light} 0% 100%),
+      hsl(#{$hue-accent-dark} 28% 7%)
     );
 
     --candy-color-shadow: light-dark(
-      oklch(35% #{chroma(6.5%)} var(--candy-hue-light)),
-      oklch(5% #{chroma(2%)} var(--candy-hue-dark))
+      hsl(#{$hue-light} 10% 21%),
+      hsl(#{$hue-dark} 0% 0%)
     );
-
     --candy-space-small: 4px;
     --candy-space-medium: 8px;
     --candy-space-large: 16px;
@@ -105,8 +86,8 @@
 
   .candy-root ::selection {
     background: light-dark(
-      oklch(from var(--candy-color-accent) 85% c h),
-      oklch(from var(--candy-color-accent) 35% c h)
+      hsl(from var(--candy-color-accent) h s 74),
+      hsl(from var(--candy-color-accent) h s 25)
     );
     color: var(--candy-color-text);
   }

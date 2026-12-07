@@ -17,8 +17,8 @@
   </li>
   <li>
     The numbered colors, such as <code>--candy-color-background1</code>, are
-    gone. Start over with <a href="#theming"><code>--candy-hue</code></a
-    >, then check the <a href="#reference">reference</a> for the new colors.
+    gone. Check the <a href="#reference">reference</a> for the new colors, and
+    see <a href="#theming">theming</a> for how to set them.
   </li>
   <li>
     Component sizes, such as <code>--candy-button-radius</code> and
@@ -29,6 +29,18 @@
   <li>
     Modifier classes use <code>--</code> now, such as
     <code>.candy-button--primary</code>.
+  </li>
+  <li>
+    Choices no longer support a separate <code>&lt;label&gt;</code> with
+    <code>id</code> and <code>for</code> attributes. Wrap the input inside a
+    <code>&lt;label class="candy-choice"&gt;</code> instead, or use
+    <code>.candy-checkbox</code> and <code>.candy-radio</code> on their own.
+  </li>
+  <li>
+    Fieldsets no longer have a border or padding, and their legend sits above
+    the content like a label. Choices have less padding and line up with the
+    edge of their container, so check any layouts that depended on the old
+    spacing.
   </li>
 </ul>
 <p>These classes were renamed or removed:</p>

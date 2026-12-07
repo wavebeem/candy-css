@@ -8,9 +8,9 @@
 
 - All styles are inside `@layer candy`
 
-  - `@layer reset, candy, page;` in your CSS so that reset styles come before candy.css, and page styles come after
+  - `@layer reset, candy, site;` in your CSS so that reset styles come before candy.css, and site styles come after
 
-- All color and size custom properties were replaced. Theme with `--candy-hue` and `--candy-chroma-factor` instead.
+- All color and size custom properties were replaced. See the [theming docs](https://candy.wavebeem.com/docs/#theming) for the new colors.
 
 ## v0.3.0
 

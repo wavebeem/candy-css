@@ -6,21 +6,17 @@
     @include label;
 
     user-select: none;
-    border-radius: $radius-medium;
     box-sizing: border-box;
     display: grid;
     gap: $space-medium;
     grid-template-columns: min-content 1fr;
     align-items: center;
-    border: 1px solid transparent;
-    padding: $space-small $space-medium;
+    border-radius: $radius-medium;
+    padding: $space-small;
+    margin-inline: calc(-1 * $space-small);
 
     &:has(:is(.candy-radio, .candy-checkbox)#{$disabled}) {
       color: $color-text-muted;
-    }
-
-    & > label {
-      display: block;
     }
   }
 
@@ -68,6 +64,21 @@
 
     &:focus-visible {
       @include focus-ring;
+    }
+
+    @media (forced-colors: active) {
+      &::before,
+      &::after {
+        forced-color-adjust: none;
+      }
+
+      &:checked:not(#{$disabled}) {
+        --_fg: CanvasText;
+      }
+
+      &#{$disabled}:checked {
+        --_fg: GrayText;
+      }
     }
   }
 

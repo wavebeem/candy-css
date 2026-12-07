@@ -25,15 +25,34 @@
     }
   }
 
+  .candy-button--primary:not(#{$disabled}):focus-visible {
+    $rings:
+      inset 0 0 0 2px $color-background,
+      0 0 0 3px $color-background;
+
+    box-shadow: $rings;
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: $rings, $hover-tint;
+      }
+    }
+
+    &:active {
+      box-shadow: $rings, $active-tint;
+    }
+  }
+
   .candy-choice:not(:has(#{$disabled})):has(:focus-visible):not(:active) {
     box-shadow: $hover-tint;
   }
 
-  :where(
-    .candy-interactive,
-    .candy-accordion > details > summary
-  ):focus-visible {
+  :where(.candy-interactive):focus-visible {
     @include focus-ring;
+  }
+
+  :where(.candy-accordion > details > summary):focus-visible {
+    @include focus-ring-inset;
   }
 
   .candy-shadow {
@@ -99,9 +118,17 @@
   .candy-prose :where(:not(pre) > code),
   .candy-code {
     background: $color-subtle;
-    color: inherit;
+    color: light-dark(
+      hsl(from $color-text h min(calc(s * 2), 70) calc(l + 13)),
+      hsl(from $color-text h min(calc(s * 4), 70) calc(l - 8))
+    );
     padding: calc(1em / 32) calc(1em / 16);
     border-radius: calc(1em / 8);
+  }
+
+  :is(.candy-prose :where(a), .candy-link)
+    :is(.candy-prose :where(:not(pre) > code), .candy-code) {
+    color: inherit;
   }
 
   .candy-focus:focus-visible {

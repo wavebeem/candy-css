@@ -49,6 +49,7 @@
   .candy-table-scroll {
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    isolation: isolate;
 
     & > .candy-table {
       width: 100%;
