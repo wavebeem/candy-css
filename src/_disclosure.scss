@@ -64,6 +64,10 @@
     }
   }
 
+  .candy-accordion--flush > details[open]::details-content {
+    padding: 0;
+  }
+
   :is(.candy-disclosure, .candy-accordion > details) {
     & > summary::-webkit-details-marker {
       display: none;

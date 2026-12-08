@@ -25,9 +25,17 @@
     }
 
     :is(tfoot, thead) :is(th, td) {
-      background: linear-gradient(raised-bg-top($color-subtle), $color-subtle);
+      background: $color-surface;
       color: $color-text;
       padding: $space-medium $space-large;
+    }
+
+    :is(tfoot, thead)
+      :is(th, td):where(thead tr:last-child *, tfoot tr:first-child *) {
+      background: linear-gradient(
+        raised-bg-top($color-surface),
+        $color-surface
+      );
     }
 
     thead {
@@ -35,9 +43,8 @@
       border-bottom: 1px solid $color-divider;
     }
 
-    tfoot {
+    tfoot tr {
       border-top: 1px solid $color-divider;
-      border-bottom: 0;
     }
   }
 
@@ -60,7 +67,7 @@
       border-bottom-color: $color-divider-strong;
     }
 
-    tfoot {
+    tfoot tr:first-child {
       border-top-color: $color-divider-strong;
     }
   }
@@ -87,7 +94,7 @@
       border-bottom: 0;
     }
 
-    > tfoot {
+    > tfoot > tr {
       border-top: 0;
     }
 

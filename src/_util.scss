@@ -32,7 +32,7 @@
 
 @mixin shadow {
   $c: light-dark(
-    oklch(from $color-shadow l c h / 5%),
+    oklch(from $color-shadow l c h / 7%),
     oklch(from $color-shadow l c h / 10%)
   );
   box-shadow:
@@ -43,12 +43,8 @@
 }
 
 @mixin shadow-inset {
-  $c: light-dark(
-    oklch(from $color-shadow l c h / 10%),
-    oklch(from $color-shadow l c h / 20%)
-  );
+  $c: oklch(from $color-shadow l c h / 20%);
   box-shadow:
-    inset 0 1px 1.1px $c,
     inset 0 1.6px 1.8px -1.2px $c,
     inset 0 3.9px 4.4px -2.5px $c;
 }

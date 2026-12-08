@@ -1,8 +1,7 @@
 .candy-root {
   color-scheme: light;
   --candy-color-background: hsl(330 0% 100%);
-  --candy-color-subtle: hsl(330 95% 97%);
-  --candy-color-raised: hsl(330 95% 94.5%);
+  --candy-color-surface: hsl(330 95% 97%);
   --candy-color-control: hsl(330 95% 97%);
   --candy-color-text: hsl(330 40% 15%);
   --candy-color-text-muted: hsl(330 15% 40%);

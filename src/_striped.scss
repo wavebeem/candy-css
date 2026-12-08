@@ -6,11 +6,11 @@
 
     background: repeating-linear-gradient(
         -45deg,
-        $color-subtle 0 calc(0.5 * $size),
-        color-mix(in oklab, $color-background 30%, $color-subtle)
+        $color-surface 0 calc(0.5 * $size),
+        color-mix(in oklab, $color-background 30%, $color-surface)
           calc(0.5 * $size + 0.5px) calc(1.5 * $size - 0.5px),
-        $color-subtle calc(1.5 * $size) calc(2 * $size)
+        $color-surface calc(1.5 * $size) calc(2 * $size)
       )
-      $color-subtle;
+      $color-surface;
   }
 }

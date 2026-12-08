@@ -9,17 +9,13 @@
       hsl(#{$hue-light} 0% 100%),
       hsl(#{$hue-dark} 18% 8%)
     );
-    --candy-color-subtle: light-dark(
+    --candy-color-surface: light-dark(
       hsl(#{$hue-light} 42% 93%),
       hsl(#{$hue-dark} 18% 13%)
     );
-    --candy-color-raised: light-dark(
-      hsl(#{$hue-light} 42% 88%),
-      hsl(#{$hue-dark} 18% 17%)
-    );
     --candy-color-control: light-dark(
-      hsl(#{$hue-light} 42% 93%),
-      hsl(#{$hue-dark} 18% 24%)
+      hsl(#{$hue-light} 42% 97%),
+      hsl(#{$hue-dark} 18% 20%)
     );
 
     --candy-color-text: light-dark(
@@ -36,11 +32,11 @@
       hsl(#{$hue-dark} 14% 52%)
     );
     --candy-color-divider: light-dark(
-      hsl(#{$hue-light} 42% 83%),
-      hsl(#{$hue-dark} 14% 23%)
+      hsl(#{$hue-light} 42% 80%),
+      hsl(#{$hue-dark} 14% 21%)
     );
     --candy-color-divider-strong: light-dark(
-      hsl(#{$hue-light} 30% 63%),
+      hsl(#{$hue-light} 30% 57%),
       hsl(#{$hue-dark} 14% 36%)
     );
 
@@ -62,8 +58,8 @@
     );
 
     --candy-color-shadow: light-dark(
-      hsl(#{$hue-light} 10% 21%),
-      hsl(#{$hue-dark} 0% 0%)
+      hsl(#{$hue-light} 70% 25%),
+      hsl(#{$hue-dark} 55% 3%)
     );
     --candy-space-small: 4px;
     --candy-space-medium: 8px;

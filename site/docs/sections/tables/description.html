@@ -10,8 +10,10 @@
   <li>
     <code>.candy-table-scroll</code> wraps a wide table so it scrolls sideways.
     Add <code>tabindex="0"</code> and <code>.candy-focus</code> so keyboard
-    users can scroll it too. The table fills the wrapper; give the wrapper
-    <code>max-width: max-content</code> to keep a small table compact.
+    users can scroll it too. Don't use <code>.candy-focus--inset</code> here,
+    since sticky cells and scrollbars cover it. The table fills the wrapper;
+    give the wrapper <code>max-width: max-content</code> to keep a small table
+    compact.
   </li>
   <li>
     <code>.candy-table--sticky</code> keeps the header and footer rows visible

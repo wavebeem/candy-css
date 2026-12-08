@@ -65,7 +65,7 @@
 
   .candy-card {
     box-sizing: border-box;
-    background: $color-raised;
+    background: $color-surface;
     border: 1px solid transparent;
     padding: $space-large $space-large;
     border-radius: $radius-large;
@@ -75,12 +75,8 @@
     background: $color-background;
   }
 
-  .candy-subtle {
-    background: $color-subtle;
-  }
-
-  .candy-raised {
-    background: $color-raised;
+  .candy-surface {
+    background: $color-surface;
   }
 
   .candy-box {
@@ -101,13 +97,17 @@
     box-sizing: border-box;
     border: 0;
     border-top: 1px solid $color-divider;
+    margin: 0;
+  }
+
+  .candy-prose :where(hr) {
     margin: $space-medium 0;
   }
 
   .candy-prose :where(pre),
   .candy-pre {
     box-sizing: border-box;
-    background: $color-subtle;
+    background: $color-surface;
     color: $color-text;
     border: 1px solid transparent;
     overflow-x: auto;
@@ -117,7 +117,7 @@
 
   .candy-prose :where(:not(pre) > code),
   .candy-code {
-    background: $color-subtle;
+    background: $color-surface;
     color: light-dark(
       hsl(from $color-text h min(calc(s * 2), 70) calc(l + 13)),
       hsl(from $color-text h min(calc(s * 4), 70) calc(l - 8))
