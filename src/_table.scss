@@ -30,8 +30,7 @@
       padding: $space-medium $space-large;
     }
 
-    :is(tfoot, thead)
-      :is(th, td):where(thead tr:last-child *, tfoot tr:first-child *) {
+    thead :is(th, td):where(tr:last-child *) {
       background: linear-gradient(
         raised-bg-top($color-surface),
         $color-surface

@@ -78,6 +78,7 @@ $-check-height: 15;
 
     &:focus-visible {
       @include focus-ring;
+      box-shadow: inset 0 0 0 2px $color-background;
     }
 
     @media (forced-colors: active) {

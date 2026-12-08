@@ -9,7 +9,7 @@ const fonts = [
   "IBMPlexMono-Medium.woff2",
 ];
 
-export default async function ({ title, content }) {
+export default async function ({ title, content, stylesheets = [] }) {
   const [favicon16, favicon32, favicon180, favicon192, favicon512] =
     await Promise.all(
       [16, 32, 180, 192, 512].map((size) => assetUrl(`favicon-${size}.png`)),
@@ -38,6 +38,9 @@ export default async function ({ title, content }) {
         )}
         <link rel="stylesheet" href="/candy.css" />
         <link rel="stylesheet" href="/css/site.css" />
+        ${stylesheets.map(
+          (href) => html`<link rel="stylesheet" href="${href}" />`,
+        )}
         <script
           defer
           data-domain="candy.wavebeem.com"

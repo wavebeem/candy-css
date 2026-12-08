@@ -90,13 +90,11 @@
 @mixin focus-ring {
   outline: 3px solid $color-accent-strong;
   outline-offset: -1px;
-  box-shadow:
-    inset 0 0 0 1px $color-background,
-    0 0 0 3px $color-background;
+  box-shadow: none;
 }
 
 @mixin focus-ring-inset {
   outline: 3px solid $color-accent-strong;
   outline-offset: -3px;
-  box-shadow: inset 0 0 0 4px $color-background;
+  box-shadow: none;
 }
