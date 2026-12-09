@@ -42,7 +42,7 @@ export default function () {
                 value="system"
                 checked
               />
-              <div><b class="x-logo">candy.css</b> (System)</div>
+              <div><b class="x-logo">candy.css</b> <small>(System)</small></div>
             </label>
             <div><small>Light</small></div>
             <label class="candy-choice">
@@ -52,7 +52,7 @@ export default function () {
                 name="theme"
                 value="light"
               />
-              <div><b class="x-logo">candy.css</b> (Light)</div>
+              <div><b class="x-logo">candy.css</b> <small>(Light)</small></div>
             </label>
             <label class="candy-choice">
               <input
@@ -71,7 +71,7 @@ export default function () {
                 name="theme"
                 value="dark"
               />
-              <div><b class="x-logo">candy.css</b> (Dark)</div>
+              <div><b class="x-logo">candy.css</b> <small>(Dark)</small></div>
             </label>
             <label class="candy-choice">
               <input
@@ -191,7 +191,7 @@ export default function () {
               <textarea
                 name="delivery-instructions"
                 rows="3"
-                class="candy-input"
+                class="candy-input candy-input--autosize"
               ></textarea>
             </label>
             <div class="x-flex-row-wrap">
@@ -428,6 +428,7 @@ export default function () {
                 <div class="x-chat-send">
                   <textarea
                     name="chat-message"
+                    rows="1"
                     aria-label="Message"
                     placeholder="Write a message…"
                     class="candy-input candy-input--autosize"

@@ -37,7 +37,9 @@
 
     &.candy-input--autosize {
       field-sizing: content;
-      min-block-size: calc(3lh + 2 * $space-medium);
+      min-block-size: calc(
+        #{"attr(rows type(<number>), 2)"} * 1lh + 2 * $space-medium
+      );
       max-block-size: 100dvh;
     }
 
