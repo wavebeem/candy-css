@@ -36,7 +36,7 @@ $-check-height: 15;
   :is(.candy-checkbox, .candy-radio) {
     @include label;
 
-    --_fg: transparent;
+    --_candy-choice-fg: transparent;
 
     appearance: none;
     box-sizing: border-box;
@@ -55,7 +55,7 @@ $-check-height: 15;
     &::after {
       content: "";
       grid-area: 1 / 1;
-      background: var(--_fg);
+      background: var(--_candy-choice-fg);
     }
 
     &:not(:checked, #{$disabled}) {
@@ -64,7 +64,7 @@ $-check-height: 15;
 
     &:checked:not(#{$disabled}) {
       @include button($color-accent, $color-accent-border);
-      --_fg: #{$color-accent-text};
+      --_candy-choice-fg: #{$color-accent-text};
       color: $color-accent-text;
     }
 
@@ -72,7 +72,7 @@ $-check-height: 15;
       @include disabled;
 
       &:checked {
-        --_fg: #{$color-text-muted};
+        --_candy-choice-fg: #{$color-text-muted};
       }
     }
 
@@ -88,11 +88,11 @@ $-check-height: 15;
       }
 
       &:checked:not(#{$disabled}) {
-        --_fg: CanvasText;
+        --_candy-choice-fg: CanvasText;
       }
 
       &#{$disabled}:checked {
-        --_fg: GrayText;
+        --_candy-choice-fg: GrayText;
       }
     }
   }
