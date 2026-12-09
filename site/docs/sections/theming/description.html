@@ -2,20 +2,25 @@
 <p>
   To recolor everything, override the colors in the
   <a href="#reference">reference</a>. Give each one a light and a dark value
-  with <code>light-dark()</code>, such as
+  with <code>light-dark()</code>, like
   <code>--candy-color-accent: light-dark(#c00, #f88)</code>. A plain color is
   used in both light and dark mode.
 </p>
 <p>
-  Good themes take some hand-tuning: the same lightness looks brighter in some
-  hues than others, so expect to nudge each color until it looks right.
+  Expect to hand-tune each color. The same lightness looks brighter in some
+  hues than others.
 </p>
 <p>
-  The accent colors don't follow each other: if you change
-  <code>--candy-color-accent</code>, also change
+  The accent colors aren't derived from each other. If you change
+  <code>--candy-color-accent</code>, change
   <code>--candy-color-accent-strong</code>,
   <code>--candy-color-accent-border</code>, and
-  <code>--candy-color-accent-text</code>.
+  <code>--candy-color-accent-text</code> too.
+</p>
+<p>
+  <code>--candy-color-divider-strong</code> is a mix of
+  <code>--candy-color-divider</code> and <code>--candy-color-border</code>, so
+  you usually don't need to set it.
 </p>
 <p>
   Colors switch automatically with the device's light or dark mode. To force

@@ -35,9 +35,10 @@
       hsl(#{$hue-light} 42% 80%),
       hsl(#{$hue-dark} 14% 21%)
     );
-    --candy-color-divider-strong: light-dark(
-      hsl(#{$hue-light} 30% 57%),
-      hsl(#{$hue-dark} 14% 36%)
+    --candy-color-divider-strong: color-mix(
+      in oklab,
+      var(--candy-color-divider),
+      var(--candy-color-border)
     );
 
     --candy-color-accent: light-dark(

@@ -50,7 +50,7 @@
         <td>
           <a href="#inputs"><code>.candy-field</code></a>
         </td>
-        <td>Wrapping an input with its label</td>
+        <td>A wrapper for an input and its label</td>
       </tr>
       <tr>
         <td>
@@ -131,19 +131,19 @@
         <td>
           <a href="#cards"><code>.candy-background</code></a>
         </td>
-        <td>Filling an area with the page background color</td>
+        <td>A fill in the page background color</td>
       </tr>
       <tr>
         <td>
           <a href="#cards"><code>.candy-surface</code></a>
         </td>
-        <td>Filling an area with the surface color</td>
+        <td>A fill in the surface color</td>
       </tr>
       <tr>
         <td>
           <a href="#cards"><code>.candy-striped</code></a>
         </td>
-        <td>Filling an area with diagonal stripes</td>
+        <td>A fill with diagonal stripes</td>
       </tr>
       <tr>
         <td>
@@ -161,13 +161,13 @@
         <td>
           <a href="#shadows"><code>.candy-shadow</code></a>
         </td>
-        <td>Lifting an element above the page</td>
+        <td>A shadow that lifts an element above the page</td>
       </tr>
       <tr>
         <td>
           <a href="#shadows"><code>.candy-shadow--inset</code></a>
         </td>
-        <td>Sinking an element into the page</td>
+        <td>An inset shadow that sinks an element into the page</td>
       </tr>
       <tr>
         <td>
@@ -321,13 +321,16 @@
       </tr>
       <tr>
         <td><code>--candy-color-divider</code></td>
-        <td>
-          Quietly separating content, such as boxes, accordions, and table rows
-        </td>
+        <td>Lines between content, such as boxes, accordions, and table rows</td>
       </tr>
       <tr>
         <td><code>--candy-color-divider-strong</code></td>
-        <td>Grouping controls, such as fieldsets</td>
+        <td>
+          Edges between layers, such as table headers, nav bars, and elements
+          with a shadow.
+          Defaults to an even mix of <code>--candy-color-divider</code> and
+          <code>--candy-color-border</code>.
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-accent</code></td>
@@ -381,8 +384,8 @@
       <tr>
         <td><code>--candy-space-medium</code></td>
         <td>
-          Padding inside inputs and fieldsets, and gaps between a checkbox and
-          its label
+          Padding inside inputs and table cells, and gaps between a checkbox
+          and its label
         </td>
         <td class="candy-table-numeric"><code>8px</code></td>
       </tr>
@@ -404,8 +407,7 @@
       <tr>
         <td><code>--candy-radius-medium</code></td>
         <td>
-          Corners of medium containers, such as code blocks, fieldsets, and
-          choices
+          Corners of medium containers, such as code blocks and choices
         </td>
         <td class="candy-table-numeric"><code>8px</code></td>
       </tr>

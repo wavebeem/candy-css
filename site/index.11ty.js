@@ -16,13 +16,13 @@ export default async function () {
           <div class="candy-prose">
             <p>
               <b class="x-logo">candy.css</b> is a small CSS library that adds
-              eye candy to practical web pages, inspired by Web 2.0. Its color
-              palette is completely customizable using
+              eye candy to practical web pages, inspired by Web 2.0. You can
+              change every color with
               <a
                 href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*"
                 target="_blank"
-                >CSS custom properties.</a
-              >
+                >CSS custom properties</a
+              >.
             </p>
           </div>
           <div class="x-flex-row-wrap x-home-links">
@@ -41,9 +41,9 @@ export default async function () {
             <label class="candy-field">
               <div>Pastry</div>
               <select name="pastry" class="candy-select" autocomplete="off">
-                <option>Kouign-amann</option>
+                <option>Macaron</option>
+                <option>Éclair</option>
                 <option>Croissant</option>
-                <option>Pain au chocolat</option>
               </select>
             </label>
             <label class="candy-field">

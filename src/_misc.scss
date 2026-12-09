@@ -138,4 +138,8 @@
   .candy-focus--inset:focus-visible {
     @include focus-ring-inset;
   }
+
+  .candy-table-scroll:not(.candy-box):focus-visible {
+    outline-offset: 0;
+  }
 }

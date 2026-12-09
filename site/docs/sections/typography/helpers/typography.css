@@ -66,7 +66,7 @@ h4 {
 :is(pre, code, kbd, samp) {
   font-family: "IBM Plex Mono", monospace;
   font-variant-ligatures: none;
-  /* Match x-height of body font */
+  /* Match the x-height of Open Sans */
   font-size-adjust: 0.535;
 }
 

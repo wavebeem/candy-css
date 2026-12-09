@@ -113,6 +113,10 @@
     letter-spacing: 0.5px;
   }
 
+  .x-logo {
+    font-size: 0.9em;
+  }
+
   .x-logo-title {
     font-weight: 300;
   }
@@ -264,6 +268,7 @@
 
   .x-home-sample {
     max-inline-size: 28rem;
+    border-color: var(--candy-color-divider-strong);
     border-radius: var(--candy-radius-medium);
 
     @media (width >= 56.25rem) {
@@ -385,7 +390,6 @@
 
   .x-toc-link {
     padding: calc(var(--candy-space-small) + 1px) var(--candy-space-large);
-    /* font-weight: var(--candy-label-font-weight); */
 
     .candy-accordion & {
       padding-inline: calc(2 * var(--candy-space-large));

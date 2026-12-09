@@ -9,8 +9,8 @@ export const data = {
 const inventory = [
   ["Croissant", "Pastries", 24, "$3.50"],
   ["Pain au chocolat", "Pastries", 18, "$4.00"],
-  ["Kouign-amann", "Pastries", 2, "$5.25"],
-  ["Danish", "Pastries", 11, "$4.25"],
+  ["Éclair", "Pastries", 2, "$4.50"],
+  ["Mille-feuille", "Pastries", 11, "$5.25"],
   ["Carrot cake", "Cakes", 6, "$5.75"],
   ["Opera cake", "Cakes", 4, "$6.50"],
   ["Tres leches", "Cakes", 8, "$5.50"],
@@ -18,7 +18,7 @@ const inventory = [
   ["Snickerdoodle", "Cookies", 36, "$1.75"],
   ["Shortbread", "Cookies", 40, "$2.00"],
   ["Oatmeal raisin", "Cookies", 15, "$1.75"],
-  ["Macaron", "Cookies", 60, "$2.50"],
+  ["Macaron", "Cookies", 60, "$1.75"],
 ];
 
 function icon(size, paths) {
@@ -61,7 +61,7 @@ export default function () {
                 checked
               />
               <div>
-                <span class="x-logo">candy.css</span> <small>(System)</small>
+                <b class="x-logo">candy.css</b> <small>(System)</small>
               </div>
             </label>
             <label class="candy-choice">
@@ -72,7 +72,7 @@ export default function () {
                 value="light"
               />
               <div>
-                <span class="x-logo">candy.css</span> <small>(Light)</small>
+                <b class="x-logo">candy.css</b> <small>(Light)</small>
               </div>
             </label>
             <label class="candy-choice">
@@ -83,7 +83,7 @@ export default function () {
                 value="dark"
               />
               <div>
-                <span class="x-logo">candy.css</span> <small>(Dark)</small>
+                <b class="x-logo">candy.css</b> <small>(Dark)</small>
               </div>
             </label>
             <label class="candy-choice">
@@ -106,6 +106,14 @@ export default function () {
             </label>
           </fieldset>
         </details>
+        <div class="candy-prose">
+          <p>
+            These examples mix <b class="x-logo">candy.css</b> classes
+            and custom properties with a bit of CSS specific to this site. Use
+            them to see how you can extend
+            <b class="x-logo">candy.css</b> to fit a real app.
+          </p>
+        </div>
       </div>
 
       <section class="x-columns-2 x-gap-l">
@@ -113,20 +121,30 @@ export default function () {
           <h2>Sign up</h2>
           <div class="x-flex-column x-gap-m">
             <label class="candy-field">
-              <div>Name</div>
-              <input name="name" type="text" class="candy-input" />
+              <div>Na&shy;me</div>
+              <input
+                name="handle"
+                type="text"
+                class="candy-input"
+                autocomplete="off"
+              />
             </label>
             <label class="candy-field">
-              <div>Email</div>
-              <input name="email" type="email" class="candy-input" />
+              <div>E&shy;mail</div>
+              <input
+                name="contact"
+                type="email"
+                class="candy-input"
+                autocomplete="off"
+              />
             </label>
             <label class="candy-field">
               <div>Favorite pastry</div>
               <select name="favorite-pastry" class="candy-select">
-                <option selected>Croissant</option>
-                <option>Kouign-amann</option>
-                <option>Pain au chocolat</option>
-                <option>Danish</option>
+                <option selected>Macaron</option>
+                <option>Éclair</option>
+                <option>Croissant</option>
+                <option>Mille-feuille</option>
               </select>
             </label>
             <label class="candy-choice">
@@ -182,8 +200,13 @@ export default function () {
               </label>
             </fieldset>
             <label class="candy-field">
-              <div>Address</div>
-              <input name="address" type="text" class="candy-input" />
+              <div>Add&shy;ress</div>
+              <input
+                name="destination"
+                type="text"
+                class="candy-input"
+                autocomplete="off"
+              />
             </label>
             <label class="candy-field">
               <div>Delivery instructions</div>
@@ -193,8 +216,9 @@ export default function () {
                 class="candy-input"
               ></textarea>
             </label>
-            <div>
+            <div class="x-flex-row-wrap">
               <button class="candy-button candy-button--primary">Save</button>
+              <button class="candy-button">Cancel</button>
             </div>
           </div>
         </div>
@@ -218,12 +242,12 @@ export default function () {
                   <a
                     href="#"
                     class="x-toc-link candy-link candy-link--plain candy-focus--inset candy-interactive"
-                    >Pain au chocolat</a
+                    >Éclair</a
                   >
                   <a
                     href="#"
                     class="x-toc-link candy-link candy-link--plain candy-focus--inset candy-interactive"
-                    >Kouign-amann</a
+                    >Mille-feuille</a
                   >
                 </div>
               </details>
@@ -300,7 +324,7 @@ export default function () {
                       <td class="candy-table-numeric">$12.00</td>
                     </tr>
                     <tr>
-                      <td>Kouign-amann</td>
+                      <td>Éclair</td>
                       <td class="candy-table-numeric">2</td>
                       <td class="candy-table-numeric">$9.00</td>
                     </tr>
@@ -325,11 +349,6 @@ export default function () {
                     </tr>
                   </tfoot>
                 </table>
-              </div>
-              <div>
-                <button class="candy-button candy-button--primary">
-                  Check out
-                </button>
               </div>
             </div>
           </div>
@@ -386,11 +405,6 @@ export default function () {
                 </table>
               </div>
             </div>
-            <div>
-              <button class="candy-button candy-button--primary">
-                Add item
-              </button>
-            </div>
           </div>
         </div>
         <div>
@@ -400,7 +414,7 @@ export default function () {
               <div class="x-chat-log">
                 <div class="x-chat-run">
                   <div class="x-chat-message">
-                    Do you have any kouign-amann left?
+                    Do you have any éclairs left?
                   </div>
                   <div class="x-chat-message">
                     Or croissants, I'm not picky.
@@ -408,7 +422,7 @@ export default function () {
                 </div>
                 <div class="x-chat-run x-chat-run--mine">
                   <div class="x-chat-message">
-                    Two kouign-amann left! Want me to hold them for you?
+                    Two éclairs left! Want me to hold them for you?
                   </div>
                 </div>
                 <div class="x-chat-run">
@@ -421,8 +435,8 @@ export default function () {
                     Done, they're under your name.
                   </div>
                   <div class="x-chat-message">
-                    Croissants are gone, but the pain au chocolat just came out
-                    of the oven.
+                    Croissants are gone, but the profiteroles just came out of
+                    the oven.
                   </div>
                 </div>
                 <div class="x-chat-run">
@@ -525,8 +539,8 @@ export default function () {
                 aria-labelledby="x-editor-label"
               >
                 <p>
-                  Hold <strong>two kouign-amann</strong> and two pain au
-                  chocolat for pickup at <em>10:30</em>.
+                  Hold <strong>two éclairs</strong> and two profiteroles for
+                  pickup at <em>10:30</em>.
                 </p>
                 <p>Croissants are sold out until tomorrow.</p>
               </div>
