@@ -60,9 +60,7 @@ export default function () {
                 value="system"
                 checked
               />
-              <div>
-                <b class="x-logo">candy.css</b> <small>(System)</small>
-              </div>
+              <div><b class="x-logo">candy.css</b> <small>(System)</small></div>
             </label>
             <label class="candy-choice">
               <input
@@ -71,9 +69,7 @@ export default function () {
                 name="theme"
                 value="light"
               />
-              <div>
-                <b class="x-logo">candy.css</b> <small>(Light)</small>
-              </div>
+              <div><b class="x-logo">candy.css</b> <small>(Light)</small></div>
             </label>
             <label class="candy-choice">
               <input
@@ -82,9 +78,7 @@ export default function () {
                 name="theme"
                 value="dark"
               />
-              <div>
-                <b class="x-logo">candy.css</b> <small>(Dark)</small>
-              </div>
+              <div><b class="x-logo">candy.css</b> <small>(Dark)</small></div>
             </label>
             <label class="candy-choice">
               <input
@@ -108,10 +102,10 @@ export default function () {
         </details>
         <div class="candy-prose">
           <p>
-            These examples mix <b class="x-logo">candy.css</b> classes
-            and custom properties with a bit of CSS specific to this site. Use
-            them to see how you can extend
-            <b class="x-logo">candy.css</b> to fit a real app.
+            These examples mix <b class="x-logo">candy.css</b> classes and
+            custom properties with a bit of CSS specific to this site. Use them
+            to see how you can extend <b class="x-logo">candy.css</b> to fit a
+            real app.
           </p>
         </div>
       </div>
@@ -468,81 +462,6 @@ export default function () {
                     Send
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="x-columns-2 x-gap-l">
-        <div>
-          <h2>Editor</h2>
-          <div class="candy-field">
-            <div id="x-editor-label">Notes</div>
-            <div class="x-editor candy-box candy-surface">
-              <div class="x-editor-toolbar" role="toolbar" aria-label="Format">
-                <button
-                  type="button"
-                  aria-label="Bold"
-                  title="Bold"
-                  class="x-icon-button candy-interactive"
-                >
-                  ${icon(
-                    16,
-                    html`
-                      <path
-                        d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"
-                      />
-                    `,
-                  )}
-                </button>
-                <button
-                  type="button"
-                  aria-label="Italic"
-                  title="Italic"
-                  class="x-icon-button candy-interactive"
-                >
-                  ${icon(
-                    16,
-                    html`
-                      <path d="M19 4h-9" />
-                      <path d="M14 20H5" />
-                      <path d="M15 4 9 20" />
-                    `,
-                  )}
-                </button>
-                <button
-                  type="button"
-                  aria-label="Link"
-                  title="Link"
-                  class="x-icon-button candy-interactive"
-                >
-                  ${icon(
-                    16,
-                    html`
-                      <path
-                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-                      />
-                      <path
-                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-                      />
-                    `,
-                  )}
-                </button>
-              </div>
-              <hr class="candy-divider" />
-              <div
-                class="x-editor-content candy-background candy-shadow--inset"
-                contenteditable="true"
-                role="textbox"
-                aria-multiline="true"
-                aria-labelledby="x-editor-label"
-              >
-                <p>
-                  Hold <strong>two éclairs</strong> and two profiteroles for
-                  pickup at <em>10:30</em>.
-                </p>
-                <p>Croissants are sold out until tomorrow.</p>
               </div>
             </div>
           </div>
