@@ -52,6 +52,7 @@ export default function () {
             class="candy-fieldset candy-card x-theme-options"
             aria-label="Theme"
           >
+            <div><small>System</small></div>
             <label class="candy-choice">
               <input
                 class="candy-radio"
@@ -60,8 +61,9 @@ export default function () {
                 value="system"
                 checked
               />
-              <div><b class="x-logo">candy.css</b> <small>(System)</small></div>
+              <div><b class="x-logo">candy.css</b> (System)</div>
             </label>
+            <div><small>Light</small></div>
             <label class="candy-choice">
               <input
                 class="candy-radio"
@@ -69,16 +71,7 @@ export default function () {
                 name="theme"
                 value="light"
               />
-              <div><b class="x-logo">candy.css</b> <small>(Light)</small></div>
-            </label>
-            <label class="candy-choice">
-              <input
-                class="candy-radio"
-                type="radio"
-                name="theme"
-                value="dark"
-              />
-              <div><b class="x-logo">candy.css</b> <small>(Dark)</small></div>
+              <div><b class="x-logo">candy.css</b> (Light)</div>
             </label>
             <label class="candy-choice">
               <input
@@ -87,7 +80,17 @@ export default function () {
                 name="theme"
                 value="cotton-candy"
               />
-              <div>Cotton Candy <small>(Light)</small></div>
+              <div>Cotton Candy</div>
+            </label>
+            <div><small>Dark</small></div>
+            <label class="candy-choice">
+              <input
+                class="candy-radio"
+                type="radio"
+                name="theme"
+                value="dark"
+              />
+              <div><b class="x-logo">candy.css</b> (Dark)</div>
             </label>
             <label class="candy-choice">
               <input
@@ -96,7 +99,7 @@ export default function () {
                 name="theme"
                 value="pro"
               />
-              <div>Pro <small>(Dark)</small></div>
+              <div>Pro</div>
             </label>
           </fieldset>
         </details>
