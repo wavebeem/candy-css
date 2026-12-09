@@ -76,7 +76,7 @@
   transform: none;
   box-shadow: none;
   color: $color-text-muted;
-  border-color: rgb(from $color-border r g b / 30%);
+  border-color: $color-divider;
 }
 
 @mixin disclosure-arrow {
