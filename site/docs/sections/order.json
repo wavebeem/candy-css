@@ -1,8 +1,8 @@
 [
   ["introduction", "layers", "theming"],
-  ["buttons", "inputs", "selects", "checkboxes", "fieldsets"],
+  ["buttons", "inputs", "selects", "checkboxes"],
   ["cards", "tables", "disclosures"],
-  ["links", "prose", "code", "typography"],
+  ["text", "typography"],
   ["borders", "svg"],
   ["focus"],
   ["upgrading", "versioning"],

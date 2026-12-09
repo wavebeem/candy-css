@@ -8,7 +8,7 @@
 
 - All styles are inside `@layer candy`
 
-  - Add `@layer reset, candy, site;` to your CSS so your reset goes under candy.css and your site styles go on top
+  - Start your CSS with `@layer reset, candy, site;` and load candy.css after it, so your reset goes under candy.css and your site styles go on top
 
 - All color and size custom properties were replaced. See the [theming docs](https://candy.wavebeem.com/docs/#theming) for the new colors.
 

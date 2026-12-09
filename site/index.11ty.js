@@ -95,10 +95,10 @@ export default async function () {
                 Download
                 <a download href="/candy.css">candy.css</a>
                 (${cssSize.raw}, or ${cssSize.brotli} compressed with brotli)
-                and load it after a file that sets your layer order:
+                and load it after your own CSS:
               </p>
               <pre class="candy-pre language-html">
-&lt;link rel="stylesheet" href="layers.css" />
+&lt;link rel="stylesheet" href="site.css" />
 &lt;link rel="stylesheet" href="candy.css" /></pre>
               <p>
                 <small>
@@ -119,24 +119,24 @@ export default async function () {
                 tool that can load CSS from npm packages:
               </p>
               <pre>npm install @wavebeem/candy-css</pre>
-              <p>
-                Then import it from your main CSS file, after a file that sets
-                your layer order:
-              </p>
-              <pre class="candy-pre language-css">
-@import "./layers.css";
-@import "@wavebeem/candy-css/candy.css";</pre>
+              <p>Then import it from JavaScript, after your own CSS:</p>
+              <pre class="candy-pre language-js">
+import "./site.css";
+import "@wavebeem/candy-css/candy.css";</pre>
             </div>
           </div>
         </div>
         <div class="candy-prose">
           <p>
-            <code>layers.css</code> is one line, like
-            <code>@layer reset, candy, site;</code>, so your CSS reset goes
+            Start <code>site.css</code> with
+            <code>@layer reset, candy, site;</code> so your CSS reset goes
             underneath <b class="x-logo">candy.css</b> and your styles go on
-            top. See <a href="/docs/#layers">Layers</a> for why it needs its own
-            file. If you use Next.js, read that section closely, since it moves
-            CSS around in ways that break the usual shortcuts.
+            top.
+            <strong
+              >If your CSS isn't in a layer, all of it beats
+              <b class="x-logo">candy.css</b>, including your reset.</strong
+            >
+            See <a href="/docs/#layers">Layers</a> for details.
           </p>
         </div>
       </section>
