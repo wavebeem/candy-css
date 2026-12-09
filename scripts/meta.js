@@ -7,7 +7,8 @@ const str = JSON.stringify;
 
 await fs.writeFile(
   new URL("../src/_meta.scss", import.meta.url),
-  `$version: ${str(pkg.version)};
+  `\
+$version: ${str(pkg.version)};
 $author: ${str(pkg.author)};
 $homepage: ${str(pkg.homepage)};
 $year: ${new Date().getFullYear()};

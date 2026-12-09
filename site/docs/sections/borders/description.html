@@ -1,4 +1,4 @@
-<h2>Borders</h2>
+<h2>Borders &amp; shadows</h2>
 <p>
   Use <code>.candy-box</code> to draw a thin border around an element. It
   doesn't add padding. Tables have no outer border, so this is how you give them
@@ -7,6 +7,16 @@
 <p>
   Use <code>.candy-divider</code> like an <code>&lt;hr&gt;</code> to divide
   sections. It doesn't add margin, so use gap or margin to space it out.
+</p>
+<p>
+  Use <code>.candy-shadow</code> to lift an element above the page, such as a
+  sticky header. Add <code>.candy-shadow--inset</code> to sink it into the page
+  instead.
+</p>
+<p>
+  Don't use shadows on buttons, selects, checkboxes, or anything with
+  <code>.candy-interactive</code>. Their hover, active, and focus styles use
+  <code>box-shadow</code>, which replaces yours.
 </p>
 <p>If you want to add a border in your own CSS, use these colors:</p>
 <ul>

@@ -22,12 +22,12 @@
     "build:meta": "node scripts/meta.js",
     "build:favicons": "node scripts/favicons.js",
     "build:site": "eleventy --quiet",
-    "build": "npm run -s build:meta && npm run -s build:site && node scripts/check-docs.js",
+    "build": "npm run -s build:meta && npm run -s build:site && npm run -s check",
     "dev": "npm run -s build:meta && eleventy --serve --quiet",
     "prepack": "npm run -s build:meta && sass --no-source-map src/candy.scss dist/candy.css && prettier --write dist/candy.css",
-    "format": "prettier --write src",
-    "check": "prettier --check src scripts site && npm run -s build",
-    "preversion": "npm run -s check",
+    "format": "prettier --write src scripts site",
+    "check": "prettier --check src scripts site && node scripts/check-docs.js",
+    "preversion": "npm run -s build",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
   "repository": {

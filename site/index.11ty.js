@@ -99,8 +99,7 @@ export default async function () {
               </p>
               <pre class="candy-pre language-html">
 &lt;link rel="stylesheet" href="layers.css" />
-&lt;link rel="stylesheet" href="candy.css" /></pre
-              >
+&lt;link rel="stylesheet" href="candy.css" /></pre>
               <p>
                 <small>
                   Please serve it from your own site instead of linking to this
@@ -126,8 +125,7 @@ export default async function () {
               </p>
               <pre class="candy-pre language-css">
 @import "./layers.css";
-@import "@wavebeem/candy-css/candy.css";</pre
-              >
+@import "@wavebeem/candy-css/candy.css";</pre>
             </div>
           </div>
         </div>

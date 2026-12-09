@@ -3,8 +3,8 @@
   ["buttons", "inputs", "selects", "checkboxes", "fieldsets"],
   ["cards", "tables", "disclosures"],
   ["links", "prose", "code", "typography"],
-  ["borders", "shadows", "svg"],
-  ["interactive", "focus"],
+  ["borders", "svg"],
+  ["focus"],
   ["upgrading", "versioning"],
   ["reference"]
 ]
