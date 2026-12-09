@@ -27,18 +27,7 @@
   <code>gap</code> works well for this.
 </p>
 <p>
-  All styles are inside
-  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer"
-    ><code>@layer candy</code></a
-  >, so any CSS you write outside a layer overrides them, no matter how specific
-  the selectors are. That's handy for small tweaks, but broad rules like
-  <code>a { text-decoration: none }</code> or a CSS reset will override
-  <b class="x-logo">candy.css</b> too.
-</p>
-<p>
-  To avoid that, put your own CSS in layers. Declare the order before loading
-  <b class="x-logo">candy.css</b>, like
-  <code>@layer reset, candy, site;</code>, so your reset goes underneath
-  <b class="x-logo">candy.css</b> and your site's styles go on top. This starter
-  page shows how:
+  All styles are inside <code>@layer candy</code>. If you use a CSS reset or
+  write your own layers, read <a href="#layers">Layers</a> first, since the
+  order you load things in matters. This starter page shows how:
 </p>

@@ -21,25 +21,6 @@ const inventory = [
   ["Macaron", "Cookies", 60, "$1.75"],
 ];
 
-function icon(size, paths) {
-  return html`
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="${size}"
-      height="${size}"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      ${paths}
-    </svg>
-  `;
-}
-
 export default function () {
   return html`
     <main class="x-main">
@@ -445,24 +426,33 @@ export default function () {
               <hr class="candy-divider" />
               <div class="x-chat-composer candy-surface">
                 <div class="x-chat-send">
-                  <input
-                    type="text"
+                  <textarea
                     name="chat-message"
                     aria-label="Message"
                     placeholder="Write a message…"
-                    class="candy-input"
-                  />
-                  <button class="candy-button candy-button--primary">
-                    ${icon(
-                      20,
-                      html`
-                        <path
-                          d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
-                        />
-                        <path d="m21.854 2.147-10.94 10.939" />
-                      `,
-                    )}
-                    Send
+                    class="candy-input candy-input--autosize"
+                  ></textarea>
+                  <button
+                    class="candy-button candy-button--primary candy-button--icon"
+                    aria-label="Send"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M22 12H6" />
+                      <path
+                        d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z"
+                      />
+                    </svg>
                   </button>
                 </div>
               </div>

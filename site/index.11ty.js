@@ -1,4 +1,4 @@
-import { codeBlock, siteCopyright } from "./_lib/components.js";
+import { siteCopyright } from "./_lib/components.js";
 import { getCssSize } from "./_lib/css-size.js";
 import { html } from "./_lib/html.js";
 
@@ -95,9 +95,12 @@ export default async function () {
                 Download
                 <a download href="/candy.css">candy.css</a>
                 (${cssSize.raw}, or ${cssSize.brotli} compressed with brotli)
-                and use a <code>&lt;link&gt;</code> tag:
+                and load it after a file that sets your layer order:
               </p>
-              ${codeBlock("html", `<link rel="stylesheet" href="candy.css" />`)}
+              <pre class="candy-pre language-html">
+&lt;link rel="stylesheet" href="layers.css" />
+&lt;link rel="stylesheet" href="candy.css" /></pre
+              >
               <p>
                 <small>
                   Please serve it from your own site instead of linking to this
@@ -117,13 +120,26 @@ export default async function () {
                 tool that can load CSS from npm packages:
               </p>
               <pre>npm install @wavebeem/candy-css</pre>
-              <p>Then load the CSS through your JavaScript:</p>
-              ${codeBlock(
-                "javascript",
-                `import "@wavebeem/candy-css/candy.css";`,
-              )}
+              <p>
+                Then import it from your main CSS file, after a file that sets
+                your layer order:
+              </p>
+              <pre class="candy-pre language-css">
+@import "./layers.css";
+@import "@wavebeem/candy-css/candy.css";</pre
+              >
             </div>
           </div>
+        </div>
+        <div class="candy-prose">
+          <p>
+            <code>layers.css</code> is one line, like
+            <code>@layer reset, candy, site;</code>, so your CSS reset goes
+            underneath <b class="x-logo">candy.css</b> and your styles go on
+            top. See <a href="/docs/#layers">Layers</a> for why it needs its own
+            file. If you use Next.js, read that section closely, since it moves
+            CSS around in ways that break the usual shortcuts.
+          </p>
         </div>
       </section>
 

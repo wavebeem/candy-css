@@ -36,7 +36,9 @@
   }
 
   .candy-button--icon {
-    padding: minus-border($space-medium);
+    padding: 0;
+    block-size: calc(1lh + 2 * #{$space-medium});
+    aspect-ratio: 1;
     flex-shrink: 0;
   }
 }

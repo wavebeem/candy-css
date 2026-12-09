@@ -1,4 +1,4 @@
-import { codeBlock, siteCopyright } from "../_lib/components.js";
+import { siteCopyright } from "../_lib/components.js";
 import { html } from "../_lib/html.js";
 import { loadSections } from "./sections.js";
 
@@ -19,7 +19,7 @@ function renderExample(example) {
     <div class="x-example">${{ unsafeHTML: example }}</div>
     <details class="candy-disclosure x-show-code">
       <summary>Show code</summary>
-      ${codeBlock("html", example)}
+      <pre class="candy-pre language-html">${example}</pre>
     </details>
   `;
 }
@@ -28,7 +28,7 @@ function renderHelper({ name, language, code }) {
   return html`
     <details class="candy-disclosure x-show-code">
       <summary>Show ${name}</summary>
-      ${codeBlock(language, code)}
+      <pre class="candy-pre language-${language}">${code}</pre>
     </details>
   `;
 }

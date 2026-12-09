@@ -154,7 +154,7 @@
   .token {
     font-weight: initial;
 
-    &:is(.tag, .selector, .keyword) {
+    &:is(.tag, .selector, .keyword, .rule) {
       font-weight: var(--candy-label-font-weight);
       color: var(--candy-color-accent-strong);
     }
@@ -515,11 +515,13 @@
 
   .x-chat-send {
     display: flex;
+    align-items: end;
     gap: var(--candy-space-medium);
 
     & > .candy-input {
       flex: auto;
       min-inline-size: 0;
+      min-block-size: unset;
     }
   }
 

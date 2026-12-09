@@ -1,4 +1,3 @@
-import Prism from "prismjs";
 import { buildDate } from "./build-date.js";
 import { html } from "./html.js";
 
@@ -39,10 +38,4 @@ export function siteCopyright() {
       <a href="https://www.wavebeem.com" class="candy-link">wavebeem</a>
     </div>
   `;
-}
-
-export function codeBlock(language, code) {
-  return html`<pre class="candy-pre language-${language}"><code>${{
-    unsafeHTML: Prism.highlight(code, Prism.languages[language], language),
-  }}</code></pre>`;
 }
