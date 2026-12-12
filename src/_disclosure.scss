@@ -1,0 +1,73 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._disclosure {
+  .candy-disclosure > summary {
+    @include label;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: $space-medium;
+    max-width: max-content;
+    color: $color-accent-strong;
+    border-radius: 2px;
+    user-select: none;
+
+    text-decoration-thickness: $underline-thickness;
+    text-underline-offset: $underline-offset;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+
+    &:active {
+      text-decoration-line: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent-strong;
+      outline-offset: 1px;
+    }
+  }
+
+  .candy-accordion > details {
+    & + details {
+      border-top: 1px solid $color-divider;
+    }
+
+    & > summary {
+      @include label;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $space-medium;
+      padding: $space-medium $space-large;
+      user-select: none;
+    }
+
+    &[open]::details-content {
+      padding: $space-medium $space-large;
+    }
+  }
+
+  .candy-accordion--flush > details[open]::details-content {
+    padding: 0;
+  }
+
+  :is(.candy-disclosure, .candy-accordion > details) {
+    & > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    & > summary::after {
+      @include disclosure-arrow;
+    }
+
+    &[open] > summary::after {
+      rotate: 180deg;
+    }
+  }
+}

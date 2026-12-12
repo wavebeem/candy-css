@@ -1,0 +1,51 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._input {
+  .candy-field {
+    @include label;
+    display: flex;
+    flex-direction: column;
+    gap: $space-small;
+  }
+
+  .candy-input {
+    @include font-reset;
+    @include input;
+
+    box-sizing: border-box;
+    color: $color-text;
+    padding: minus-border($space-medium) $space-medium;
+    border-radius: $radius-small;
+
+    &:is(textarea) {
+      resize: none;
+    }
+
+    &#{$disabled} {
+      @include disabled;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &::placeholder {
+      opacity: unset;
+      color: $color-text-muted;
+    }
+
+    &.candy-input--autosize {
+      field-sizing: content;
+      min-block-size: calc(
+        #{"attr(rows type(<number>), 2)"} * 1lh + 2 * $space-medium
+      );
+      max-block-size: 100dvh;
+    }
+
+    &::selection {
+      background: $color-accent;
+      color: $color-accent-text;
+    }
+  }
+}

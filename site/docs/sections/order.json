@@ -1,0 +1,10 @@
+[
+  ["introduction", "layers", "theming"],
+  ["buttons", "inputs", "selects", "checkboxes"],
+  ["cards", "tables", "disclosures"],
+  ["text", "typography"],
+  ["borders", "svg"],
+  ["focus"],
+  ["upgrading", "versioning"],
+  ["reference"]
+]

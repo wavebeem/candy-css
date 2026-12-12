@@ -1,0 +1,57 @@
+<h2>Layers</h2>
+<p>
+  All of <b class="x-logo">candy.css</b> is inside <code>@layer candy</code>.
+  <strong
+    >CSS outside a layer always beats CSS inside one, no matter which loads
+    first.</strong
+  >
+  So your styles override <b class="x-logo">candy.css</b> no matter how specific
+  its selectors are. That's handy for small tweaks, but a CSS reset or a broad
+  rule like <code>a { text-decoration: none }</code> will override it too.
+</p>
+<p>
+  If you haven't used layers before, I recommend reading
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer"
+    >MDN's page on <code>@layer</code></a
+  >
+  first. This section only covers what you need for
+  <b class="x-logo">candy.css</b>.
+</p>
+<p>
+  To avoid that, put your own CSS in layers, and start it with an
+  <code>@layer</code> statement that includes <code>candy</code>:
+</p>
+<pre class="candy-pre language-css">
+/* site.css */
+@layer reset, candy, site;
+
+@layer reset {
+  /* Your CSS reset */
+}
+
+@layer site {
+  /* Your styles */
+}</pre>
+<p>Then load <b class="x-logo">candy.css</b> after your CSS:</p>
+<pre class="candy-pre language-html">
+&lt;link rel="stylesheet" href="site.css" />
+&lt;link rel="stylesheet" href="candy.css" /></pre>
+<p>
+  With Vite, Next.js, or another build tool, import both from JavaScript in the
+  same order. In Next.js, that's your root layout.
+</p>
+<pre class="candy-pre language-js">
+import "./site.css";
+import "@wavebeem/candy-css/candy.css";</pre>
+<p>
+  Order matters because a layer's position is set the first time any CSS
+  mentions it, and nothing can move it after that. If your
+  <code>@layer</code> statement leaves out <code>candy</code>,
+  <b class="x-logo">candy.css</b> adds its layer on top of yours, and your
+  styles lose.
+</p>
+<p>
+  Load <b class="x-logo">candy.css</b> as its own file instead of using
+  <code>@import</code> inside your CSS. Some tools, including Next.js, move
+  imported CSS above your <code>@layer</code> statement.
+</p>

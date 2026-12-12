@@ -1,0 +1,129 @@
+@use "sass:math";
+@use "tokens" as *;
+@use "util" as *;
+
+$-choice-inner-size: 22;
+$-check-width: 18;
+$-check-height: 15;
+
+@function -fraction($part, $whole) {
+  @return math.percentage(math.div($part, $whole));
+}
+
+@function -check-point($x, $y) {
+  @return -fraction($x, $-check-width) -fraction($y, $-check-height);
+}
+
+@layer candy._choice {
+  .candy-choice {
+    @include label;
+
+    user-select: none;
+    box-sizing: border-box;
+    display: grid;
+    gap: $space-medium;
+    grid-template-columns: min-content 1fr;
+    align-items: center;
+    border-radius: $radius-medium;
+    padding: $space-small;
+    margin-inline: calc(-1 * $space-small);
+
+    &:has(:is(.candy-radio, .candy-checkbox)#{$disabled}) {
+      color: $color-text-muted;
+    }
+  }
+
+  :is(.candy-checkbox, .candy-radio) {
+    @include label;
+
+    --_candy-choice-fg: transparent;
+
+    appearance: none;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: 24px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    margin: 0;
+    margin-block-start: calc((1lh - 24px) / 2);
+    color: $color-text;
+    border: 1px solid transparent;
+
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      background: var(--_candy-choice-fg);
+    }
+
+    &:not(:checked, #{$disabled}) {
+      @include input;
+    }
+
+    &:checked:not(#{$disabled}) {
+      @include button($color-accent, $color-accent-border);
+      --_candy-choice-fg: #{$color-accent-text};
+      color: $color-accent-text;
+    }
+
+    &#{$disabled} {
+      @include disabled;
+
+      &:checked {
+        --_candy-choice-fg: #{$color-text-muted};
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+      box-shadow: inset 0 0 0 2px $color-background;
+    }
+
+    @media (forced-colors: active) {
+      &::before,
+      &::after {
+        forced-color-adjust: none;
+      }
+
+      &:checked:not(#{$disabled}) {
+        --_candy-choice-fg: CanvasText;
+      }
+
+      &#{$disabled}:checked {
+        --_candy-choice-fg: GrayText;
+      }
+    }
+  }
+
+  .candy-checkbox {
+    border-radius: $radius-small;
+    &::before {
+      width: -fraction($-check-width, $-choice-inner-size);
+      height: -fraction($-check-height, $-choice-inner-size);
+      clip-path: polygon(
+        -check-point(6, 14.5),
+        -check-point(18, 2.5),
+        -check-point(15.5, 0),
+        -check-point(6, 9.5),
+        -check-point(2.5, 6),
+        -check-point(0, 8.5)
+      );
+    }
+  }
+
+  .candy-radio {
+    border-radius: 50%;
+
+    &::before {
+      width: -fraction(10, $-choice-inner-size);
+      height: -fraction(10, $-choice-inner-size);
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}

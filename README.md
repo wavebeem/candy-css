@@ -1,24 +1,26 @@
 # candy.css
 
-Go to [candy.wavebeem.com](https://candy.wavebeem.com) for examples, documentation, and usage.
+Docs and examples are at [candy.wavebeem.com](https://candy.wavebeem.com).
 
 ## Development
 
-You can use npm to load candy.css on a local server.
+To run the docs site locally:
 
 ```
 $ npm install
-$ npm start
+$ npm run dev
 ```
 
-Edit `src/candy.css`. It's the only file that gets published to npm. Open your browser to the URL printed in your terminal.
+Open your browser to the URL printed in your terminal. Edit the Sass files in `src/`. Only the compiled `dist/candy.css` gets published to npm.
 
-> If you're unfamiliar with npm, you can [download the Node.js installer here](https://nodejs.org/en/download/) to get started with npm. Read more about [how to use npm here](https://docs.npmjs.com/about-npm/).
+> If you don't have npm, [install Node.js](https://nodejs.org/en/download/), which comes with it.
 
 ## Publishing
 
-You can use npm to publish a new version of candy.css.
+To publish a new version of candy.css:
 
 ```
-npm version X.Y.Z
+$ npm version X.Y.Z
 ```
+
+This runs the checks, bumps the version, pushes the commit and tag to GitHub, and publishes to npm.

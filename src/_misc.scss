@@ -1,0 +1,144 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._misc {
+  $hover-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 3%);
+  $active-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 6%);
+
+  :is(
+    .candy-choice:not(:has(#{$disabled})),
+    :is(
+      .candy-button,
+      .candy-select,
+      .candy-interactive,
+      .candy-accordion > details > summary
+    ):not(#{$disabled}, #{$placeholder-link})
+  ) {
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: $hover-tint;
+      }
+    }
+
+    &:active {
+      box-shadow: $active-tint;
+    }
+  }
+
+  .candy-button--primary:not(#{$disabled}):focus-visible {
+    $rings:
+      inset 0 0 0 2px $color-background,
+      0 0 0 3px $color-background;
+
+    box-shadow: $rings;
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: $rings, $hover-tint;
+      }
+    }
+
+    &:active {
+      box-shadow: $rings, $active-tint;
+    }
+  }
+
+  .candy-choice:not(:has(#{$disabled})):has(:focus-visible):not(:active) {
+    box-shadow: $hover-tint;
+  }
+
+  :where(.candy-interactive):focus-visible {
+    @include focus-ring;
+  }
+
+  :where(.candy-accordion > details > summary):focus-visible {
+    @include focus-ring-inset;
+  }
+
+  .candy-shadow {
+    @include shadow;
+  }
+
+  .candy-shadow--inset {
+    @include shadow-inset;
+  }
+
+  .candy-card {
+    box-sizing: border-box;
+    background: $color-surface;
+    border: 1px solid transparent;
+    padding: $space-large $space-large;
+    border-radius: $radius-large;
+  }
+
+  .candy-background {
+    background: $color-background;
+  }
+
+  .candy-surface {
+    background: $color-surface;
+  }
+
+  .candy-box {
+    box-sizing: border-box;
+    border: 1px solid $color-divider;
+  }
+
+  .candy-svg-fill {
+    fill: currentcolor;
+  }
+
+  .candy-svg-stroke {
+    stroke: currentcolor;
+  }
+
+  .candy-prose :where(hr),
+  .candy-divider {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid $color-divider;
+  }
+
+  .candy-prose :where(hr) {
+    margin: $space-medium 0;
+  }
+
+  .candy-prose :where(pre),
+  .candy-pre {
+    box-sizing: border-box;
+    background: $color-surface;
+    color: $color-text;
+    border: 1px solid transparent;
+    overflow-x: auto;
+    padding: $space-large $space-large;
+    border-radius: $radius-medium;
+  }
+
+  .candy-prose :where(:not(pre) > code),
+  .candy-code {
+    background: $color-surface;
+    color: light-dark(
+      hsl(from $color-text h min(calc(s * 2), 70) calc(l + 13)),
+      hsl(from $color-text h min(calc(s * 4), 70) calc(l - 8))
+    );
+    padding: calc(1em / 32) calc(1em / 16);
+    border-radius: calc(1em / 8);
+  }
+
+  :is(.candy-prose :where(a), .candy-link)
+    :is(.candy-prose :where(:not(pre) > code), .candy-code) {
+    color: inherit;
+  }
+
+  .candy-focus:focus-visible {
+    @include focus-ring;
+  }
+
+  .candy-focus--inset:focus-visible {
+    @include focus-ring-inset;
+  }
+
+  .candy-table-scroll:not(.candy-box):focus-visible {
+    outline-offset: 0;
+  }
+}

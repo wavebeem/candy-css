@@ -1,0 +1,85 @@
+<h2>Upgrading from v0.3</h2>
+<p>
+  Version 1.0 is a redesign. It has less color and no glossy textures, but it
+  keeps the Web 2.0 flavor: pill buttons, beveled edges, inset text fields, and
+  stripes. Sizing and spacing are more modern too.
+</p>
+<p>Here's what changed:</p>
+<ul>
+  <li>
+    If you use npm, import <code>@wavebeem/candy-css/candy.css</code> instead of
+    <code>@wavebeem/candy-css</code>.
+  </li>
+  <li>
+    All styles are inside <code>@layer candy</code>. See the
+    <a href="#introduction">introduction</a> for how that affects your CSS.
+  </li>
+  <li>
+    The numbered colors, such as <code>--candy-color-background1</code>, are
+    gone. Check the <a href="#reference">reference</a> for the new colors, and
+    see <a href="#theming">theming</a> for how to set them.
+  </li>
+  <li>
+    Component sizes, such as <code>--candy-button-radius</code> and
+    <code>--candy-card-padding-vertical</code>, are gone. Use
+    <code>--candy-space-*</code> and <code>--candy-radius-*</code> instead,
+    which apply to every component.
+  </li>
+  <li>
+    Modifier classes use <code>--</code> now, such as
+    <code>.candy-button--primary</code>.
+  </li>
+  <li>
+    Choices no longer support a separate <code>&lt;label&gt;</code> with
+    <code>id</code> and <code>for</code> attributes. Wrap the input inside a
+    <code>&lt;label class="candy-choice"&gt;</code> instead, or use
+    <code>.candy-checkbox</code> and <code>.candy-radio</code> on their own.
+  </li>
+  <li>
+    Fieldsets no longer have a border or padding, and their legend sits above
+    the content like a label. Choices have less padding and line up with the
+    edge of their container, so check any layouts that depended on the old
+    spacing.
+  </li>
+</ul>
+<p>These classes were renamed or removed:</p>
+<div tabindex="0" class="candy-box candy-focus candy-table-scroll">
+  <table class="candy-table">
+    <thead>
+      <tr>
+        <th>v0.3</th>
+        <th>v1.0</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.candy-primary</code></td>
+        <td><code>.candy-button--primary</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-texture-striped</code></td>
+        <td><code>.candy-striped</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-texture-*</code></td>
+        <td><code>.candy-background</code> or <code>.candy-surface</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-well</code></td>
+        <td><code>.candy-card</code> or <code>.candy-box</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-svg</code></td>
+        <td><code>.candy-svg-fill</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-scrollbar</code></td>
+        <td>Not needed, since <code>.candy-root</code> styles scrollbars</td>
+      </tr>
+      <tr>
+        <td><code>.candy-bright</code></td>
+        <td>Not needed, since text uses the bright color by default</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

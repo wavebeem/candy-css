@@ -1,0 +1,33 @@
+<h2>Introduction</h2>
+<p>
+  This page shows how to use <b class="x-logo">candy.css</b>, with code for
+  every example.
+</p>
+<p>
+  <a href="/">Download candy.css</a> and serve it from your own site, or install
+  it from npm. Please don't link to the copy on this site, since it changes with
+  every release.
+</p>
+<p>
+  Start by putting <code>.candy-root</code> on your <code>&lt;html&gt;</code>
+  element. It sets up the colors and custom properties that everything else
+  uses.
+</p>
+<p>
+  Every class in <b class="x-logo">candy.css</b> starts with
+  <code>candy-</code>, and every custom property starts with
+  <code>--candy-</code>, so you'll always know when you're using it. Classes
+  with <code>--</code> in their name are modifiers, which you add alongside the
+  class they modify, like
+  <code>class="candy-button candy-button--primary"</code>.
+</p>
+<p>
+  <b class="x-logo">candy.css</b> doesn't add margin around anything, except
+  inside <code>.candy-prose</code>, so spacing is up to you. Flex or grid
+  <code>gap</code> works well for this.
+</p>
+<p>
+  All styles are inside <code>@layer candy</code>. If you use a CSS reset or
+  write your own layers, read <a href="#layers">Layers</a> first, since the
+  order you load things in matters. This starter page shows how:
+</p>

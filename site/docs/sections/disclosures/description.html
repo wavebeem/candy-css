@@ -1,0 +1,29 @@
+<h2>Disclosures &amp; accordions</h2>
+<p>
+  Use <code>.candy-disclosure</code> on a <code>&lt;details&gt;</code> element
+  for a single toggle that looks like a link.
+</p>
+
+<p>
+  For a stack of <code>&lt;details&gt;</code> elements separated by dividers,
+  wrap them in <code>.candy-accordion</code>. Add <code>.candy-box</code> or
+  <code>.candy-surface</code> to the wrapper for a border or background.
+</p>
+
+<p>
+  Add <code>.candy-accordion--flush</code> to remove the padding around
+  accordion content, so things like full-width links can line up with the edges.
+</p>
+
+<p>
+  Give each <code>&lt;details&gt;</code> the same <code>name</code> attribute to
+  make an exclusive accordion, where opening one closes the others. That's built
+  into HTML, so it doesn't need JavaScript.
+</p>
+
+<p>
+  Accordion content trims the margins off its first and last elements. In
+  browsers without
+  <a href="https://caniuse.com/wf-margin-trim">margin-trim</a>, it only trims
+  the browser's default margins, not margins from your own CSS.
+</p>

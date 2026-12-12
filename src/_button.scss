@@ -1,0 +1,44 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._button {
+  .candy-button {
+    @include label;
+    @include button($color-control, $color-border);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-small;
+    color: $color-text;
+    text-decoration-line: none;
+    padding: minus-border($space-medium) $space-large;
+    border-radius: 128px;
+
+    &:is(#{$disabled}, #{$placeholder-link}) {
+      @include disabled;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  .candy-button--primary {
+    &:not(#{$disabled}, #{$placeholder-link}) {
+      @include button($color-accent, $color-accent-border);
+      color: $color-accent-text;
+
+      &:focus-visible {
+        box-shadow: inset 0 0 0 2px $color-background;
+      }
+    }
+  }
+
+  .candy-button--icon {
+    padding: 0;
+    block-size: calc(1lh + 2 * #{$space-medium});
+    aspect-ratio: 1;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,94 @@
+@layer candy._root {
+  .candy-root {
+    $hue-light: 77;
+    $hue-dark: 260;
+    $hue-accent-light: 109;
+    $hue-accent-dark: 289;
+
+    --candy-color-background: light-dark(
+      hsl(#{$hue-light} 0% 100%),
+      hsl(#{$hue-dark} 18% 8%)
+    );
+    --candy-color-surface: light-dark(
+      hsl(#{$hue-light} 42% 93%),
+      hsl(#{$hue-dark} 18% 13%)
+    );
+    --candy-color-control: light-dark(
+      hsl(#{$hue-light} 42% 95%),
+      hsl(#{$hue-dark} 18% 20%)
+    );
+
+    --candy-color-text: light-dark(
+      hsl(#{$hue-light} 30% 9%),
+      hsl(#{$hue-dark} 18% 93%)
+    );
+    --candy-color-text-muted: light-dark(
+      hsl(#{$hue-light} 10% 37%),
+      hsl(#{$hue-dark} 6% 60%)
+    );
+
+    --candy-color-border: light-dark(
+      hsl(#{$hue-light} 48% 36%),
+      hsl(#{$hue-dark} 14% 52%)
+    );
+    --candy-color-divider: light-dark(
+      hsl(#{$hue-light} 42% 80%),
+      hsl(#{$hue-dark} 14% 21%)
+    );
+    --candy-color-divider-strong: color-mix(
+      in oklab,
+      var(--candy-color-divider),
+      var(--candy-color-border)
+    );
+
+    --candy-color-accent: light-dark(
+      hsl(#{$hue-accent-light} 56% 62%),
+      hsl(#{$hue-accent-dark} 60% 40%)
+    );
+    --candy-color-accent-strong: light-dark(
+      hsl(#{$hue-accent-light} 56% 27%),
+      hsl(#{$hue-accent-dark} 60% 72%)
+    );
+    --candy-color-accent-border: light-dark(
+      hsl(#{$hue-accent-light} 56% 27%),
+      hsl(#{$hue-accent-dark} 60% 72%)
+    );
+    --candy-color-accent-text: light-dark(
+      hsl(#{$hue-accent-light} 56% 10%),
+      hsl(#{$hue-accent-dark} 100% 94%)
+    );
+
+    --candy-color-shadow: light-dark(
+      hsl(#{$hue-light} 70% 25%),
+      hsl(#{$hue-dark} 55% 3%)
+    );
+    --candy-space-small: 4px;
+    --candy-space-medium: 8px;
+    --candy-space-large: 16px;
+
+    --candy-radius-small: 4px;
+    --candy-radius-medium: 8px;
+    --candy-radius-large: 16px;
+
+    --candy-label-font-weight: 500;
+
+    --candy-underline-offset: 0.2em;
+    --candy-underline-thickness: 0.5px;
+
+    --candy-striped-size: 4px;
+
+    color-scheme: light dark;
+    accent-color: var(--candy-color-accent-strong);
+    scrollbar-color: var(--candy-color-border) transparent;
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
+  }
+
+  .candy-root ::selection {
+    background: light-dark(
+      hsl(from var(--candy-color-accent) h s 74),
+      hsl(from var(--candy-color-accent) h s 25)
+    );
+    color: var(--candy-color-text);
+  }
+}
