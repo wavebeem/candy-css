@@ -25,4 +25,5 @@ $label-font-weight: var(--candy-label-font-weight);
 $underline-offset: var(--candy-underline-offset);
 $underline-thickness: var(--candy-underline-thickness);
 
-$disabled: ':is(:disabled, [aria-disabled="true"])';
+$disabled: ':is(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)';
+$placeholder-link: "a:not(:any-link)";

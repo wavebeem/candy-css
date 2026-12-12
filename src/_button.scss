@@ -1,7 +1,7 @@
 @use "tokens" as *;
 @use "util" as *;
 
-@layer candy.button {
+@layer candy._button {
   .candy-button {
     @include label;
     @include button($color-control, $color-border);
@@ -15,7 +15,7 @@
     padding: minus-border($space-medium) $space-large;
     border-radius: 128px;
 
-    &#{$disabled} {
+    &:is(#{$disabled}, #{$placeholder-link}) {
       @include disabled;
     }
 
@@ -25,7 +25,7 @@
   }
 
   .candy-button--primary {
-    &:not(#{$disabled}) {
+    &:not(#{$disabled}, #{$placeholder-link}) {
       @include button($color-accent, $color-accent-border);
       color: $color-accent-text;
 

@@ -1,7 +1,7 @@
 @use "tokens" as *;
 @use "util" as *;
 
-@layer candy.input {
+@layer candy._input {
   .candy-field {
     @include label;
     display: flex;

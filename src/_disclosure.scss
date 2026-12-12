@@ -1,7 +1,7 @@
 @use "tokens" as *;
 @use "util" as *;
 
-@layer candy.disclosure {
+@layer candy._disclosure {
   .candy-disclosure > summary {
     @include label;
     list-style: none;
@@ -50,17 +50,6 @@
 
     &[open]::details-content {
       padding: $space-medium $space-large;
-      margin-trim: block;
-    }
-
-    @supports not (margin-trim: block) {
-      & > summary + * {
-        margin-block-start: 0;
-      }
-
-      & > :not(summary):last-child {
-        margin-block-end: 0;
-      }
     }
   }
 

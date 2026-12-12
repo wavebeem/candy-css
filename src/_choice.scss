@@ -14,7 +14,7 @@ $-check-height: 15;
   @return -fraction($x, $-check-width) -fraction($y, $-check-height);
 }
 
-@layer candy.choice {
+@layer candy._choice {
   .candy-choice {
     @include label;
 

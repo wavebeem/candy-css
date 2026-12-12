@@ -1,3 +1,9 @@
+// Instructions:
+//
+//    $ npm add -D wawoff2
+//
+//    $ node font-to-woff2.mjs "fonts/*"
+//
 import fs from "node:fs/promises";
 import { compress } from "wawoff2";
 

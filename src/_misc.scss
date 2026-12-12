@@ -1,7 +1,7 @@
 @use "tokens" as *;
 @use "util" as *;
 
-@layer candy.misc {
+@layer candy._misc {
   $hover-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 3%);
   $active-tint: inset 0 0 0 100vmax rgb(from currentColor r g b / 6%);
 
@@ -12,7 +12,7 @@
       .candy-select,
       .candy-interactive,
       .candy-accordion > details > summary
-    ):not(#{$disabled})
+    ):not(#{$disabled}, #{$placeholder-link})
   ) {
     @media (hover: hover) {
       &:hover {
@@ -94,10 +94,9 @@
 
   .candy-prose :where(hr),
   .candy-divider {
-    box-sizing: border-box;
+    margin: 0;
     border: 0;
     border-top: 1px solid $color-divider;
-    margin: 0;
   }
 
   .candy-prose :where(hr) {

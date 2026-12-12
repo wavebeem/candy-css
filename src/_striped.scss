@@ -1,6 +1,6 @@
 @use "tokens" as *;
 
-@layer candy.striped {
+@layer candy._striped {
   .candy-striped {
     $size: var(--candy-striped-size);
 
