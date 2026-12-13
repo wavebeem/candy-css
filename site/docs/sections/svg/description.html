@@ -1,16 +1,15 @@
 <h2>Inline SVG</h2>
 <p>
-  SVG strokes default to <code>none</code> and fills default to black. If an
-  icon sets <code>stroke="currentColor"</code> or
-  <code>fill="currentColor"</code> on its <code>&lt;svg&gt;</code> element, it
-  already matches the current text color and doesn't need a class.
+  With properly written SVGs, you won't need this section at all. In case your
+  inline SVGs are missing <code>stroke="currentColor"</code> or
+  <code>fill="currentColor"</code>, you can add that with
+  <code>.candy-svg-stroke</code> and <code>.candy-svg-fill</code> respectively.
 </p>
 <p>
-  Otherwise, use <code>.candy-svg-stroke</code> or
-  <code>.candy-svg-fill</code> to set the <code>stroke</code> or
-  <code>fill</code> to <code>currentcolor</code>. They override attributes such
-  as <code>stroke="#000"</code> on the <code>&lt;svg&gt;</code> element, but not
-  attributes on the shapes inside it.
+  These classes go on the <code>&lt;svg&gt;</code> node itself and won't
+  override inline color attributes on its children. For that, you can target
+  those nodes and set their <code>fill</code> or <code>stroke</code> to
+  <code>inherit</code>.
 </p>
 <details class="candy-disclosure">
   <summary>Icon license</summary>

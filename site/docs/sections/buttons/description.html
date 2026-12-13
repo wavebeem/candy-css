@@ -1,12 +1,35 @@
 <h2>Buttons</h2>
 <p>
-  Use <code>.candy-button</code> to make an element look like a button. It's
-  meant for <code>&lt;button&gt;</code> tags, but it works on
-  <code>&lt;a&gt;</code> tags too.
+  Buttons are the bread and butter of interactivity in
+  <b class="x-logo">candy.css</b>, and the whole reason I started building the
+  library.
 </p>
-<p>For a primary button, add <code>.candy-button--primary</code> too.</p>
 <p>
-  For a circular button with only an icon inside, add
-  <code>.candy-button--icon</code> and put an <code>aria-label</code> on the
-  button.
+  Put <code>.candy-button</code> on any interactive markup (particularly
+  <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code>) to get a basic button.
+  Add the modifier <code>.candy-button--primary</code> to use the theme's accent
+  color.
+</p>
+<p>
+  Adding <code>.candy-button--icon</code> forces the element to display as a
+  circle, perfect for an <code>&lt;svg&gt;</code> child.
+</p>
+<p>
+  Buttons don't size their <code>&lt;svg&gt;</code> children. To resize the
+  button, override <code>height</code>. Buttons use
+  <code>aspect-ratio: 1</code>, so <code>width</code> usually follows
+  automatically from <code>height</code>.
+</p>
+<p>
+  Don't forget to add
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label"
+    >aria-label</a
+  >
+  for a11y and
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title"
+    >title</a
+  >
+  for desktop users.
 </p>

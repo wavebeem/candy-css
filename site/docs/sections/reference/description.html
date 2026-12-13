@@ -1,343 +1,351 @@
 <h2>Reference</h2>
-
-<p>Every class and custom property in <b class="x-logo">candy.css</b>.</p>
-
 <h3>Classes</h3>
-
 <div tabindex="0" class="candy-box candy-focus candy-table-scroll">
   <table class="candy-table x-table-reference">
     <thead>
       <tr>
-        <th>Name</th>
+        <th>Class</th>
         <th>Description</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>.candy-root</code></td>
-        <td>The root element; sets the page colors and custom properties</td>
+        <td>root element, page colors, custom properties</td>
       </tr>
       <tr>
         <td><code>.candy-button</code></td>
-        <td>Buttons, and links that look like buttons</td>
+        <td>buttons, links that look like buttons</td>
       </tr>
       <tr>
         <td><code>.candy-button--primary</code></td>
-        <td>Primary buttons, used with <code>.candy-button</code></td>
+        <td>buttons that need greater attention</td>
       </tr>
       <tr>
         <td><code>.candy-button--icon</code></td>
-        <td>Icon-only buttons, used with <code>.candy-button</code></td>
+        <td>icon-only buttons</td>
       </tr>
       <tr>
         <td><code>.candy-input</code></td>
-        <td>Text inputs and text areas</td>
+        <td>text inputs and textareas</td>
       </tr>
       <tr>
         <td><code>.candy-field</code></td>
-        <td>A wrapper for an input and its label</td>
+        <td>wrapper for input + label</td>
       </tr>
       <tr>
         <td><code>.candy-input--autosize</code></td>
-        <td>Text areas that grow with their content</td>
-      </tr>
-      <tr>
-        <td><code>.candy-select</code></td>
-        <td><code>&lt;select&gt;</code> dropdowns</td>
-      </tr>
-      <tr>
-        <td><code>.candy-choice</code></td>
-        <td>A label wrapping a checkbox or radio button</td>
-      </tr>
-      <tr>
-        <td><code>.candy-checkbox</code></td>
-        <td>Checkboxes</td>
-      </tr>
-      <tr>
-        <td><code>.candy-radio</code></td>
-        <td>Radio buttons</td>
-      </tr>
-      <tr>
-        <td><code>.candy-table</code></td>
-        <td>Tables</td>
-      </tr>
-      <tr>
-        <td><code>.candy-table-scroll</code></td>
-        <td>A wrapper that makes wide tables scroll</td>
-      </tr>
-      <tr>
-        <td><code>.candy-table--sticky</code></td>
-        <td>Header and footer rows that stay visible while scrolling</td>
-      </tr>
-      <tr>
-        <td><code>.candy-table--sticky-start</code></td>
-        <td>A first column that stays visible while scrolling sideways</td>
-      </tr>
-      <tr>
-        <td><code>.candy-table-numeric</code></td>
-        <td>
-          Number cells, or a whole table of them: right-aligned with lined-up
-          digits
-        </td>
-      </tr>
-      <tr>
-        <td><code>.candy-tabular-nums</code></td>
-        <td>Lined-up digits anywhere, without changing alignment</td>
-      </tr>
-      <tr>
-        <td><code>.candy-card</code></td>
-        <td>A padded, rounded container</td>
-      </tr>
-      <tr>
-        <td><code>.candy-background</code></td>
-        <td>A fill in the page background color</td>
-      </tr>
-      <tr>
-        <td><code>.candy-surface</code></td>
-        <td>A fill in the surface color</td>
-      </tr>
-      <tr>
-        <td><code>.candy-striped</code></td>
-        <td>A fill with diagonal stripes</td>
-      </tr>
-      <tr>
-        <td><code>.candy-box</code></td>
-        <td>A thin border around an element</td>
-      </tr>
-      <tr>
-        <td><code>.candy-divider</code></td>
-        <td>A line between sections, like <code>&lt;hr&gt;</code></td>
-      </tr>
-      <tr>
-        <td><code>.candy-shadow</code></td>
-        <td>A shadow that lifts an element above the page</td>
-      </tr>
-      <tr>
-        <td><code>.candy-shadow--inset</code></td>
-        <td>An inset shadow that sinks an element into the page</td>
-      </tr>
-      <tr>
-        <td><code>.candy-fieldset</code></td>
-        <td><code>&lt;fieldset&gt;</code> elements</td>
-      </tr>
-      <tr>
-        <td><code>.candy-legend</code></td>
-        <td><code>&lt;legend&gt;</code> elements</td>
-      </tr>
-      <tr>
-        <td><code>.candy-disclosure</code></td>
-        <td>A <code>&lt;details&gt;</code> element with a link-style toggle</td>
-      </tr>
-      <tr>
-        <td><code>.candy-accordion</code></td>
-        <td>A stack of <code>&lt;details&gt;</code> elements</td>
-      </tr>
-      <tr>
-        <td><code>.candy-accordion--flush</code></td>
-        <td>Accordion content without padding</td>
-      </tr>
-      <tr>
-        <td><code>.candy-svg-stroke</code></td>
-        <td>Inline SVG strokes that match the text color</td>
-      </tr>
-      <tr>
-        <td><code>.candy-svg-fill</code></td>
-        <td>Inline SVG fills that match the text color</td>
-      </tr>
-      <tr>
-        <td><code>.candy-pre</code></td>
-        <td>Multiline code blocks</td>
-      </tr>
-      <tr>
-        <td><code>.candy-code</code></td>
-        <td>Inline code</td>
-      </tr>
-      <tr>
-        <td><code>.candy-link</code></td>
-        <td>Links that are always underlined</td>
-      </tr>
-      <tr>
-        <td><code>.candy-link--quiet</code></td>
-        <td>Links that are underlined on hover, such as in menus</td>
-      </tr>
-      <tr>
-        <td><code>.candy-link--plain</code></td>
-        <td>Like <code>.candy-link--quiet</code>, in the text color</td>
-      </tr>
-      <tr>
-        <td><code>.candy-prose</code></td>
-        <td>A wrapper that styles links, code, and dividers inside it</td>
+        <td>textarea that grows</td>
       </tr>
       <tr>
         <td><code>.candy-label</code></td>
-        <td>Text in the same weight as labels and buttons</td>
+        <td>label / button font weight</td>
+      </tr>
+      <tr>
+        <td><code>.candy-select</code></td>
+        <td>select element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-choice</code></td>
+        <td>label wrapping a checkbox / radio</td>
+      </tr>
+      <tr>
+        <td><code>.candy-checkbox</code></td>
+        <td>checkboxes</td>
+      </tr>
+      <tr>
+        <td><code>.candy-radio</code></td>
+        <td>radio buttons</td>
+      </tr>
+      <tr>
+        <td><code>.candy-fieldset</code></td>
+        <td>fieldset element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-legend</code></td>
+        <td>legend element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-table</code></td>
+        <td>table element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-table-scroll</code></td>
+        <td>wrapper, allows table scrolling and sticky</td>
+      </tr>
+      <tr>
+        <td><code>.candy-table--sticky</code></td>
+        <td>header/footer stay visible</td>
+      </tr>
+      <tr>
+        <td><code>.candy-table--sticky-start</code></td>
+        <td>first column stays visible</td>
+      </tr>
+      <tr>
+        <td><code>.candy-table-numeric</code></td>
+        <td>right-aligned, lined-up digits</td>
+      </tr>
+      <tr>
+        <td><code>.candy-tabular-nums</code></td>
+        <td>just lined-up digits, works outside of tables too</td>
+      </tr>
+      <tr>
+        <td><code>.candy-card</code></td>
+        <td>padded rounded container with surface fill by default</td>
+      </tr>
+      <tr>
+        <td><code>.candy-background</code></td>
+        <td>page background fill</td>
+      </tr>
+      <tr>
+        <td><code>.candy-surface</code></td>
+        <td>surface fill</td>
+      </tr>
+      <tr>
+        <td><code>.candy-striped</code></td>
+        <td>striped fill</td>
+      </tr>
+      <tr>
+        <td><code>.candy-box</code></td>
+        <td>subtle border on all sides</td>
+      </tr>
+      <tr>
+        <td><code>.candy-divider</code></td>
+        <td>hr element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-shadow</code></td>
+        <td>raises element above surroundings</td>
+      </tr>
+      <tr>
+        <td><code>.candy-shadow-inset</code></td>
+        <td>lowers element below surroundings</td>
+      </tr>
+      <tr>
+        <td><code>.candy-disclosure</code></td>
+        <td>details element with link-style toggle</td>
+      </tr>
+      <tr>
+        <td><code>.candy-accordion</code></td>
+        <td>stack of details elements</td>
+      </tr>
+      <tr>
+        <td><code>.candy-accordion--flush</code></td>
+        <td>remove content padding for accordion</td>
+      </tr>
+      <tr>
+        <td><code>.candy-svg-stroke</code></td>
+        <td>SVG stroke, match text color</td>
+      </tr>
+      <tr>
+        <td><code>.candy-svg-fill</code></td>
+        <td>SVG fill, match text color</td>
+      </tr>
+      <tr>
+        <td><code>.candy-pre</code></td>
+        <td>code blocks, pre element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-code</code></td>
+        <td>inline code, code element</td>
+      </tr>
+      <tr>
+        <td><code>.candy-link</code></td>
+        <td>link, always underlined, accent strong color</td>
+      </tr>
+      <tr>
+        <td><code>.candy-link--quiet</code></td>
+        <td>link, accent strong color, underline on hover</td>
+      </tr>
+      <tr>
+        <td><code>.candy-link--plain</code></td>
+        <td>link, regular text color, underline on hover</td>
+      </tr>
+      <tr>
+        <td><code>.candy-prose</code></td>
+        <td>
+          styles links, code, dividers, tables inside without additional
+          <b class="x-logo">candy.css</b> classes
+        </td>
       </tr>
       <tr>
         <td><code>.candy-interactive</code></td>
-        <td>Hover and active effects on your own elements</td>
+        <td>hover and press effects</td>
       </tr>
       <tr>
         <td><code>.candy-focus</code></td>
-        <td>A focus ring on your own elements</td>
+        <td>focus ring</td>
       </tr>
       <tr>
         <td><code>.candy-focus--inset</code></td>
-        <td>A focus ring drawn inside the element</td>
+        <td>focus ring inside</td>
       </tr>
     </tbody>
   </table>
 </div>
-
 <h3>Colors</h3>
-
 <p>
-  <code>.candy-root</code> sets every custom property below. It also sets the
-  page background and text color, <code>accent-color</code> for native form
-  controls, <code>scrollbar-color</code>, and the text selection color.
+  All of these colors are set on <code>.candy-root</code> using CSS
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"
+    >light-dark()</a
+  >
+  to allow theme switching. Also sets
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color"
+    >accent-color</a
+  >,
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-color"
+    >scrollbar-color</a
+  >, and
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection"
+    >::selection</a
+  >.
 </p>
-
+<p>
+  <code>color</code> and <code>background</code> are also set using
+  <code>var(--candy-color-text)</code> and
+  <code>var(--candy-color-background)</code> respectively.
+</p>
+<p>
+  Only override colors on elements with <code>.candy-root</code>. But you can
+  nest multiple <code>.candy-root</code> elements to make theme islands. Add
+  extra classes or attributes so you can target them.
+</p>
 <div tabindex="0" class="candy-box candy-focus candy-table-scroll">
   <table class="candy-table x-table-reference">
     <thead>
       <tr>
-        <th>Name</th>
+        <th>Color</th>
         <th>Description</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>--candy-color-background</code></td>
-        <td>The page background</td>
+        <td>page background</td>
       </tr>
       <tr>
         <td><code>--candy-color-surface</code></td>
-        <td>Quiet fills, such as cards, code blocks, and table headers</td>
+        <td>stronger fills (cards, code blocks, table headers)</td>
       </tr>
       <tr>
         <td><code>--candy-color-control</code></td>
-        <td>Buttons and selects</td>
+        <td>buttons, selects</td>
       </tr>
       <tr>
         <td><code>--candy-color-text</code></td>
-        <td>Text</td>
+        <td>
+          text (4.5:1 contrast against background and surface required, ideally
+          7:1 or higher)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-text-muted</code></td>
-        <td>Placeholders and disabled text</td>
+        <td>
+          placeholders, disabled text (4.5:1 contrast required against
+          background)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-border</code></td>
         <td>
-          The edges of controls, such as buttons and inputs, and scrollbar
-          thumbs
+          control borders, scrollbar thumbs (3:1 contrast required against
+          background and surface)
         </td>
       </tr>
       <tr>
         <td><code>--candy-color-divider</code></td>
-        <td>
-          Lines between content, such as boxes, accordions, and table rows, and
-          the edges of disabled controls
-        </td>
+        <td>lines between content, disabled control borders</td>
       </tr>
       <tr>
         <td><code>--candy-color-divider-strong</code></td>
         <td>
-          Edges between layers, such as table headers, nav bars, and elements
-          with a shadow. Defaults to an even mix of
-          <code>--candy-color-divider</code> and
-          <code>--candy-color-border</code>.
+          borders that establish hierarchy, especially when paired with shadows;
+          defaults to even mix of divider + border
         </td>
       </tr>
       <tr>
         <td><code>--candy-color-accent</code></td>
-        <td>Primary buttons and checked inputs</td>
+        <td>primary buttons, checked inputs</td>
       </tr>
       <tr>
         <td><code>--candy-color-accent-strong</code></td>
-        <td>Links, focus rings, and native controls like range sliders</td>
+        <td>
+          links, focus rings, native controls like range (4.5:1 contrast
+          required against background and surface)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-accent-border</code></td>
-        <td>The edges of accent-colored controls</td>
+        <td>borders of accent controls</td>
       </tr>
       <tr>
         <td><code>--candy-color-accent-text</code></td>
-        <td>Text on accent-colored controls</td>
+        <td>
+          text on accent controls (4.5:1 contrast required against accent)
+        </td>
       </tr>
       <tr>
         <td><code>--candy-color-shadow</code></td>
-        <td>Shadows</td>
+        <td>shadows</td>
       </tr>
     </tbody>
   </table>
 </div>
-
-<p>
-  <small>
-    <code>.candy-root</code> sets <code>color-scheme: light dark</code>, and
-    every color uses <code>light-dark()</code>, so colors switch automatically
-    with the light or dark mode setting on the device.
-  </small>
-</p>
-
 <h3>Sizes</h3>
-
 <div tabindex="0" class="candy-box candy-focus candy-table-scroll">
   <table class="candy-table x-table-reference">
     <thead>
       <tr>
-        <th>Name</th>
+        <th>Size</th>
         <th>Description</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>--candy-space-small</code></td>
-        <td>Tight gaps, such as between a label and its input</td>
+        <td>label to input spacing</td>
       </tr>
       <tr>
         <td><code>--candy-space-medium</code></td>
-        <td>
-          Padding inside inputs and table cells, and gaps between a checkbox and
-          its label
-        </td>
+        <td>input &amp; table cell padding, checkbox to label gap</td>
       </tr>
       <tr>
         <td><code>--candy-space-large</code></td>
         <td>
-          Padding inside cards and code blocks, and the sides of buttons and
-          table cells
+          card &amp; code block padding, sides of buttons &amp; table cells
         </td>
       </tr>
       <tr>
         <td><code>--candy-radius-small</code></td>
-        <td>
-          Corners of small controls, such as inputs, selects, and checkboxes
-        </td>
+        <td>small controls (inputs, selects, checkboxes)</td>
       </tr>
       <tr>
         <td><code>--candy-radius-medium</code></td>
-        <td>Corners of medium containers, such as code blocks and choices</td>
+        <td>medium containers (code blocks, choices)</td>
       </tr>
       <tr>
         <td><code>--candy-radius-large</code></td>
-        <td>Corners of large containers, such as cards</td>
+        <td>large containers (cards)</td>
       </tr>
       <tr>
         <td><code>--candy-label-font-weight</code></td>
-        <td>Labels, buttons, and table headers</td>
+        <td>labels, buttons, table headers</td>
       </tr>
       <tr>
         <td><code>--candy-underline-offset</code></td>
-        <td>The gap between links and their underlines</td>
+        <td>gap between link and underline</td>
       </tr>
       <tr>
         <td><code>--candy-underline-thickness</code></td>
-        <td>The thickness of link underlines</td>
+        <td>underline thickness</td>
       </tr>
       <tr>
         <td><code>--candy-striped-size</code></td>
-        <td>The stripe width of <code>.candy-striped</code></td>
+        <td>stripe width of <code>.candy-striped</code></td>
       </tr>
     </tbody>
   </table>

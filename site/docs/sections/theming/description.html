@@ -1,32 +1,37 @@
 <h2>Theming</h2>
 <p>
-  To recolor everything, override the colors in the
-  <a href="#reference">reference</a>. Give each one a light and a dark value
-  with <code>light-dark()</code>, like
-  <code>--candy-color-accent: light-dark(#c00, #f88)</code>. A plain color is
-  used in both light and dark mode.
+  <b class="x-logo">candy.css</b> follows the user's light or dark mode
+  preferences, by setting
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme"
+    >color-scheme</a
+  >
+  to <code>light dark</code> on <code>.candy-root</code>. If your app only
+  supports one of those themes (or you control it via JS), set
+  <code>color-scheme: only light</code> or
+  <code>color-scheme: only dark</code> on <code>.candy-root</code>.
 </p>
 <p>
-  Expect to hand-tune each color. The same lightness looks brighter in some hues
-  than others.
+  Light mode is green and dark mode is purple. Make your own themes by
+  overriding the <code>--candy-color-*</code> family of variables with a
+  <code>.candy-root</code> selector. See the
+  <a href="/examples/">examples</a> page for more themes in action. If you keep
+  <code>color-scheme: light dark</code> for automatic light/dark mode, then you
+  need to define your colors using
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"
+    >light-dark()</a
+  >.
 </p>
 <p>
-  The accent colors aren't derived from each other. If you change
-  <code>--candy-color-accent</code>, change
-  <code>--candy-color-accent-strong</code>,
-  <code>--candy-color-accent-border</code>, and
-  <code>--candy-color-accent-text</code> too.
+  <strong>Important:</strong> Color overrides and "theme islands" should only
+  happen on the <code>.candy-root</code> selector, because of how CSS custom
+  properties work. You can use theme islands by stacking selectors like
+  <code>.candy-root.theme-banana</code>.
 </p>
-<p>
-  <code>--candy-color-divider-strong</code> is a mix of
-  <code>--candy-color-divider</code> and <code>--candy-color-border</code>, so
-  you usually don't need to set it.
-</p>
-<p>
-  Colors switch automatically with the device's light or dark mode. To force
-  one, set <code>color-scheme: light</code> or <code>color-scheme: dark</code>.
-</p>
-<p>
-  Set these on the same element as <code>.candy-root</code>. To give part of the
-  page its own theme, add <code>.candy-root</code> to that element too.
-</p>
+<pre class="candy-pre language-html">
+&lt;!-- &lt;html class="candy-root"&gt; and such... --&gt;
+
+&lt;div&gt;REGULAR THEME&lt;/div&gt;
+
+&lt;div class="candy-root theme-banana"&gt;BANANA THEME&lt;/div&gt;</pre>

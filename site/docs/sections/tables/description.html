@@ -1,38 +1,34 @@
 <h2>Tables</h2>
-
 <p>
-  Use <code>.candy-table</code> on tables. It has no outer border, so add
-  <code>.candy-box</code> to the table or a wrapper if you want one. Use
-  <code>&lt;th&gt;</code> inside <code>&lt;tbody&gt;</code> for row headers.
+  Tables can be as simple as adding <code>.candy-table</code>, but I recommend a
+  more complex setup, since tables are a bit weird, and mobile users desperately
+  need them to scroll:
 </p>
-
-<ul>
-  <li>
-    <code>.candy-table-scroll</code> wraps a wide table so it scrolls sideways.
-    Add <code>tabindex="0"</code> and <code>.candy-focus</code> so keyboard
-    users can scroll it too. Don't use <code>.candy-focus--inset</code> here,
-    since sticky cells and scrollbars cover it. The table fills the wrapper;
-    give the wrapper <code>max-width: max-content</code> to keep a small table
-    compact.
-  </li>
-  <li>
-    <code>.candy-table--sticky</code> keeps the header and footer rows visible
-    while scrolling. Inside a scroll wrapper they stick to the wrapper, so give
-    it a <code>height</code> or <code>max-height</code>. If your page has its
-    own sticky header, set <code>top</code> on the header cells.
-  </li>
-  <li>
-    <code>.candy-table--sticky-start</code> keeps the first column visible while
-    scrolling sideways. Keep this column narrow, especially if you expect mobile
-    visitors.
-  </li>
-  <li>
-    <code>.candy-table-numeric</code> right-aligns cells and lines up their
-    digits. Put it on each cell in a column of numbers, including the header, or
-    on the whole table if every column is numeric.
-  </li>
-  <li>
-    <code>.candy-tabular-nums</code> lines up digits without changing alignment,
-    for values like dates, times, and IDs. It works outside tables too.
-  </li>
-</ul>
+<pre class="candy-pre language-html">
+&lt;div class="candy-table-scroll candy-focus" tabindex="0"&gt;
+  &lt;table class="candy-table"&gt;
+    &lt;!-- ... --&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+<p>
+  Some browsers won't allow focusing a non-interactive element with a scroll
+  area unless you add <code>tabindex="0"</code>, and you still need to add
+  <code>.candy-focus</code> yourself to get my focus styles.
+</p>
+<p>
+  For sticky headers/footers, add <code>.candy-table--sticky</code> to the table
+  itself, and for a sticky first column, add
+  <code>.candy-table--sticky-start</code>. Sticky headers require some kind of
+  height constraint on the <code>.candy-table-scroll</code> element, or the
+  table will just grow to fit all its content.
+</p>
+<p>
+  Put <code>.candy-tabular-nums</code> on any cell that displays numbers: it
+  makes every digit have the same width, so visual scanning is much easier.
+</p>
+<p>
+  Put <code>.candy-table-numeric</code> on every cell that should contain
+  right-aligned numbers. This also adds tabular numbers. You can put
+  <code>.candy-table-numeric</code> on the entire table if your table is all
+  numbers.
+</p>
