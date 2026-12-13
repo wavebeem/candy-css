@@ -4,3 +4,7 @@ node_modules
 src/_meta.scss
 dist
 _site
+*.zip
+*.tar
+*.tar.*
+*.tgz
