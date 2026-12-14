@@ -52,8 +52,8 @@
     "npm-check": "^6.0.1",
     "prettier": "3.10.1",
     "prismjs": "^1.30.0",
-    "sass": "^1.89.2",
-    "sharp": "^0.35.5"
+    "sass": "^1.109.0",
+    "sharp": "^0.35.6"
   },
   "publishConfig": {
     "access": "public",
