@@ -3,7 +3,7 @@
   border: 1px solid transparent;
   background:
     /* Primary fill */
-    linear-gradient(var(--candy-color-surface) 0 0)
+    radial-gradient(var(--candy-color-surface))
     padding-box,
 
     /* Border fill */

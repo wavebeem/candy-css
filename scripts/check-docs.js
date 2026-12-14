@@ -7,9 +7,16 @@ async function read(path) {
 
 const candyName = /(\.|--)candy-[\w-]+/g;
 
+const html = String.raw;
+
 const referencePath = "site/docs/sections/reference/description.html";
 const { document } = parseHTML(
-  `<!doctype html><html><body>${await read(`../${referencePath}`)}</body></html>`,
+  html`<!doctype html>
+    <html>
+      <body>
+        ${await read(`../${referencePath}`)}
+      </body>
+    </html>`,
 );
 const mentioned = new Set(document.body.textContent.match(candyName));
 
