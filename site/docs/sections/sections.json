@@ -16,14 +16,14 @@
     { "id": "disclosures", "title": "Disclosures & accordions" }
   ],
   [
-    { "id": "text", "title": "Text" },
+    { "id": "text", "title": "Text & links" },
     { "id": "typography", "title": "Typography" }
   ],
   [
     { "id": "borders", "title": "Borders & shadows" },
+    { "id": "focus", "title": "Focus & interactivity" },
     { "id": "svg", "title": "Inline SVG" }
   ],
-  [{ "id": "focus", "title": "Focus & interactivity" }],
   [
     { "id": "upgrading", "title": "Upgrading from v0.3" },
     { "id": "versioning", "title": "Versioning" }

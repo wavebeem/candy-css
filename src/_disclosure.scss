@@ -20,14 +20,17 @@
     @media (hover: hover) {
       &:hover {
         text-decoration-line: underline;
+        color: $hover-text;
       }
     }
 
     &:active {
       text-decoration-line: underline;
+      color: $color-accent-strong;
     }
 
     &:focus-visible {
+      color: $hover-text;
       outline: 2px solid $color-accent-strong;
       outline-offset: 1px;
     }

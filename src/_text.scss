@@ -17,6 +17,14 @@
     text-underline-offset: $underline-offset;
     text-decoration-line: underline;
 
+    &:hover {
+      color: $hover-text;
+    }
+
+    &:active {
+      color: $color-accent-strong;
+    }
+
     &:focus-visible {
       text-decoration-line: none;
       outline: 2px solid $color-accent-strong;

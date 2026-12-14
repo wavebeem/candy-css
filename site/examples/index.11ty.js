@@ -131,21 +131,22 @@ export default function () {
                   class="candy-checkbox"
                   type="checkbox"
                   name="weekly-menu"
-                  checked
-                />
-                <div>Subscribe me to the newsletter</div>
-              </label>
-              <label class="candy-choice">
-                <input
-                  class="candy-checkbox"
-                  type="checkbox"
-                  name="weekly-menu"
+                  autocomplete="off"
                   checked
                 />
                 <div>
                   I agree to the
                   <a class="candy-link" href="#">terms and conditions</a>
                 </div>
+              </label>
+              <label class="candy-choice">
+                <input
+                  class="candy-checkbox"
+                  type="checkbox"
+                  name="weekly-menu"
+                  autocomplete="off"
+                />
+                <div>Subscribe me to the newsletter</div>
               </label>
             </fieldset>
             <div class="x-flex-row-wrap">
@@ -188,7 +189,7 @@ export default function () {
                   value="express"
                   disabled
                 />
-                <div>Express delivery (sold out today)</div>
+                <div>Express delivery (not available)</div>
               </label>
             </fieldset>
             <label class="candy-field">
@@ -421,7 +422,7 @@ export default function () {
                   <div class="x-chat-message">see you there</div>
                 </div>
               </div>
-              <hr class="candy-divider" />
+              <!-- <hr class="candy-divider" /> -->
               <div class="x-chat-composer candy-surface">
                 <div class="x-chat-send">
                   <textarea

@@ -1,67 +1,45 @@
+$-hue-light: 80;
+$-hue-dark: 260;
+$-hue-accent-light: 110;
+$-hue-accent-dark: 290;
+
+@function -color-main($sl1, $sl2) {
+  @return light-dark(
+    #{"hsl(#{$-hue-light} #{$sl1})"},
+    #{"hsl(#{$-hue-dark} #{$sl2})"}
+  );
+}
+
+@function -color-accent($sl1, $sl2) {
+  @return light-dark(
+    #{"hsl(#{$-hue-accent-light} #{$sl1})"},
+    #{"hsl(#{$-hue-accent-dark} #{$sl2})"}
+  );
+}
+
 @layer candy._root {
   .candy-root {
-    $hue-light: 80;
-    $hue-dark: 260;
-    $hue-accent-light: 110;
-    $hue-accent-dark: 290;
+    --candy-color-background: #{-color-main(0% 100%, 18% 8%)};
+    --candy-color-surface: #{-color-main(42% 93%, 18% 13%)};
+    --candy-color-control: #{-color-main(42% 95%, 18% 20%)};
 
-    --candy-color-background: light-dark(
-      hsl(#{$hue-light} 0% 100%),
-      hsl(#{$hue-dark} 18% 8%)
-    );
-    --candy-color-surface: light-dark(
-      hsl(#{$hue-light} 42% 93%),
-      hsl(#{$hue-dark} 18% 13%)
-    );
-    --candy-color-control: light-dark(
-      hsl(#{$hue-light} 42% 95%),
-      hsl(#{$hue-dark} 18% 20%)
-    );
+    --candy-color-text: #{-color-main(30% 9%, 18% 93%)};
+    --candy-color-text-muted: #{-color-main(10% 37%, 6% 60%)};
 
-    --candy-color-text: light-dark(
-      hsl(#{$hue-light} 30% 9%),
-      hsl(#{$hue-dark} 18% 93%)
-    );
-    --candy-color-text-muted: light-dark(
-      hsl(#{$hue-light} 10% 37%),
-      hsl(#{$hue-dark} 6% 60%)
-    );
-
-    --candy-color-border: light-dark(
-      hsl(#{$hue-light} 48% 36%),
-      hsl(#{$hue-dark} 14% 46%)
-    );
-    --candy-color-divider: light-dark(
-      hsl(#{$hue-light} 42% 80%),
-      hsl(#{$hue-dark} 14% 21%)
-    );
+    --candy-color-border: #{-color-main(40% 42%, 14% 46%)};
+    --candy-color-divider: #{-color-main(40% 80%, 14% 21%)};
     --candy-color-divider-strong: color-mix(
       in oklab,
       var(--candy-color-divider),
       var(--candy-color-border)
     );
 
-    --candy-color-accent: light-dark(
-      hsl(#{$hue-accent-light} 56% 62%),
-      hsl(#{$hue-accent-dark} 60% 40%)
-    );
-    --candy-color-accent-strong: light-dark(
-      hsl(#{$hue-accent-light} 54% 32%),
-      hsl(#{$hue-accent-dark} 50% 62%)
-    );
-    --candy-color-accent-border: light-dark(
-      hsl(#{$hue-accent-light} 56% 27%),
-      hsl(#{$hue-accent-dark} 60% 67%)
-    );
-    --candy-color-accent-text: light-dark(
-      hsl(#{$hue-accent-light} 56% 10%),
-      hsl(#{$hue-accent-dark} 100% 94%)
-    );
+    --candy-color-accent: #{-color-accent(54% 62%, 60% 40%)};
+    --candy-color-accent-strong: #{-color-accent(54% 32%, 60% 67%)};
+    --candy-color-accent-border: #{-color-accent(54% 27%, 60% 67%)};
+    --candy-color-accent-text: #{-color-accent(54% 10%, 100% 94%)};
 
-    --candy-color-shadow: light-dark(
-      hsl(#{$hue-light} 70% 25%),
-      hsl(#{$hue-dark} 55% 3%)
-    );
+    --candy-color-shadow: #{-color-main(70% 25%, 55% 3%)};
 
     --candy-space-small: 4px;
     --candy-space-medium: 8px;

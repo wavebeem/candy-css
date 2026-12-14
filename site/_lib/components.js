@@ -34,7 +34,7 @@ export function siteNav() {
 export function siteCopyright() {
   return html`
     <div class="x-copyright">
-      &copy; ${buildDate.getFullYear()}
+      &copy; 2024&ndash;${buildDate.getFullYear()}
       <a href="https://www.wavebeem.com" class="candy-link">wavebeem</a>
     </div>
   `;

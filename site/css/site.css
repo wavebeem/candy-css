@@ -460,13 +460,14 @@
     flex-direction: column;
     gap: var(--candy-space-medium);
     padding: var(--candy-space-large);
+    background: var(--candy-color-surface);
   }
 
   .x-chat-run {
     display: flex;
     flex-direction: column;
     align-items: start;
-    gap: 2px;
+    gap: var(--candy-space-small);
 
     &:not(.x-chat-run--mine) > .x-chat-message {
       &:not(:first-child) {
@@ -483,8 +484,32 @@
     align-items: end;
 
     & > .x-chat-message {
-      background: var(--candy-color-accent-strong);
-      color: var(--candy-color-background);
+      --x-chat-shadow: light-dark(
+        color-mix(
+          in oklab,
+          var(--candy-color-accent),
+          var(--candy-color-divider-strong)
+        ),
+        transparent
+      );
+      --x-chat-highlight: light-dark(
+        transparent,
+        color-mix(
+          in oklab,
+          var(--candy-color-accent),
+          var(--candy-color-divider-strong)
+        )
+      );
+
+      background: color-mix(
+        in oklab,
+        var(--candy-color-accent),
+        var(--candy-color-surface)
+      );
+      color: var(--candy-color-text);
+      box-shadow:
+        inset 0 1px 0 0 var(--x-chat-highlight),
+        inset 0 -1px 0 0 var(--x-chat-shadow);
 
       &:not(:first-child) {
         border-start-end-radius: 2px;
@@ -497,10 +522,30 @@
   }
 
   .x-chat-message {
+    --x-chat-shadow: light-dark(
+      color-mix(
+        in oklab,
+        var(--candy-color-background),
+        var(--candy-color-divider-strong)
+      ),
+      transparent
+    );
+    --x-chat-highlight: light-dark(
+      transparent,
+      color-mix(
+        in oklab,
+        var(--candy-color-background),
+        var(--candy-color-divider-strong)
+      )
+    );
+
     max-inline-size: 80%;
     padding: var(--candy-space-medium) var(--candy-space-large);
     border-radius: var(--candy-radius-medium);
-    background: var(--candy-color-surface);
+    background: var(--candy-color-background);
+    box-shadow:
+      inset 0 1px 0 0 var(--x-chat-highlight),
+      inset 0 -1px 0 0 var(--x-chat-shadow);
   }
 
   .x-chat-composer {
@@ -593,10 +638,6 @@
   .x-demo-link {
     display: block;
     padding: 0.5rem 1rem;
-  }
-
-  .x-demo-link--rounded {
-    border-radius: 8px;
   }
 
   .x-demo-box {
