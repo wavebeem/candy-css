@@ -50,7 +50,7 @@ export default async function ({ title, content, stylesheets = [] }) {
         <meta property="og:title" content="candy.css" />
         <meta
           property="og:description"
-          content="Eye candy for your website: a CSS library inspired by Web 2.0"
+          content="Web 2.0 charm, modern CSS. Buttons you'll want to click."
         />
         <meta
           property="og:image"

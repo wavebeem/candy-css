@@ -2,14 +2,6 @@
 @use "util" as *;
 
 @layer candy._misc {
-  .candy-interactive {
-    @include interactive;
-  }
-
-  :where(.candy-interactive):focus-visible {
-    @include focus-ring;
-  }
-
   .candy-shadow {
     @include shadow;
   }
@@ -71,7 +63,6 @@
 
   .candy-prose :where(:not(pre) > code),
   .candy-code {
-    // background: $color-surface;
     background: color-mix(
       in oklab,
       $color-background 92%,
@@ -87,11 +78,19 @@
     color: inherit;
   }
 
-  .candy-focus:focus-visible {
+  .candy-interactive {
+    @include interactive;
+  }
+
+  :where(.candy-interactive) {
     @include focus-ring;
   }
 
-  .candy-focus--inset:focus-visible {
+  .candy-focus {
+    @include focus-ring;
+  }
+
+  .candy-focus--inset {
     @include focus-ring-inset;
   }
 }

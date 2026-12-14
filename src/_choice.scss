@@ -95,18 +95,13 @@ $-check-height: 15;
       color: $color-accent-text;
     }
 
-    &#{$disabled} {
-      @include disabled;
-
+    @include disabled {
       &:checked {
         --_candy-choice-fg: #{$color-text-muted};
       }
     }
 
-    &:focus-visible {
-      @include focus-ring;
-      box-shadow: inset 0 0 0 2px $color-background;
-    }
+    @include focus-ring;
 
     @media (forced-colors: active) {
       &::before {

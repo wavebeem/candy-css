@@ -35,18 +35,13 @@ $-padding-y: $space-medium;
     padding-right: calc(2 * $-padding-x + 2 * $-handle);
     border-radius: $radius-small;
 
-    &#{$disabled} {
-      @include disabled;
-
+    @include disabled {
       --_candy-select-handle-fg: #{$color-text-muted};
 
       background: $arrow;
     }
 
-    &:focus-visible {
-      @include focus-ring;
-    }
-
     @include interactive;
+    @include focus-ring;
   }
 }

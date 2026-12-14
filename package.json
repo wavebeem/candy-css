@@ -2,7 +2,7 @@
   "name": "@wavebeem/candy-css",
   "type": "module",
   "version": "0.4.0",
-  "description": "Eye candy for your website: a CSS library inspired by Web 2.0.",
+  "description": "Web 2.0 charm, modern CSS. Buttons you'll want to click.",
   "author": "Sage Fennel Mock <sage@wavebeem.com>",
   "license": "MIT",
   "bugs": {
@@ -35,14 +35,15 @@
     "url": "git+https://github.com/wavebeem/candy-css.git"
   },
   "keywords": [
+    "css-framework",
     "css",
+    "design-system",
+    "design",
     "front-end",
     "frontend",
-    "front end",
-    "design system",
-    "design",
+    "ui-library",
     "ui",
-    "ui library"
+    "web-2.0"
   ],
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

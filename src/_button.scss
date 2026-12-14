@@ -25,15 +25,9 @@
     //
     border-radius: 128px;
 
-    &:is(#{$disabled}, #{$placeholder-link}) {
-      @include disabled;
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
-
+    @include disabled;
     @include interactive;
+    @include focus-ring;
   }
 
   .candy-button--primary {
@@ -41,16 +35,6 @@
       @include button($color-accent, $color-accent-border);
 
       color: $color-accent-text;
-
-      &:focus-visible {
-        $rings:
-          inset 0 0 0 2px $color-background,
-          0 0 0 3px $color-background;
-
-        box-shadow: $rings;
-
-        @include interactive($rings);
-      }
     }
   }
 

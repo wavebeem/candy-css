@@ -52,11 +52,8 @@
       padding: $space-medium $space-large;
       user-select: none;
 
-      &:focus-visible {
-        @include focus-ring-inset;
-      }
-
       @include interactive;
+      @include focus-ring-inset;
     }
 
     &[open]::details-content {

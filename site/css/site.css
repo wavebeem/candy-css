@@ -140,11 +140,17 @@
   }
 
   :not(pre) > code {
-    font-size: 0.9em;
+    font-size: 0.85em;
+    /* A bit controversial, but I don't really want to add a JS "click to copy"
+    button right now. */
+    user-select: all;
   }
 
   pre {
     font-size: 0.875rem;
+    /* A bit controversial, but I don't really want to add a JS "click to copy"
+    button right now. */
+    user-select: all;
 
     @media (width >= 60rem) {
       font-size: 1rem;
@@ -506,7 +512,11 @@
         var(--candy-color-accent),
         var(--candy-color-surface)
       );
-      color: var(--candy-color-text);
+      color: color-mix(
+        in oklch,
+        oklch(from var(--candy-color-accent-text) none none h),
+        oklch(from var(--candy-color-text) l c none)
+      );
       box-shadow:
         inset 0 1px 0 0 var(--x-chat-highlight),
         inset 0 -1px 0 0 var(--x-chat-shadow);

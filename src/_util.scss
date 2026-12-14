@@ -72,11 +72,15 @@
 }
 
 @mixin disabled {
-  background: transparent;
-  transform: none;
-  box-shadow: none;
-  color: $color-text-muted;
-  border-color: $color-divider;
+  &:is(#{$disabled}, #{$placeholder-link}) {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    color: $color-text-muted;
+    border-color: $color-divider;
+
+    @content;
+  }
 }
 
 @mixin disclosure-arrow {
@@ -88,29 +92,31 @@
 }
 
 @mixin focus-ring {
-  outline: 3px solid $color-accent-strong;
-  outline-offset: -1px;
-  box-shadow: none;
+  &:focus-visible {
+    outline: 3px solid $color-accent-strong;
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 2px $color-background;
+  }
 }
 
 @mixin focus-ring-inset {
-  outline: 3px solid $color-accent-strong;
-  outline-offset: -3px;
-  box-shadow: none;
+  &:focus-visible {
+    outline: 3px solid $color-accent-strong;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 5px $color-background;
+  }
 }
 
-@mixin interactive($extra: null) {
-  &:not(#{$disabled}, #{$placeholder-link}) {
+@mixin interactive() {
+  &:where(:not(#{$disabled}, #{$placeholder-link})) {
     @media (hover: hover) {
       &:hover {
-        box-shadow: $extra, $hover-tint;
-        @content;
+        box-shadow: $hover-tint;
       }
     }
 
     &:active {
-      box-shadow: $extra, $active-tint;
-      @content;
+      box-shadow: $active-tint;
     }
   }
 }

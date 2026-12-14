@@ -27,13 +27,8 @@
     // don't rely on this feature that doesn't exist on mobile.
     resize: none;
 
-    &#{$disabled} {
-      @include disabled;
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
+    @include disabled;
+    @include focus-ring;
 
     &::placeholder {
       opacity: unset;
