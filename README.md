@@ -1,4 +1,11 @@
-# candy.css
+# CANDY.CSS
+
+_Web 2.0 charm, modern CSS. Buttons you'll want to click._
+
+- Just CSS, no JavaScript
+- Light and dark mode built in
+- Themeable with CSS custom properties
+- A few kilobytes compressed
 
 Docs and examples are at [candy.wavebeem.com](https://candy.wavebeem.com).
 
@@ -11,9 +18,7 @@ $ npm install
 $ npm run dev
 ```
 
-Open your browser to the URL printed in your terminal. Edit the Sass files in `src/`. Only the compiled `dist/candy.css` gets published to npm.
-
-> If you don't have npm, [install Node.js](https://nodejs.org/en/download/), which comes with it.
+Edit the Sass files in `src/`.
 
 ## Publishing
 
