@@ -1,0 +1,80 @@
+<p>
+  <b class="x-logo">candy.css</b> v1.0 is a substantial redesign of v0.3. The
+  signature glossy texture is gone (gasp)! In its place I used a simpler
+  gradient that's less visually distracting.
+</p>
+<p>
+  The biggest change: all styles are in <code>@layer candy</code>. And the JS
+  import path is now <code>@wavebeem/candy-css/candy.css</code>.
+</p>
+<p>
+  I redid the shadows, inspired by Josh W. Comeau's
+  <a href="https://www.joshwcomeau.com/shadow-palette/"
+    >Shadow Palette Generator</a
+  >.
+</p>
+<p>
+  The colors are lighter in light mode and darker in dark mode. Cards lose their
+  elevation and border, but have more color, especially in light mode. The
+  colors feel more modern, there's way less sizes to manage, and numbered names
+  are now semantic.
+</p>
+<p>
+  Modifiers use a BEM-style naming convention:
+  <code>class="candy-button candy-button--primary"</code> instead of
+  <code>class="candy-button candy-primary"</code>.
+</p>
+<p>
+  Three sizes replace the old component-level size tokens. If you haven't read
+  <a href="https://mode.place/">Mise en Mode</a>, I highly recommend it. It
+  changed how I thought about design tokens.
+</p>
+<p>
+  Choices have less padding, and their content now lines up with the left edge
+  of their containers. Fieldsets no longer have a Windows 95-inspired border.
+</p>
+<p>
+  Controls now use
+  <a href="https://m3.material.io/">Material Design 3</a>-inspired
+  <code>500</code> weight and <code>0.1px</code> letter spacing.
+</p>
+<div tabindex="0" class="candy-box candy-focus candy-table-scroll">
+  <table class="candy-table">
+    <thead>
+      <tr>
+        <th>v0.3</th>
+        <th>v1.0</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.candy-primary</code></td>
+        <td><code>.candy-button--primary</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-texture-striped</code></td>
+        <td><code>.candy-striped</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-texture-*</code></td>
+        <td><code>.candy-background</code> or <code>.candy-surface</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-well</code></td>
+        <td><code>.candy-card</code> or <code>.candy-box</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-svg</code></td>
+        <td><code>.candy-svg-fill</code> or <code>.candy-svg-stroke</code></td>
+      </tr>
+      <tr>
+        <td><code>.candy-scrollbar</code></td>
+        <td>not needed, <code>.candy-root</code> styles scrollbars</td>
+      </tr>
+      <tr>
+        <td><code>.candy-bright</code></td>
+        <td>not needed, text uses the bright color by default</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

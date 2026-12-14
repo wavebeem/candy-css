@@ -1,0 +1,47 @@
+@use "tokens" as *;
+@use "util" as *;
+
+$-angle: 45deg;
+$-handle: 6px;
+$-padding-x: $space-large;
+$-padding-y: $space-medium;
+
+@function -arrow-half($angle, $x) {
+  // Half pixel blur to simulate anti-aliasing of the arrow shape
+  $blur: 0.5px;
+  $handle-fg: var(--_candy-select-handle-fg);
+  @return linear-gradient($angle, transparent 50%, $handle-fg calc(50% + $blur))
+    $x 50% / #{$-handle} $-handle no-repeat;
+}
+
+@layer candy._select {
+  .candy-select {
+    $arrow:
+      -arrow-half(-$-angle, var(--_candy-select-arrow-right-x)),
+      -arrow-half($-angle, var(--_candy-select-arrow-left-x));
+
+    --_candy-select-arrow-right-x: calc(100% - #{$-padding-x} - 0.5px);
+    --_candy-select-arrow-left-x: calc(100% - #{$-handle} - #{$-padding-x});
+
+    @include label;
+    @include button($color-control, $color-border, $arrow);
+
+    --_candy-select-handle-fg: #{$color-text};
+
+    box-sizing: border-box;
+    appearance: none;
+    color: $color-text;
+    padding: minus-border($-padding-y) $-padding-x;
+    padding-right: calc(2 * $-padding-x + 2 * $-handle);
+    border-radius: $radius-small;
+
+    @include disabled {
+      --_candy-select-handle-fg: #{$color-text-muted};
+
+      background: $arrow;
+    }
+
+    @include interactive;
+    @include focus-ring;
+  }
+}

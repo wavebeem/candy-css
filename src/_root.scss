@@ -1,0 +1,70 @@
+$-hue-light: 80;
+$-hue-dark: 260;
+$-hue-accent-light: 110;
+$-hue-accent-dark: 290;
+
+@function -color-main($sl1, $sl2) {
+  @return light-dark(
+    #{"hsl(#{$-hue-light} #{$sl1})"},
+    #{"hsl(#{$-hue-dark} #{$sl2})"}
+  );
+}
+
+@function -color-accent($sl1, $sl2) {
+  @return light-dark(
+    #{"hsl(#{$-hue-accent-light} #{$sl1})"},
+    #{"hsl(#{$-hue-accent-dark} #{$sl2})"}
+  );
+}
+
+@layer candy._root {
+  .candy-root {
+    --candy-color-background: #{-color-main(0% 100%, 18% 8%)};
+    --candy-color-surface: #{-color-main(42% 93%, 18% 13%)};
+    --candy-color-control: #{-color-main(42% 95%, 18% 20%)};
+
+    --candy-color-text: #{-color-main(30% 9%, 18% 93%)};
+    --candy-color-text-muted: #{-color-main(10% 37%, 6% 60%)};
+
+    --candy-color-border: #{-color-main(40% 42%, 14% 46%)};
+    --candy-color-divider: #{-color-main(40% 80%, 14% 21%)};
+    --candy-color-divider-strong: color-mix(
+      in oklab,
+      var(--candy-color-divider),
+      var(--candy-color-border)
+    );
+
+    --candy-color-accent: #{-color-accent(64% 72%, 60% 40%)};
+    --candy-color-accent-strong: #{-color-accent(64% 32%, 60% 67%)};
+    --candy-color-accent-border: #{-color-accent(64% 37%, 60% 67%)};
+    --candy-color-accent-text: #{-color-accent(64% 10%, 100% 94%)};
+
+    --candy-color-shadow: #{-color-main(70% 25%, 55% 3%)};
+
+    --candy-space-small: 4px;
+    --candy-space-medium: 8px;
+    --candy-space-large: 16px;
+
+    --candy-radius-small: 4px;
+    --candy-radius-medium: 8px;
+    --candy-radius-large: 16px;
+
+    --candy-label-font-weight: 500;
+
+    --candy-underline-offset: 0.2em;
+    --candy-underline-thickness: 0.5px;
+
+    --candy-striped-size: 4px;
+
+    color-scheme: light dark;
+    accent-color: var(--candy-color-accent-strong);
+    scrollbar-color: var(--candy-color-border) transparent;
+    background: var(--candy-color-background);
+    color: var(--candy-color-text);
+
+    :is(&, & *)::selection {
+      background: rgb(from var(--candy-color-accent) r g b / 50%);
+      color: var(--candy-color-text);
+    }
+  }
+}

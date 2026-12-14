@@ -1,0 +1,36 @@
+<p>
+  <b class="x-logo">candy.css</b> follows the user's light or dark mode
+  preferences, by setting
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme"
+    >color-scheme</a
+  >
+  to <code>light dark</code> on <code>.candy-root</code>. If your app only
+  supports one of those themes (or you control it via JS), set
+  <code>color-scheme: only light</code> or
+  <code>color-scheme: only dark</code> on <code>.candy-root</code>.
+</p>
+<p>
+  Light mode is green and dark mode is purple. Make your own themes by
+  overriding the <code>--candy-color-*</code> family of variables with a
+  <code>.candy-root</code> selector. See the
+  <a href="/examples/">examples</a> page for more themes in action. If you keep
+  <code>color-scheme: light dark</code> for automatic light/dark mode, then you
+  need to define your colors using
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"
+    >light-dark()</a
+  >.
+</p>
+<p>
+  <strong>Important:</strong> Color overrides and "theme islands" should only
+  happen on the <code>.candy-root</code> selector, because of how CSS custom
+  properties work. You can use theme islands by stacking selectors like
+  <code>.candy-root.theme-banana</code>.
+</p>
+<pre class="candy-pre language-html">
+&lt;!-- &lt;html class="candy-root"&gt; and such... --&gt;
+
+&lt;div&gt;REGULAR THEME&lt;/div&gt;
+
+&lt;div class="candy-root theme-banana"&gt;BANANA THEME&lt;/div&gt;</pre>

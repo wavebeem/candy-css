@@ -1,0 +1,19 @@
+<p>
+  Use <code>.candy-disclosure</code> on a <code>&lt;details&gt;</code> element
+  to get a basic link-ish style with a toggle arrow. This is best used for
+  single elements like a "Read more" toggle, especially after prose.
+</p>
+<p>
+  For larger groups of content, such as FAQs and sidebar panels, use
+  <code>.candy-accordion</code> on the parent element around all of your
+  <code>&lt;details&gt;</code> elements. This uses a plain text style and draws
+  dividers between them. It also uses inset focus rings.
+</p>
+<p>
+  Accordions line up their content with the <code>&lt;summary&gt;</code> by
+  default. To opt out of this, add <code>.candy-accordion--flush</code> to the
+  container. Then give your content
+  <code>padding: var(--candy-space-medium) var(--candy-space-large)</code> to
+  align properly. This way you can have full-bleed content with text that still
+  aligns with the accordion labels.
+</p>

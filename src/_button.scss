@@ -1,0 +1,47 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._button {
+  .candy-button {
+    @include label;
+    @include button($color-control, $color-border);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-small;
+    color: $color-text;
+    text-decoration-line: none;
+    padding: minus-border($space-medium) $space-large;
+
+    // Attempt to stay pill shaped regardless of size. If your button is bigger
+    // than that, then, wow. Not exposing this as a variable yet, since it's
+    // only used in one spot, and is easy to override. `9999px` or
+    // `calc(infinity * 1px)` work too, but absolutely destroy any kind of
+    // animation involving the value.
+    //
+    // Make a variable if we want more pill shaped things in the future.
+    //
+    border-radius: 128px;
+
+    @include disabled;
+    @include interactive;
+    @include focus-ring;
+  }
+
+  .candy-button--primary {
+    &:not(#{$disabled}, #{$placeholder-link}) {
+      @include button($color-accent, $color-accent-border);
+
+      color: $color-accent-text;
+    }
+  }
+
+  .candy-button--icon {
+    padding: 0;
+    height: calc(1lh + 2 * #{$space-medium});
+    aspect-ratio: 1;
+    flex-shrink: 0;
+  }
+}

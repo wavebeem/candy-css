@@ -1,0 +1,39 @@
+<p>
+  All of <b class="x-logo">candy.css</b> is inside <code>@layer candy</code>.
+  This means that <em>unlayered CSS</em> will always win against it. This may
+  not be a huge deal in your app, but it means reset styles will clobber
+  <b class="x-logo">candy.css</b>, regardless of specificity.
+</p>
+<p>
+  Put your reset CSS in a layer. Write <code>@layer reset, candy;</code>
+  <em>before</em> <b class="x-logo">candy.css</b>, since layer order is set when
+  layers are first written in CSS, even before their <code>{}</code> blocks.
+</p>
+<p>
+  For more information, see the
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+    >MDN page on @layer</a
+  >.
+</p>
+<pre class="candy-pre language-css">
+/* app.css */
+@layer reset, candy;
+
+@layer reset {
+  /* Reset code now correctly layers BEFORE candy.css */
+}
+
+/* Put app CSS here */</pre>
+<p>
+  Be careful with <code>@import</code> because some bundlers (like Next.js)
+  hoist <code>@import</code> above <code>@layer</code> rules, which breaks the
+  layer order.
+</p>
+<pre class="candy-pre language-html">
+&lt;link rel="stylesheet" href="app.css" /&gt;
+&lt;link rel="stylesheet" href="candy.css" /&gt;</pre>
+<p>...or when importing CSS through JS:</p>
+<pre class="candy-pre language-js">
+import "./app.css";
+import "@wavebeem/candy-css/candy.css";</pre>

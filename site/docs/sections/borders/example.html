@@ -1,0 +1,79 @@
+<div class="x-flex-column x-gap-m">
+  <div class="x-columns-auto-fit">
+    <div class="candy-box">
+      <div>
+        This is a <code>.candy-box</code>. <br />
+        <br />
+        It has a
+        <code>--candy-color-divider</code> border and no padding. <br />
+        <br />
+        The five boxing wizards jump quickly.
+        <br /><br />
+        Sphinx of black quartz, judge my vow!
+      </div>
+    </div>
+    <div>
+      <div class="candy-box x-min-size">
+        <button class="candy-button" type="button">Button</button>
+      </div>
+    </div>
+  </div>
+  <div class="x-columns-auto-fit">
+    <div class="candy-card">
+      <div>
+        This is a <code>.candy-card</code>. <br />
+        <br />
+        The five boxing wizards jump quickly.
+        <br /><br />
+        Sphinx of black quartz, judge my vow!
+      </div>
+    </div>
+    <div class="candy-card candy-box">
+      <div>
+        This is a <code>.candy-box</code> with <code>.candy-card</code>. <br />
+        <br />
+        The five boxing wizards jump quickly.
+        <br /><br />
+        Sphinx of black quartz, judge my vow!
+      </div>
+    </div>
+  </div>
+  <div class="x-flex-column x-gap-s">
+    <div>&darr; The divider is below this paragraph.</div>
+    <hr class="candy-divider" />
+    <div>&uarr; The divider is above this paragraph.</div>
+  </div>
+  <div class="x-columns-auto-fit">
+    <div class="candy-shadow x-demo-box">This box has a shadow.</div>
+    <div class="candy-shadow-inset x-demo-box">
+      This box has an inset shadow.
+    </div>
+  </div>
+  <div class="x-columns-auto-fit">
+    <div
+      class="candy-shadow candy-box x-demo-box"
+      style="border-color: var(--candy-color-divider-strong)"
+    >
+      This box has a shadow and a border of
+      <code>var(--candy-color-divider-strong)</code>.
+    </div>
+    <div
+      class="candy-shadow-inset candy-box x-demo-box"
+      style="border-color: var(--candy-color-border)"
+    >
+      This box has an inset shadow and a border of
+      <code>var(--candy-color-border)</code>.
+    </div>
+  </div>
+  <div class="x-divider-compare">
+    <code>--candy-color-divider</code>
+    <code>--candy-color-divider-strong</code>
+    <code>--candy-color-border</code>
+    <hr class="candy-divider" />
+    <hr
+      class="candy-divider"
+      style="border-color: var(--candy-color-divider-strong)"
+    />
+    <hr class="candy-divider" style="border-color: var(--candy-color-border)" />
+  </div>
+</div>

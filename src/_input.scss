@@ -1,0 +1,50 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._input {
+  .candy-field {
+    @include label;
+
+    display: flex;
+    flex-direction: column;
+    gap: $space-small;
+
+    &:has(.candy-input#{$disabled}) {
+      color: $color-text-muted;
+    }
+  }
+
+  .candy-input {
+    @include font-reset;
+    @include input;
+
+    box-sizing: border-box;
+    color: $color-text;
+    $padding: $space-medium;
+    padding: minus-border($padding) $padding;
+    border-radius: $radius-small;
+    // Relic of a bygone era. Please size your textareas appropriately, and
+    // don't rely on this feature that doesn't exist on mobile.
+    resize: none;
+
+    @include disabled;
+    @include focus-ring;
+
+    &::placeholder {
+      opacity: unset;
+      color: $color-text-muted;
+    }
+
+    &.candy-input--autosize {
+      field-sizing: content;
+      $-rows: "attr(rows type(<number>), 2)";
+      min-height: calc(#{$-rows} * 1lh + 2 * $padding);
+      max-height: 100dvh;
+    }
+
+    &::selection {
+      background: $color-accent;
+      color: $color-accent-text;
+    }
+  }
+}

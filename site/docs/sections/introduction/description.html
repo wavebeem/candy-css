@@ -1,0 +1,22 @@
+<p>
+  Start by putting the class <code>.candy-root</code> on your
+  <code>&lt;html&gt;</code> tag. <strong>All</strong> classes start with
+  <code>candy-</code> and all CSS custom properties start with
+  <code>--candy-</code>. In these docs, I write classes as
+  <code>.class</code> rather than just <code>class</code>, to differentiate from
+  HTML attributes and CSS properties. <b class="x-logo">candy.css</b> also uses
+  a
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Organizing"
+    >BEM-inspired</a
+  >
+  naming style: <code>candy-button</code> is the block, and
+  <code>candy-button--primary</code> is the modifier. Write both for a primary
+  button: <code>class="candy-button candy-button--primary"</code>.
+</p>
+<p>
+  To stay out of your way, <b class="x-logo">candy.css</b> uses
+  <code>@layer</code> extensively, and requires CSS classes to style elements.
+  The only exception is <code>.candy-prose</code>, which is meant for Markdown
+  and CMS sections, where you can't easily add classes.
+</p>

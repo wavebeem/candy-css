@@ -1,0 +1,18 @@
+<p>
+  Use <code>.candy-focus</code> to add focus rings to elements that wouldn't get
+  them normally. If it's an element that isn't normally interactive, add
+  <code>tabindex="0"</code> so all browsers allow focusing it.
+</p>
+<p>
+  For elements that are drawn near screen edges or other scrolling content, add
+  the <code>.candy-focus--inset</code> modifier to have the focus ring drawn
+  inside the element.
+</p>
+<p>
+  Add <code>.candy-interactive</code> to get hover and press styles using a
+  <code>box-shadow</code> trick; this will override your own shadows, so don't
+  combine them. Using <code>.candy-interactive</code> adds the same effect as
+  <code>.candy-focus</code>, so you don't need both classes. Disabled elements
+  don't get the interactive styles (the element or one of its ancestors has
+  <code>disabled</code> or <code>aria-disabled="true"</code>).
+</p>

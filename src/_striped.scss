@@ -1,0 +1,22 @@
+@use "tokens" as *;
+
+@layer candy._striped {
+  .candy-striped {
+    $size: var(--candy-striped-size);
+    $base: $color-surface;
+    $stripe: color-mix(in oklab, $color-background 30%, $color-surface);
+    // Manual anti-aliasing
+    $blur: 0.5px;
+
+    $start: calc(0.5 * $size);
+    $end: calc(1.5 * $size);
+    $period: calc(2 * $size);
+
+    background: repeating-linear-gradient(
+      -45deg,
+      $base 0 $start,
+      $stripe calc($start + $blur) calc($end - $blur),
+      $base $end $period
+    );
+  }
+}

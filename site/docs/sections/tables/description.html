@@ -1,0 +1,33 @@
+<p>
+  Tables can be as short as adding <code>.candy-table</code>, but I recommend a
+  more complex setup, since tables are a bit weird, and mobile users desperately
+  need them to scroll:
+</p>
+<pre class="candy-pre language-html">
+&lt;div class="candy-table-scroll candy-focus" tabindex="0"&gt;
+  &lt;table class="candy-table"&gt;
+    &lt;!-- ... --&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+<p>
+  Some browsers won't allow focusing a non-interactive element with a scroll
+  area unless you add <code>tabindex="0"</code>, and you still need to add
+  <code>.candy-focus</code> yourself to get my focus styles.
+</p>
+<p>
+  For sticky headers/footers, add <code>.candy-table--sticky</code> to the table
+  itself, and for a sticky first column, add
+  <code>.candy-table--sticky-start</code>. Sticky headers require some kind of
+  height constraint on the <code>.candy-table-scroll</code> element, or the
+  table will just grow to fit all its content.
+</p>
+<p>
+  Put <code>.candy-tabular-nums</code> on any cell that displays numbers: it
+  makes every digit have the same width, so visual scanning is much easier.
+</p>
+<p>
+  Put <code>.candy-table-numeric</code> on every cell that should contain
+  right-aligned numbers. This also adds tabular numbers. You can put
+  <code>.candy-table-numeric</code> on the entire table if your table is all
+  numbers.
+</p>

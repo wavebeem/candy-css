@@ -1,0 +1,34 @@
+<p>
+  <b class="x-logo">candy.css</b> follows
+  <a href="https://semver.org/">Semantic Versioning</a> (SemVer), but what that
+  means for CSS and for a UI library is a little different than for a
+  traditional API.
+</p>
+<p>
+  I'm defining the API as the combination of CSS classes, HTML structure, CSS
+  custom properties, and CSS layers needed to use
+  <b class="x-logo">candy.css</b>.
+</p>
+<ul>
+  <li>
+    <strong>Major:</strong> May remove classes, custom properties, or redesign
+    visuals drastically.
+  </li>
+  <li>
+    <strong>Minor:</strong> May add classes, custom properties, redesign
+    visuals, or update the implementation to use newer CSS features.
+  </li>
+  <li><strong>Patch:</strong> May fix bugs or update docs.</li>
+</ul>
+<p>
+  Requiring a newer browser version <strong>may</strong> happen in a minor
+  release, but my general goal is to support graceful degradation of missing CSS
+  features. As well as only targeting browsers released in the last year or so.
+  If this level of stability is unacceptable for your project, you should pin
+  your <b class="x-logo">candy.css</b> version.
+</p>
+<p>
+  The only public CSS layer is <code>candy</code>. Don't build on sublayers;
+  they're only provided for debugging purposes. They're also clearly marked with
+  an underscore, like <code>candy._button</code>.
+</p>

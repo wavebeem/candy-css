@@ -1,0 +1,96 @@
+@use "tokens" as *;
+@use "util" as *;
+
+@layer candy._misc {
+  .candy-shadow {
+    @include shadow;
+  }
+
+  .candy-shadow-inset {
+    @include shadow-inset;
+  }
+
+  .candy-card {
+    box-sizing: border-box;
+    background: $color-surface;
+    border: 1px solid transparent;
+    padding: $space-large $space-large;
+    border-radius: $radius-large;
+  }
+
+  .candy-background {
+    background: $color-background;
+  }
+
+  .candy-surface {
+    background: $color-surface;
+  }
+
+  .candy-box {
+    box-sizing: border-box;
+    border: 1px solid $color-divider;
+  }
+
+  .candy-svg-fill {
+    fill: currentcolor;
+  }
+
+  .candy-svg-stroke {
+    stroke: currentcolor;
+  }
+
+  .candy-prose :where(hr),
+  .candy-divider {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid $color-divider;
+  }
+
+  .candy-prose :where(hr) {
+    margin: $space-medium 0;
+  }
+
+  .candy-prose :where(pre),
+  .candy-pre {
+    box-sizing: border-box;
+    background: $color-surface;
+    color: $color-text;
+    border: 1px solid transparent;
+    overflow-x: auto;
+    padding: $space-large $space-large;
+    border-radius: $radius-medium;
+  }
+
+  .candy-prose :where(:not(pre) > code),
+  .candy-code {
+    background: color-mix(
+      in oklab,
+      $color-background 92%,
+      $color-accent-strong
+    );
+    color: color-mix(in oklab, $color-text 64%, $color-accent-strong);
+    padding: calc(1em / 32) calc(1em / 16);
+    border-radius: calc(1em / 4);
+  }
+
+  .candy-prose :where(a) code,
+  .candy-link .candy-code {
+    color: inherit;
+  }
+
+  .candy-interactive {
+    @include interactive;
+  }
+
+  :where(.candy-interactive) {
+    @include focus-ring;
+  }
+
+  .candy-focus {
+    @include focus-ring;
+  }
+
+  .candy-focus--inset {
+    @include focus-ring-inset;
+  }
+}
