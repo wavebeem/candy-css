@@ -27,6 +27,7 @@
     "prepack": "npm run -s build:meta && sass --no-source-map src/candy.scss dist/candy.css && prettier --write dist/candy.css",
     "format": "prettier --write src scripts site",
     "check": "prettier --check src scripts site && node scripts/check-docs.js",
+    "preversion": "npm run -s check",
     "version": "npm run -s build && git add src/_meta.scss",
     "postversion": "git push --follow-tags origin HEAD && npm publish"
   },
