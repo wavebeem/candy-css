@@ -4,6 +4,8 @@
 
 - Redesigned with less color, no glossy textures, and more modern sizing and spacing. Read the [upgrade guide](https://candy.wavebeem.com/docs/#upgrading) to move from v0.3.
 
+- Added automatic dark mode
+
 - Import the CSS with `import "@wavebeem/candy-css/candy.css"` instead of `import "@wavebeem/candy-css"`
 
 - All styles are inside `@layer candy`
