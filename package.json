@@ -1,7 +1,7 @@
 {
   "name": "@wavebeem/candy-css",
   "type": "module",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "Web 2.0 charm, modern CSS. Buttons you'll want to click.",
   "author": "Sage Fennel Mock <sage@wavebeem.com>",
   "license": "MIT",
