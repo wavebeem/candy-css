@@ -12,25 +12,29 @@ export default async function () {
     <main class="x-main">
       <div class="x-content x-home-hero">
         <div>
-          <h1 class="x-logo-title">candy.css</h1>
-          <div class="candy-prose">
-            <p>
-              <b class="x-logo">candy.css</b> is a small CSS library that adds
-              eye candy to practical web pages, inspired by Web 2.0. You can
-              change every color with
+          <hgroup class="candy-prose x-home-hgroup">
+            <h1 class="x-logo-title">candy.css</h1>
+            <div>Web 2.0 charm, modern CSS. Buttons you'll want to click.</div>
+          </hgroup>
+          <ul class="x-home-features">
+            <li>Just CSS, no JavaScript</li>
+            <li>Light and dark mode built in</li>
+            <li>
+              Themeable with
               <a
-                href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*"
-                target="_blank"
+                class="candy-link"
+                href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--*"
                 >CSS custom properties</a
-              >.
-            </p>
-          </div>
-          <div class="x-flex-row-wrap x-home-links">
+              >
+            </li>
+            <li>${cssSize.raw} raw, ${cssSize.brotli} compressed</li>
+          </ul>
+          <p class="x-flex-row-wrap">
             <a href="/docs/" class="candy-button candy-button--primary"
               >Read the docs</a
             >
             <a href="/examples/" class="candy-button">See examples</a>
-          </div>
+          </p>
         </div>
 
         <div class="x-home-sample candy-box candy-surface candy-shadow">
@@ -62,6 +66,7 @@ export default async function () {
                   type="checkbox"
                   name="warm"
                   autocomplete="off"
+                  checked
                 />
                 <div>Warm it up</div>
               </label>
@@ -94,7 +99,6 @@ export default async function () {
               <p>
                 Download
                 <a download href="/candy.css">candy.css</a>
-                (${cssSize.raw}, or ${cssSize.brotli} compressed with brotli)
                 and load it after your own CSS:
               </p>
               <pre class="candy-pre language-html">
@@ -127,6 +131,10 @@ import "@wavebeem/candy-css/candy.css";</pre>
           </div>
         </div>
         <div class="candy-prose">
+          <p>
+            Either way, add <code>class="candy-root"</code> to your
+            <code>&lt;html&gt;</code> tag.
+          </p>
           <p>
             Start <code>site.css</code> with
             <code>@layer reset, candy, site;</code> so your CSS reset goes
