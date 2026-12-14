@@ -1,10 +1,21 @@
 <div class="x-flex-column x-gap-m">
-  <div class="x-columns-auto-fit" style="--x-grid-min: 12rem">
+  <div class="x-columns-auto-fit">
     <div class="candy-box">
-      This is a candy-box. It has a border and no padding.
+      <div>
+        This is a <code>.candy-box</code>. <br />
+        <br />
+        It has a
+        <code>--candy-color-divider</code> border and no padding. <br />
+        <br />
+        The five boxing wizards jump quickly.
+        <br /><br />
+        Sphinx of black quartz, judge my vow!
+      </div>
     </div>
-    <div class="candy-box">
-      This is a candy-box. It has a border and no padding.
+    <div>
+      <div class="candy-box x-min-size">
+        <button class="candy-button" type="button">Button</button>
+      </div>
     </div>
   </div>
   <div class="x-flex-column x-gap-s">
@@ -12,10 +23,15 @@
     <hr class="candy-divider" />
     <div>&uarr; The divider is above this paragraph.</div>
   </div>
-  <div class="x-columns-auto-fit" style="--x-grid-min: 12rem">
-    <div class="candy-shadow x-demo-box">This box has a shadow.</div>
+  <div class="x-columns-auto-fit">
+    <div class="candy-shadow x-demo-box">
+      This box has a shadow. It's best combined with
+      <code>var(--candy-color-divider-strong)</code>.
+    </div>
     <div class="candy-shadow-inset x-demo-box">
-      This box has an inset shadow.
+      This box has an inset shadow. It's best combined with
+      <code>var(--candy-color-divider-strong)</code> or
+      <code>var(--candy-color-border)</code>.
     </div>
   </div>
   <div class="x-divider-compare">

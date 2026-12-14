@@ -483,11 +483,8 @@
     align-items: end;
 
     & > .x-chat-message {
-      background: color-mix(
-        in oklab,
-        var(--candy-color-accent-strong) 15%,
-        var(--candy-color-background)
-      );
+      background: var(--candy-color-accent-strong);
+      color: var(--candy-color-background);
 
       &:not(:first-child) {
         border-start-end-radius: 2px;
@@ -503,11 +500,7 @@
     max-inline-size: 80%;
     padding: var(--candy-space-medium) var(--candy-space-large);
     border-radius: var(--candy-radius-medium);
-    background: color-mix(
-      in oklab,
-      var(--candy-color-text) 5%,
-      var(--candy-color-background)
-    );
+    background: var(--candy-color-surface);
   }
 
   .x-chat-composer {
@@ -570,10 +563,15 @@
   }
 
   .x-columns-auto-fit {
-    --x-grid-min: 10rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--x-grid-min), 1fr));
+    display: flex;
+    flex-direction: column;
     gap: var(--candy-space-large);
+
+    @media (width >= 50rem) {
+      --x-grid-min: 15rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--x-grid-min), 1fr));
+    }
   }
 
   .x-items-center {
@@ -617,6 +615,12 @@
     & > :last-child {
       margin-bottom: 0;
     }
+  }
+
+  .x-min-size {
+    flex-grow: 0;
+    max-width: max-content;
+    display: flex;
   }
 
   .x-example {

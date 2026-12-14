@@ -71,10 +71,15 @@
 
   .candy-prose :where(:not(pre) > code),
   .candy-code {
-    background: $color-surface;
-    color: color-mix(in oklab, $color-text 60%, $color-accent-strong);
+    // background: $color-surface;
+    background: color-mix(
+      in oklab,
+      $color-background 92%,
+      $color-accent-strong
+    );
+    color: color-mix(in oklab, $color-text 64%, $color-accent-strong);
     padding: calc(1em / 32) calc(1em / 16);
-    border-radius: calc(1em / 8);
+    border-radius: calc(1em / 4);
   }
 
   .candy-prose :where(a) code,

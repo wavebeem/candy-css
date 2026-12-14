@@ -8,6 +8,10 @@
     display: flex;
     flex-direction: column;
     gap: $space-small;
+
+    &:has(.candy-input#{$disabled}) {
+      color: $color-text-muted;
+    }
   }
 
   .candy-input {

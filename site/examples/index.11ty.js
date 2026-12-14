@@ -125,15 +125,29 @@ export default function () {
                 <option>Mille-feuille</option>
               </select>
             </label>
-            <label class="candy-choice">
-              <input
-                class="candy-checkbox"
-                type="checkbox"
-                name="weekly-menu"
-                checked
-              />
-              <div>Send me the weekly menu</div>
-            </label>
+            <fieldset class="candy-fieldset">
+              <label class="candy-choice">
+                <input
+                  class="candy-checkbox"
+                  type="checkbox"
+                  name="weekly-menu"
+                  checked
+                />
+                <div>Subscribe me to the newsletter</div>
+              </label>
+              <label class="candy-choice">
+                <input
+                  class="candy-checkbox"
+                  type="checkbox"
+                  name="weekly-menu"
+                  checked
+                />
+                <div>
+                  I agree to the
+                  <a class="candy-link" href="#">terms and conditions</a>
+                </div>
+              </label>
+            </fieldset>
             <div class="x-flex-row-wrap">
               <button class="candy-button candy-button--primary">
                 Sign up
@@ -391,36 +405,20 @@ export default function () {
             <div class="x-panel candy-box">
               <div class="x-chat-log">
                 <div class="x-chat-run">
-                  <div class="x-chat-message">
-                    Do you have any éclairs left?
-                  </div>
-                  <div class="x-chat-message">
-                    Or croissants, I'm not picky.
-                  </div>
+                  <div class="x-chat-message">hey, you up?</div>
+                  <div class="x-chat-message">i'm bored and can't sleep</div>
+                </div>
+                <div class="x-chat-run x-chat-run--mine">
+                  <div class="x-chat-message">yeah i'm just playing games</div>
+                </div>
+                <div class="x-chat-run">
+                  <div class="x-chat-message">can i join?</div>
                 </div>
                 <div class="x-chat-run x-chat-run--mine">
                   <div class="x-chat-message">
-                    Two éclairs left! Want me to hold them for you?
+                    sure, let's hop in vc in my server
                   </div>
-                </div>
-                <div class="x-chat-run">
-                  <div class="x-chat-message">
-                    Yes please. I'll be there in 20 minutes.
-                  </div>
-                </div>
-                <div class="x-chat-run x-chat-run--mine">
-                  <div class="x-chat-message">
-                    Done, they're under your name.
-                  </div>
-                  <div class="x-chat-message">
-                    Croissants are gone, but the profiteroles just came out of
-                    the oven.
-                  </div>
-                </div>
-                <div class="x-chat-run">
-                  <div class="x-chat-message">
-                    Even better. Add two of those too.
-                  </div>
+                  <div class="x-chat-message">see you there</div>
                 </div>
               </div>
               <hr class="candy-divider" />
