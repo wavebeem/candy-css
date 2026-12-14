@@ -22,7 +22,7 @@
   );
 }
 
-@mixin button($fill, $edge, $extra: radial-gradient(transparent)) {
+@mixin button($fill, $edge, $extra: null) {
   border: 1px solid transparent;
   background:
     $extra,
@@ -35,6 +35,8 @@
     oklch(from $color-shadow l c h / 7%),
     oklch(from $color-shadow l c h / 10%)
   );
+  // Based on Josh W. Comeau's "Shadow Palette Generator"
+  // https://www.joshwcomeau.com/shadow-palette/
   box-shadow:
     0 1px 1.1px $c,
     0 3.2px 3.6px -0.8px $c,
@@ -57,6 +59,7 @@
 }
 
 @mixin font-reset {
+  // Don't use `font: inherit` because we want to reset the `font-weight`
   font-family: inherit;
   font-size: inherit;
   font-style: inherit;
@@ -97,4 +100,20 @@
   outline: 3px solid $color-accent-strong;
   outline-offset: -3px;
   box-shadow: none;
+}
+
+@mixin interactive($extra: null) {
+  &:not(#{$disabled}, #{$placeholder-link}) {
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: $extra, $hover-tint;
+        @content;
+      }
+    }
+
+    &:active {
+      box-shadow: $extra, $active-tint;
+      @content;
+    }
+  }
 }

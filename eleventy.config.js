@@ -5,6 +5,24 @@ import * as prettier from "prettier";
 import Prism from "prismjs";
 import * as sass from "sass";
 
+export default function configureEleventy($config) {
+  $config.addPlugin(highlightPlugin);
+  $config.addPlugin(buildSassPlugin);
+  $config.ignores.add("site/docs/sections/**");
+  $config.addWatchTarget("site/docs/sections/");
+  $config.addPassthroughCopy("site/css");
+  $config.addPassthroughCopy("site/candy-v0.3.0.css");
+  $config.addPassthroughCopy("site/*.png");
+  $config.addPassthroughCopy("site/fonts");
+  $config.addPassthroughCopy("site/_headers");
+  $config.addPassthroughCopy("site/_redirects");
+  return {
+    dir: {
+      input: "site",
+    },
+  };
+}
+
 function highlightPlugin($config) {
   $config.addTransform("highlight", function (content) {
     if (!this.page.outputPath?.endsWith(".html")) {
@@ -12,10 +30,10 @@ function highlightPlugin($config) {
     }
     const { document } = parseHTML(content);
     for (const pre of document.querySelectorAll("pre")) {
-      const [, language] =
-        [...pre.classList]
-          .find((name) => name.startsWith("language-"))
-          ?.match(/^language-(.*)/) ?? [];
+      const [language] = [...pre.classList]
+        .map((name) => name.match(/^language-(.*)/))
+        .filter((x) => x)
+        .map((x) => x.at(1));
       if (!language) {
         continue;
       }
@@ -31,7 +49,7 @@ function highlightPlugin($config) {
   });
 }
 
-function candyCSSPlugin($config) {
+function buildSassPlugin($config) {
   $config.addWatchTarget("src/");
   $config.on("eleventy.before", async ({ directories }) => {
     const { css } = await sass.compileAsync("src/candy.scss");
@@ -41,22 +59,4 @@ function candyCSSPlugin($config) {
       await prettier.format(css, { parser: "css" }),
     );
   });
-}
-
-export default function configureEleventy($config) {
-  $config.addPlugin(highlightPlugin);
-  $config.addPlugin(candyCSSPlugin);
-  $config.ignores.add("site/docs/sections/**");
-  $config.addWatchTarget("site/docs/sections/");
-  $config.addPassthroughCopy("site/css");
-  $config.addPassthroughCopy("site/candy-v0.3.0.css");
-  $config.addPassthroughCopy("site/*.png");
-  $config.addPassthroughCopy("site/fonts");
-  $config.addPassthroughCopy("site/_headers");
-  $config.addPassthroughCopy("site/_redirects");
-  return {
-    dir: {
-      input: "site",
-    },
-  };
 }

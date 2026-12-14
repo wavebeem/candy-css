@@ -16,8 +16,8 @@ const mentioned = new Set(document.body.textContent.match(candyName));
 const css = await read("../_site/candy.css");
 const names = new Set(css.match(candyName));
 
-const missing = [...names].filter((name) => !mentioned.has(name)).sort();
-const stale = [...mentioned].filter((name) => !names.has(name)).sort();
+const missing = [...names].filter((name) => !mentioned.has(name)).toSorted();
+const stale = [...mentioned].filter((name) => !names.has(name)).toSorted();
 
 if (missing.length > 0) {
   console.error(`Not in ${referencePath}:\n  ${missing.join("\n  ")}`);

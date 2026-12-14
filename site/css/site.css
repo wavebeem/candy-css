@@ -79,7 +79,7 @@
     font-weight: 300;
     letter-spacing: 0.5px;
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       font-size: 3.5rem;
     }
   }
@@ -90,7 +90,7 @@
     font-weight: 600;
     letter-spacing: 0.5px;
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       font-size: 2rem;
     }
   }
@@ -99,7 +99,7 @@
     margin-block: calc(2 * var(--candy-space-large)) var(--candy-space-medium);
     font-size: 1.25rem;
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       font-size: 1.75rem;
     }
   }
@@ -122,13 +122,13 @@
   }
 
   .candy-prose {
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       font-size: 1.25rem;
     }
   }
 
   .candy-table {
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       font-size: 1rem;
     }
   }
@@ -146,7 +146,7 @@
   pre {
     font-size: 0.875rem;
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       font-size: 1rem;
     }
   }
@@ -200,7 +200,7 @@
       --x-header-total-height: calc(2 * var(--x-header-height) + 2px);
     }
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       --x-header-height: 3.25rem;
     }
   }
@@ -208,12 +208,13 @@
   body {
     margin: 0 auto;
     display: grid;
-    grid-template:
-      "header" max-content
-      "main" 1fr
-      / minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "main";
+    grid-template-rows: max-content 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       position: fixed;
       inset: 0;
     }
@@ -228,7 +229,7 @@
   }
 
   .x-main {
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       overflow-y: auto;
     }
   }
@@ -238,7 +239,7 @@
     margin: 0 auto;
     padding-inline: var(--candy-space-large);
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       padding-inline: calc(2 * var(--candy-space-large));
     }
   }
@@ -256,7 +257,7 @@
     gap: calc(2 * var(--candy-space-large));
     align-items: start;
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
       column-gap: calc(4 * var(--candy-space-large));
     }
@@ -271,7 +272,7 @@
     border-color: var(--candy-color-divider-strong);
     border-radius: var(--candy-radius-medium);
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       margin-block-start: calc(2 * var(--candy-space-large));
     }
 
@@ -377,7 +378,7 @@
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: var(--candy-space-large);
 
-      @media (width >= 56.25rem) {
+      @media (width >= 60rem) {
         display: flex;
         flex-direction: column;
       }
@@ -408,7 +409,7 @@
     display: flex;
     flex-direction: column;
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       flex-direction: row;
       overflow: hidden;
     }
@@ -419,7 +420,7 @@
     flex-direction: column;
     border-inline-end: 1px solid var(--candy-color-divider);
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       display: flex;
       flex: 0 0 var(--x-sidebar-width);
     }
@@ -429,7 +430,7 @@
     flex: auto;
     padding-block-end: var(--candy-space-large);
 
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       overflow-y: scroll;
     }
   }
@@ -532,7 +533,7 @@
   }
 
   .x-docs-toc-mobile {
-    @media (width >= 56.25rem) {
+    @media (width >= 60rem) {
       display: none;
     }
 

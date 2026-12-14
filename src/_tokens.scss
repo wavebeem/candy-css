@@ -25,5 +25,8 @@ $label-font-weight: var(--candy-label-font-weight);
 $underline-offset: var(--candy-underline-offset);
 $underline-thickness: var(--candy-underline-thickness);
 
+$hover-tint: inset 0 0 0 100vmax rgb(from $color-accent-strong r g b / 6%);
+$active-tint: inset 0 0 0 100vmax rgb(from $color-accent-strong r g b / 12%);
+
 $disabled: ':is(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)';
 $placeholder-link: "a:not(:any-link)";

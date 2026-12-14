@@ -47,16 +47,13 @@ export default async function ({ title, content, stylesheets = [] }) {
           data-api="/p/api/event"
           src="/p/js/script.js"
         ></script>
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:site" content="@wavebeem" />
-        <meta name="twitter:creator" content="@wavebeem" />
-        <meta name="og:title" content="candy.css" />
+        <meta property="og:title" content="candy.css" />
         <meta
-          name="og:description"
+          property="og:description"
           content="Eye candy for your website: a CSS library inspired by Web 2.0"
         />
         <meta
-          name="og:image"
+          property="og:image"
           content="https://candy.wavebeem.com${favicon512}"
         />
       </head>

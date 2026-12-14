@@ -4,6 +4,7 @@
 @layer candy._input {
   .candy-field {
     @include label;
+
     display: flex;
     flex-direction: column;
     gap: $space-small;
@@ -15,12 +16,12 @@
 
     box-sizing: border-box;
     color: $color-text;
-    padding: minus-border($space-medium) $space-medium;
+    $padding: $space-medium;
+    padding: minus-border($padding) $padding;
     border-radius: $radius-small;
-
-    &:is(textarea) {
-      resize: none;
-    }
+    // Relic of a bygone era. Please size your textareas appropriately, and
+    // don't rely on this feature that doesn't exist on mobile.
+    resize: none;
 
     &#{$disabled} {
       @include disabled;
@@ -37,10 +38,9 @@
 
     &.candy-input--autosize {
       field-sizing: content;
-      min-block-size: calc(
-        #{"attr(rows type(<number>), 2)"} * 1lh + 2 * $space-medium
-      );
-      max-block-size: 100dvh;
+      $-rows: "attr(rows type(<number>), 2)";
+      min-height: calc(#{$-rows} * 1lh + 2 * $padding);
+      max-height: 100dvh;
     }
 
     &::selection {

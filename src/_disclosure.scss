@@ -4,6 +4,7 @@
 @layer candy._disclosure {
   .candy-disclosure > summary {
     @include label;
+
     list-style: none;
     display: flex;
     align-items: center;
@@ -13,7 +14,6 @@
     border-radius: 2px;
     cursor: default;
     user-select: none;
-
     text-decoration-thickness: $underline-thickness;
     text-underline-offset: $underline-offset;
 
@@ -40,6 +40,7 @@
 
     & > summary {
       @include label;
+
       list-style: none;
       display: flex;
       align-items: center;
@@ -47,6 +48,12 @@
       gap: $space-medium;
       padding: $space-medium $space-large;
       user-select: none;
+
+      &:focus-visible {
+        @include focus-ring-inset;
+      }
+
+      @include interactive;
     }
 
     &[open]::details-content {
@@ -59,10 +66,6 @@
   }
 
   :is(.candy-disclosure, .candy-accordion > details) {
-    & > summary::-webkit-details-marker {
-      display: none;
-    }
-
     & > summary::after {
       @include disclosure-arrow;
     }

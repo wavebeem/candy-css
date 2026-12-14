@@ -10,8 +10,9 @@
 
     th {
       @include label;
+
       padding: $space-medium $space-large;
-      text-align: start;
+      text-align: left;
     }
 
     tbody tr:not(:last-of-type) {
@@ -73,13 +74,17 @@
 
   :is(.candy-table-numeric, .candy-table-numeric :is(th, td)) {
     font-variant-numeric: tabular-nums;
-    text-align: end;
+    text-align: right;
   }
 
   .candy-table-scroll {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     isolation: isolate;
+
+    &:not(.candy-box):focus-visible {
+      outline-offset: 0;
+    }
 
     & > .candy-table {
       width: 100%;
@@ -117,22 +122,19 @@
 
     > * > tr > :first-child {
       position: sticky;
-      inset-inline-start: 0;
+      left: 0;
       z-index: 1;
 
       &::after {
         content: "";
         position: absolute;
-        inset-block: 0;
-        inset-inline-start: 100%;
+        top: 0;
+        bottom: 0;
+        left: 100%;
         width: $space-large;
         background: inherit;
         mask-image: linear-gradient(to right, black, transparent);
         pointer-events: none;
-      }
-
-      &:dir(rtl)::after {
-        mask-image: linear-gradient(to left, black, transparent);
       }
     }
 
@@ -145,11 +147,11 @@
     }
 
     > thead > tr > :first-child::after {
-      inset-block-end: 1px;
+      bottom: 1px;
     }
 
     > tfoot > tr > :first-child::after {
-      inset-block-start: 1px;
+      top: 1px;
     }
   }
 }

@@ -25,8 +25,32 @@ $-check-height: 15;
     grid-template-columns: min-content 1fr;
     align-items: center;
     border-radius: $radius-medium;
-    padding: $space-small;
-    margin-inline: calc(-1 * $space-small);
+    padding: $space-small 0;
+    position: relative;
+    isolation: isolate;
+
+    // Use `::before` to draw a larger hover element, since we want left padding
+    // when hovering, but not padding when aligning the base element.
+    &:not(:has(#{$disabled})) {
+      &::before {
+        content: "";
+        position: absolute;
+        left: calc(-1 * #{$space-small});
+        width: calc(100% + 2 * #{$space-small});
+        height: 100%;
+        z-index: -1;
+        border-radius: $radius-medium;
+      }
+
+      &:has(:focus-visible):not(:active)::before,
+      &:hover::before {
+        box-shadow: $hover-tint;
+      }
+
+      &:active::before {
+        box-shadow: $active-tint;
+      }
+    }
 
     &:has(:is(.candy-radio, .candy-checkbox)#{$disabled}) {
       color: $color-text-muted;
@@ -38,21 +62,22 @@ $-check-height: 15;
 
     --_candy-choice-fg: transparent;
 
+    $size: 24px;
+
     appearance: none;
     box-sizing: border-box;
     display: grid;
     place-items: center;
     align-self: start;
-    width: 24px;
+    width: #{$size};
     aspect-ratio: 1;
     flex-shrink: 0;
     margin: 0;
-    margin-block-start: calc((1lh - 24px) / 2);
+    margin-top: calc((1lh - #{$size}) / 2);
     color: $color-text;
     border: 1px solid transparent;
 
-    &::before,
-    &::after {
+    &::before {
       content: "";
       grid-area: 1 / 1;
       background: var(--_candy-choice-fg);
@@ -64,7 +89,9 @@ $-check-height: 15;
 
     &:checked:not(#{$disabled}) {
       @include button($color-accent, $color-accent-border);
+
       --_candy-choice-fg: #{$color-accent-text};
+
       color: $color-accent-text;
     }
 
@@ -82,8 +109,7 @@ $-check-height: 15;
     }
 
     @media (forced-colors: active) {
-      &::before,
-      &::after {
+      &::before {
         forced-color-adjust: none;
       }
 
@@ -99,6 +125,7 @@ $-check-height: 15;
 
   .candy-checkbox {
     border-radius: $radius-small;
+
     &::before {
       width: -fraction($-check-width, $-choice-inner-size);
       height: -fraction($-check-height, $-choice-inner-size);
@@ -120,10 +147,6 @@ $-check-height: 15;
       width: -fraction(10, $-choice-inner-size);
       height: -fraction(10, $-choice-inner-size);
       border-radius: 50%;
-    }
-
-    &::after {
-      content: none;
     }
   }
 }

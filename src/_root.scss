@@ -49,6 +49,9 @@
       hsl(#{$hue-accent-light} 56% 27%),
       hsl(#{$hue-accent-dark} 60% 72%)
     );
+    // Only coincidentally equal to accent-strong. This differs if accent vs
+    // accent-strong represent light and dark versions of similar colors, or
+    // even completely different colors.
     --candy-color-accent-border: light-dark(
       hsl(#{$hue-accent-light} 56% 27%),
       hsl(#{$hue-accent-dark} 60% 72%)
@@ -62,6 +65,7 @@
       hsl(#{$hue-light} 70% 25%),
       hsl(#{$hue-dark} 55% 3%)
     );
+
     --candy-space-small: 4px;
     --candy-space-medium: 8px;
     --candy-space-large: 16px;
@@ -82,13 +86,10 @@
     scrollbar-color: var(--candy-color-border) transparent;
     background: var(--candy-color-background);
     color: var(--candy-color-text);
-  }
 
-  .candy-root ::selection {
-    background: light-dark(
-      hsl(from var(--candy-color-accent) h s 74),
-      hsl(from var(--candy-color-accent) h s 25)
-    );
-    color: var(--candy-color-text);
+    :is(&, & *)::selection {
+      background: rgb(from var(--candy-color-accent) r g b / 50%);
+      color: var(--candy-color-text);
+    }
   }
 }

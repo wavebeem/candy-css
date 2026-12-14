@@ -27,7 +27,8 @@
     }
   }
 
-  :is(.candy-link--quiet, .candy-link--plain) {
+  .candy-link--quiet,
+  .candy-link--plain {
     text-decoration-line: none;
 
     @media (hover: hover) {

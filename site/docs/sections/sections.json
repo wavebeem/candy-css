@@ -1,0 +1,32 @@
+[
+  [
+    { "id": "introduction", "title": "Introduction" },
+    { "id": "layers", "title": "Layers" },
+    { "id": "theming", "title": "Theming" }
+  ],
+  [
+    { "id": "buttons", "title": "Buttons" },
+    { "id": "inputs", "title": "Text inputs" },
+    { "id": "selects", "title": "Selects" },
+    { "id": "checkboxes", "title": "Checkboxes & radio buttons" }
+  ],
+  [
+    { "id": "cards", "title": "Cards & fills" },
+    { "id": "tables", "title": "Tables" },
+    { "id": "disclosures", "title": "Disclosures & accordions" }
+  ],
+  [
+    { "id": "text", "title": "Text" },
+    { "id": "typography", "title": "Typography" }
+  ],
+  [
+    { "id": "borders", "title": "Borders & shadows" },
+    { "id": "svg", "title": "Inline SVG" }
+  ],
+  [{ "id": "focus", "title": "Focus & interactivity" }],
+  [
+    { "id": "upgrading", "title": "Upgrading from v0.3" },
+    { "id": "versioning", "title": "Versioning" }
+  ],
+  [{ "id": "reference", "title": "Reference" }]
+]

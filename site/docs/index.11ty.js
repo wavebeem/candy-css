@@ -6,7 +6,7 @@ function renderTOCLink({ id, title, groupStart }) {
   return html`${groupStart ? html`<hr class="candy-divider x-toc-divider" />` : null}<a
       href="#${id}"
       class="x-toc-link candy-link candy-link--plain candy-focus--inset candy-interactive"
-      >${{ unsafeHTML: title }}</a
+      >${title}</a
     >`;
 }
 
@@ -37,9 +37,7 @@ function renderSection({ id, title, description, helpers, example }) {
   return html`
     <section>
       <h2 id="${id}">
-        <a href="#${id}" class="candy-link candy-link--plain"
-          >${{ unsafeHTML: title }}</a
-        >
+        <a href="#${id}" class="candy-link candy-link--plain">${title}</a>
       </h2>
       <div class="candy-prose">${{ unsafeHTML: description }}</div>
       ${helpers.map(renderHelper)} ${renderExample(example)}
@@ -47,7 +45,10 @@ function renderSection({ id, title, description, helpers, example }) {
   `;
 }
 
-export const data = { layout: "base.11ty.js", title: "Docs" };
+export const data = {
+  layout: "base.11ty.js",
+  title: "Docs",
+};
 
 export default async function () {
   const sections = await loadSections();
